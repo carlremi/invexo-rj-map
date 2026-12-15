@@ -44,3 +44,5 @@
 .side input[type=range]{margin:0;padding:0;width:100%}
 .status{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px}.schip{display:flex;align-items:center;gap:6px;font-size:12px;border:1px solid #ddd;border-radius:6px;padding:4px 8px;cursor:pointer}
 .schip input{display:none}.schip i{width:10px;height:10px;border-radius:50%;flex:none}.schip.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);font-weight:600}
+.cl{border:1px solid #eee;border-radius:6px;padding:6px}.clh{display:flex;justify-content:space-between;align-items:center}.clh .fbtn{margin:0 0 0 4px;padding:1px 6px}
+.cl input[type=text]{width:100%;padding:4px;border:1px solid #ccc;border-radius:5px;font-size:12px;margin:4px 0}.clb{max-height:130px;overflow:auto;display:flex;flex-direction:column;gap:2px}

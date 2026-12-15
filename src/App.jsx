@@ -18,13 +18,13 @@ const dateText = p => deliveryEn(p.delivery) ?? 'Not stated';
 const PMAX = 40e6;
 const toPrice = v => v <= 0 ? 0 : v >= 100 ? PMAX : Math.round(Math.pow(PMAX / 50e3, v / 100) * 50e3 / 5e3) * 5e3;   // log slider 0-100 -> R$ 50K .. 40M
 const toPos = p => p <= 50e3 ? 0 : Math.min(100, Math.round(100 * Math.log(p / 50e3) / Math.log(PMAX / 50e3)));
-const DEFAULT_F = { q: '', hood: '', city: '', stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
+const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
 const GROUP = t => /cobertura|penthouse/i.test(t ?? '') ? 'penthouse' : /garden|casa/i.test(t ?? '') ? 'garden' : /studio/i.test(t ?? '') ? 'studio' : /loja|sala comercial/i.test(t ?? '') ? 'commercial' : /duplex/i.test(t ?? '') ? 'duplex' : 'apartment';
 function matches(p, F) {
   const t = `${p.name} ${p.neighborhood} ${p.builder} ${p.address}`.toLowerCase();
   if (F.q && !t.includes(F.q.toLowerCase())) return false;
-  if (F.hood && p.neighborhood !== F.hood) return false;
-  if (F.city && p.city !== F.city) return false;
+  if (F.hood.length && !F.hood.includes(p.neighborhood)) return false;
+  if (F.city.length && !F.city.includes(p.city)) return false;
   if (F.stage.length && !F.stage.includes(stageOf(p.delivery))) return false;
   const avail = p.units.filter(u => u.status === 'available');
   if (F.bd && !(avail.some(u => u.bedrooms >= +F.bd) || (!avail.length && p.beds_max >= +F.bd))) return false;
@@ -46,6 +46,17 @@ function matches(p, F) {
   return true;
 }
 const toggle = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+function CheckList({ title, items, sel, onChange, searchable }) {
+  const [q, setQ] = useState('');
+  const shown = items.filter(([n]) => n.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div className="cl">
+      <div className="clh"><b>{title}{sel.length ? ` (${sel.length})` : ''}</b>
+        <span><button className="fbtn link" onClick={() => onChange(shown.map(([n]) => n))}>All</button><button className="fbtn link" onClick={() => onChange([])}>None</button></span></div>
+      {searchable && <input type="text" placeholder={`Find ${title.toLowerCase()}…`} value={q} onChange={e => setQ(e.target.value)} />}
+      <div className="clb">{shown.map(([n, c]) => <label key={n} className="chk"><input type="checkbox" checked={sel.includes(n)} onChange={() => onChange(toggle(sel, n))} />{n} <span className="muted">({c})</span></label>)}</div>
+    </div>);
+}
 function Filters({ F, setF, hoods, cities }) {
   const [open, setOpen] = useState(false);
   const set = (k, v) => setF(f => ({ ...f, [k]: v }));
@@ -70,8 +81,8 @@ function Filters({ F, setF, hoods, cities }) {
           <div className="small muted">{money(F.pmin || 0)} – {F.pmax >= PMAX ? 'any' : money(F.pmax)}</div>
           <Bool k="pOnReq" label="Include “price on request”" /></div>
         <div className="fgroup"><b>Location</b>
-          <select value={F.city} onChange={e => set('city', e.target.value)}><option value="">All cities</option>{cities.map(c => <option key={c}>{c}</option>)}</select>
-          <select value={F.hood} onChange={e => set('hood', e.target.value)}><option value="">All neighborhoods</option>{hoods.map(h => <option key={h}>{h}</option>)}</select>
+          <CheckList title="Cities" items={cities} sel={F.city} onChange={v => set('city', v)} />
+          <CheckList title="Neighborhoods" items={hoods} sel={F.hood} onChange={v => set('hood', v)} searchable />
           <label className="small">Walkability score (How Walkable): {F.walkMin ? `≥ ${F.walkMin}` : 'any'}</label>
           <input type="range" min="0" max="100" step="5" value={F.walkMin} onChange={e => set('walkMin', +e.target.value)} />
           <label className="small">Walk to metro: {F.metroMax > 30 ? 'any' : `≤ ${F.metroMax} min`}</label>
@@ -206,7 +217,9 @@ export default function App() {
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, [zoom]);
 
-  const hoods = useMemo(() => [...new Set(all.map(p => p.neighborhood).filter(Boolean))].sort(), [all]);
+  const count = key => { const m = {}; all.forEach(p => { if (p[key]) m[p[key]] = (m[p[key]] ?? 0) + 1; }); return Object.entries(m).sort((a, b) => a[0].localeCompare(b[0])); };
+  const hoods = useMemo(() => count('neighborhood'), [all]);
+  const cities = useMemo(() => count('city'), [all]);
   const shown = useMemo(() => all.filter(p => p.coords && matches(p, F)), [all, F]);
 
   useEffect(() => {
@@ -231,7 +244,7 @@ export default function App() {
         {selected ? <Detail p={selected} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
           <h1>Rio de Janeiro — new developments for sale</h1>
           <div className="sub">{shown.length} of {all.length} developments with units for sale · source: lancamento.invexo.com.br/rj (each listing's own page, translated from Portuguese)</div>
-          <Filters F={F} setF={setF} hoods={hoods} cities={[...new Set(all.map(p => p.city))].sort()} />
+          <Filters F={F} setF={setF} hoods={hoods} cities={cities} />
           <div className="legend">{Object.values(STAGE).map(([l, c]) => <span key={l}><i style={{ background: c }} />{l}</span>)}</div>
           <div className="list">
             {shown.map(p => (
