@@ -57,54 +57,69 @@ function CheckList({ title, items, sel, onChange, searchable }) {
       <div className="clb">{shown.map(([n, c]) => <label key={n} className="chk"><input type="checkbox" checked={sel.includes(n)} onChange={() => onChange(toggle(sel, n))} />{n} <span className="muted">({c})</span></label>)}</div>
     </div>);
 }
-function Filters({ F, setF, hoods, cities }) {
-  const [open, setOpen] = useState(false);
+function Topbar({ F, setF, hoods, cities }) {
+  const [openK, setOpenK] = useState(null);
+  const ref = useRef(null);
+  useEffect(() => { const h = e => { if (ref.current && !ref.current.contains(e.target)) setOpenK(null); }; document.addEventListener('mousedown', h); return () => document.removeEventListener('mousedown', h); }, []);
   const set = (k, v) => setF(f => ({ ...f, [k]: v }));
-  const active = Object.keys(DEFAULT_F).filter(k => JSON.stringify(F[k]) !== JSON.stringify(DEFAULT_F[k]) && k !== 'q').length;
   const Chk = ({ k, v, label }) => <label className="chk"><input type="checkbox" checked={F[k].includes(v)} onChange={() => set(k, toggle(F[k], v))} />{label}</label>;
   const Bool = ({ k, label }) => <label className="chk"><input type="checkbox" checked={F[k]} onChange={e => set(k, e.target.checked)} />{label}</label>;
-  const priceTxt = v => v === 0 ? '' : v;
+  const isOn = ks => ks.some(k => JSON.stringify(F[k]) !== JSON.stringify(DEFAULT_F[k]));
+  const nOn = Object.keys(DEFAULT_F).filter(k => k !== 'q' && JSON.stringify(F[k]) !== JSON.stringify(DEFAULT_F[k])).length;
+  const priceLabel = F.pmin > 0 || F.pmax < PMAX ? `${money(F.pmin || 0)} – ${F.pmax >= PMAX ? 'any' : money(F.pmax)}` : 'Price';
+  const Pill = ({ id, label, keys, children, wide }) => (
+    <div className="pillwrap">
+      <button className={'pill' + (isOn(keys) ? ' on' : '') + (openK === id ? ' open' : '')} onClick={() => setOpenK(openK === id ? null : id)}>{label} ▾</button>
+      {openK === id && <div className={'pop2' + (wide ? ' wide' : '')}>{children}<div className="pfoot"><button className="fbtn link" onClick={() => setF(f => ({ ...f, ...Object.fromEntries(keys.map(k => [k, DEFAULT_F[k]])) }))}>Clear</button><button className="fbtn done" onClick={() => setOpenK(null)}>Done</button></div></div>}
+    </div>);
   return (
-    <div className="filters2">
-      <input className="search" placeholder="Search name, neighborhood, developer, street…" value={F.q} onChange={e => set('q', e.target.value)} />
-      <div className="status">
-        {Object.entries(STAGE).map(([k, [l, c]]) => <label key={k} className={'schip' + (F.stage.includes(k) ? ' on' : '')} style={{ '--c': c }}>
-          <input type="checkbox" checked={F.stage.includes(k)} onChange={() => set('stage', toggle(F.stage, k))} /><i style={{ background: c }} />{l}</label>)}
-      </div>
-      <button className="fbtn" onClick={() => setOpen(o => !o)}>{open ? '▾' : '▸'} Filters{active ? ` (${active} active)` : ''}</button>
-      {active > 0 && <button className="fbtn link" onClick={() => setF({ ...DEFAULT_F, q: F.q })}>Reset</button>}
-      {open && <div className="fpanel">
-        <div className="fgroup"><b>Price (from-price, R$)</b>
-          <div className="prow"><input type="number" placeholder="Min" value={priceTxt(F.pmin)} onChange={e => set('pmin', +e.target.value || 0)} /><span>–</span><input type="number" placeholder="Max" value={F.pmax >= PMAX ? '' : F.pmax} onChange={e => set('pmax', +e.target.value || PMAX)} /></div>
+    <header className="top" ref={ref}>
+      <div className="brand">Rio<b>Launches</b></div>
+      <input className="tsearch" placeholder="Search name, neighborhood, developer, street…" value={F.q} onChange={e => set('q', e.target.value)} />
+      <div className="pills">
+        <Pill id="status" label={F.stage.length ? `Status · ${F.stage.length}` : 'Status'} keys={['stage']}>
+          {Object.entries(STAGE).map(([k, [l, c]]) => <label key={k} className="chk big"><input type="checkbox" checked={F.stage.includes(k)} onChange={() => set('stage', toggle(F.stage, k))} /><i className="dot" style={{ background: c }} />{l}</label>)}
+        </Pill>
+        <Pill id="price" label={priceLabel} keys={['pmin', 'pmax', 'pOnReq']}>
+          <div className="prow"><input type="number" placeholder="Min R$" value={F.pmin === 0 ? '' : F.pmin} onChange={e => set('pmin', +e.target.value || 0)} /><span>–</span><input type="number" placeholder="Max R$" value={F.pmax >= PMAX ? '' : F.pmax} onChange={e => set('pmax', +e.target.value || PMAX)} /></div>
           <input type="range" min="0" max="100" value={toPos(F.pmin)} onChange={e => set('pmin', Math.min(toPrice(+e.target.value), F.pmax))} />
           <input type="range" min="0" max="100" value={toPos(F.pmax)} onChange={e => set('pmax', Math.max(toPrice(+e.target.value), F.pmin))} />
-          <div className="small muted">{money(F.pmin || 0)} – {F.pmax >= PMAX ? 'any' : money(F.pmax)}</div>
-          <Bool k="pOnReq" label="Include “price on request”" /></div>
-        <div className="fgroup"><b>Location</b>
-          <CheckList title="Cities" items={cities} sel={F.city} onChange={v => set('city', v)} />
-          <CheckList title="Neighborhoods" items={hoods} sel={F.hood} onChange={v => set('hood', v)} searchable />
-          <label className="small">Walkability score (How Walkable): {F.walkMin ? `≥ ${F.walkMin}` : 'any'}</label>
-          <input type="range" min="0" max="100" step="5" value={F.walkMin} onChange={e => set('walkMin', +e.target.value)} />
-          <label className="small">Walk to metro: {F.metroMax > 30 ? 'any' : `≤ ${F.metroMax} min`}</label>
-          <input type="range" min="3" max="31" value={F.metroMax} onChange={e => set('metroMax', +e.target.value)} />
-          <div className="small muted">Metro distance is a walking-route estimate to the nearest Rio metro station.</div></div>
-        <div className="fgroup"><b>Floor / building</b>
-          <div className="prow"><input type="number" placeholder="Bldg floors min" value={F.floorsMin} onChange={e => set('floorsMin', e.target.value)} /><span>–</span><input type="number" placeholder="max" value={F.floorsMax} onChange={e => set('floorsMax', e.target.value)} /></div>
-          <div className="small muted">Floors known for only ~14% of buildings.</div>
-          <div className="row"><Chk k="levels" v="garden" label="Garden / ground" /><Chk k="levels" v="apartment" label="Typical floor" /><Chk k="levels" v="penthouse" label="Penthouse / top" /></div></div>
-        <div className="fgroup"><b>Unit</b>
+          <div className="small muted">{money(F.pmin || 0)} – {F.pmax >= PMAX ? 'any' : money(F.pmax)} (from-price per project)</div>
+          <Bool k="pOnReq" label="Include “price on request”" />
+        </Pill>
+        <Pill id="loc" label={F.hood.length + F.city.length ? `Location · ${F.hood.length + F.city.length}` : 'Location'} keys={['hood', 'city']} wide>
+          <div className="two"><CheckList title="Cities" items={cities} sel={F.city} onChange={v => set('city', v)} /><CheckList title="Neighborhoods" items={hoods} sel={F.hood} onChange={v => set('hood', v)} searchable /></div>
+        </Pill>
+        <Pill id="home" label="Home type" keys={['kind', 'bd', 'areaMin', 'levels']}>
           <select value={F.kind} onChange={e => set('kind', e.target.value)}><option value="">Any unit type</option><option value="studio">Studio</option><option value="apartment">Apartment</option><option value="garden">Garden / house</option><option value="duplex">Duplex</option><option value="penthouse">Penthouse</option><option value="commercial">Shop / office</option></select>
-          <select value={F.bd} onChange={e => set('bd', e.target.value)}><option value="">Bedrooms</option>{[1, 2, 3, 4].map(n => <option key={n} value={n}>{n}+ bedrooms</option>)}</select>
+          <select value={F.bd} onChange={e => set('bd', e.target.value)}><option value="">Any bedrooms</option>{[1, 2, 3, 4].map(n => <option key={n} value={n}>{n}+ bedrooms</option>)}</select>
           <input type="number" placeholder="Min m² (largest unit)" value={F.areaMin} onChange={e => set('areaMin', e.target.value)} />
-</div>
-        <div className="fgroup"><b>View (all selected)</b><div className="row">
-          <Chk k="views" v="sea_view" label="Sea" /><Chk k="views" v="lagoon_view" label="Lagoon" /><Chk k="views" v="christ_view" label="Christ the Redeemer" /><Chk k="views" v="sugarloaf_view" label="Sugarloaf" /><Chk k="views" v="mountain_view" label="Mountain / forest" /><Chk k="amen" v="near_beach" label="Near beach" /></div></div>
-        <div className="fgroup"><b>Features</b><div className="row">
-          <Bool k="balcony" label="Balcony / terrace" /><Bool k="airbnb" label="Airbnb / short-term possible" /><Bool k="pets" label="Dog / pet friendly" />
-          <Chk k="amen" v="pool" label="Pool" /><Chk k="amen" v="gym" label="Gym" /><Chk k="amen" v="rooftop" label="Rooftop" /><Chk k="amen" v="furnished" label="Furnished" /></div>
-          <div className="small muted">Airbnb / pet / balcony / view filters match what the developer’s page mentions; pages that are silent are excluded when a filter is on.</div></div>
-      </div>}
-    </div>);
+          <b className="sm">Unit level</b><div className="row"><Chk k="levels" v="garden" label="Garden / ground" /><Chk k="levels" v="apartment" label="Typical floor" /><Chk k="levels" v="penthouse" label="Penthouse / top" /></div>
+        </Pill>
+        <Pill id="bldg" label="Building" keys={['floorsMin', 'floorsMax']}>
+          <b className="sm">Building floors</b>
+          <div className="prow"><input type="number" placeholder="Min" value={F.floorsMin} onChange={e => set('floorsMin', e.target.value)} /><span>–</span><input type="number" placeholder="Max" value={F.floorsMax} onChange={e => set('floorsMax', e.target.value)} /></div>
+          <div className="small muted">Floor count is stated on only ~14% of pages; others drop out when this is set.</div>
+        </Pill>
+        <Pill id="view" label={F.views.length ? `View · ${F.views.length}` : 'View'} keys={['views']}>
+          <Chk k="views" v="sea_view" label="Sea" /><Chk k="views" v="lagoon_view" label="Lagoon" /><Chk k="views" v="christ_view" label="Christ the Redeemer" /><Chk k="views" v="sugarloaf_view" label="Sugarloaf" /><Chk k="views" v="mountain_view" label="Mountain / forest" />
+          <div className="small muted">All selected must be mentioned on the developer’s page.</div>
+        </Pill>
+        <Pill id="walk" label="Walk & transit" keys={['walkMin', 'metroMax']}>
+          <label className="small">Walkability score (How Walkable): <b>{F.walkMin ? `≥ ${F.walkMin}` : 'any'}</b></label>
+          <input type="range" min="0" max="100" step="5" value={F.walkMin} onChange={e => set('walkMin', +e.target.value)} />
+          <label className="small">Walk to metro: <b>{F.metroMax > 30 ? 'any' : `≤ ${F.metroMax} min`}</b></label>
+          <input type="range" min="3" max="31" value={F.metroMax} onChange={e => set('metroMax', +e.target.value)} />
+          <div className="small muted">Metro time is a walking-route estimate to the nearest Rio metro station.</div>
+        </Pill>
+        <Pill id="more" label={F.balcony || F.airbnb || F.pets || F.amen.length ? 'More · on' : 'More'} keys={['balcony', 'airbnb', 'pets', 'amen']}>
+          <Bool k="balcony" label="Balcony / terrace" /><Bool k="airbnb" label="Airbnb / short-term rental possible" /><Bool k="pets" label="Dog / pet friendly" />
+          <Chk k="amen" v="near_beach" label="Near the beach" /><Chk k="amen" v="pool" label="Pool" /><Chk k="amen" v="gym" label="Gym" /><Chk k="amen" v="rooftop" label="Rooftop" /><Chk k="amen" v="furnished" label="Furnished" />
+          <div className="small muted">Matches what the developer’s page mentions; silent pages are excluded when on.</div>
+        </Pill>
+        {nOn > 0 && <button className="fbtn link" onClick={() => setF({ ...DEFAULT_F, q: F.q })}>Reset all</button>}
+      </div>
+    </header>);
 }
 
 const COMMERCIAL = /upside|offices|office|corporate|business|comercial/;
@@ -208,7 +223,7 @@ export default function App() {
       m.on('mouseenter', 'pts', e => { m.getCanvas().style.cursor = 'pointer'; const f = e.features[0]; pop.setLngLat(f.geometry.coordinates).setHTML(`<b>${f.properties.name}</b><br>${f.properties.neighborhood}<br>${f.properties.line}`).addTo(m); });
       m.on('mouseleave', 'pts', () => { m.getCanvas().style.cursor = ''; pop.remove(); });
       m.on('mouseenter', 'clusters', () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', 'clusters', () => m.getCanvas().style.cursor = '');
-      geo.current = true; setMapReady(true);
+      m.resize(); geo.current = true; setMapReady(true);
     });
   }, []);
   const [mapReady, setMapReady] = useState(false);
@@ -220,14 +235,20 @@ export default function App() {
   const count = key => { const m = {}; all.forEach(p => { if (p[key]) m[p[key]] = (m[p[key]] ?? 0) + 1; }); return Object.entries(m).sort((a, b) => a[0].localeCompare(b[0])); };
   const hoods = useMemo(() => count('neighborhood'), [all]);
   const cities = useMemo(() => count('city'), [all]);
-  const shown = useMemo(() => all.filter(p => p.coords && matches(p, F)), [all, F]);
+  const [sort, setSort] = useState('rel');
+  const shown = useMemo(() => {
+    const l = all.filter(p => p.coords && matches(p, F));
+    const key = { price_asc: p => p.from_price ?? 1e12, price_desc: p => -(p.from_price ?? 0), walk: p => -(p.walk?.score ?? -1), metro: p => p.metro?.min ?? 999, size: p => -(p.area_max ?? 0) }[sort];
+    return key ? [...l].sort((a, b) => key(a) - key(b)) : l;
+  }, [all, F, sort]);
 
   useEffect(() => {
     if (!mapReady) return;
     const m = map.current;
     m.getSource('p').setData({ type: 'FeatureCollection', features: shown.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: p.coords },
       properties: { url: p.url, name: p.name, neighborhood: p.neighborhood ?? '', color: STAGE[stageOf(p.delivery)][1], line: [beds(p), p.from_price ? 'from ' + money(p.from_price) : 'price on request'].filter(Boolean).join(' · ') } })) });
-    if (shown.length && shown.length < all.length) { const b = new mapboxgl.LngLatBounds(); shown.forEach(p => b.extend(p.coords)); m.fitBounds(b, { padding: 80, maxZoom: 14 }); }
+    if (shown.length >= all.length - 1) m.jumpTo({ center: [-43.27, -22.95], zoom: 10.2 });
+    else if (shown.length) { const b = new mapboxgl.LngLatBounds(); shown.forEach(p => b.extend(p.coords)); m.fitBounds(b, { padding: 60, maxZoom: 14, duration: 0 }); }
   }, [shown, mapReady]);
 
   useEffect(() => {
@@ -240,24 +261,36 @@ export default function App() {
   const selected = all.find(p => p.url === sel);
   return (
     <div className="app">
-      <aside className="side">
-        {selected ? <Detail p={selected} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
-          <h1>Rio de Janeiro — new developments for sale</h1>
-          <div className="sub">{shown.length} of {all.length} developments with units for sale · source: lancamento.invexo.com.br/rj (each listing's own page, translated from Portuguese)</div>
-          <Filters F={F} setF={setF} hoods={hoods} cities={cities} />
-          <div className="legend">{Object.values(STAGE).map(([l, c]) => <span key={l}><i style={{ background: c }} />{l}</span>)}</div>
-          <div className="list">
-            {shown.map(p => (
-              <div key={p.url} className="item" onClick={() => setSel(p.url)}>
-                <img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
-                <div><b>{p.name}</b><small>{p.neighborhood} · {p.address}</small><small>{[beds(p), area(p)].filter(Boolean).join(' · ')}</small>
-                  <small>{p.from_price ? 'From ' + money(p.from_price) : 'Price on request'} · {p.plans.length} floor plans · {p.gallery.length} photos</small><small className="badge">For sale · {unitsLeft(p)}</small>{p.walk?.score != null && <small>🚶 Walk score <b>{p.walk.score}</b>/100{p.metro ? ` · 🚇 ${p.metro.min} min` : ''}</small>}</div>
-              </div>
-            ))}
-          </div>
-        </>}
-      </aside>
-      <div id="map" ref={el} />
+      <Topbar F={F} setF={setF} hoods={hoods} cities={cities} />
+      <div className="main">
+        <section className="listpane">
+          {selected ? <Detail p={selected} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
+            <div className="lhead">
+              <div><h1>Rio de Janeiro new developments for sale</h1><div className="sub"><b>{shown.length}</b> of {all.length} listings · source: lancamento.invexo.com.br/rj</div></div>
+              <label className="sort">Sort: <select value={sort} onChange={e => setSort(e.target.value)}><option value="rel">Default</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="walk">Walk score</option><option value="metro">Nearest metro</option><option value="size">Largest unit</option></select></label>
+            </div>
+            <div className="cards">
+              {shown.map(p => (
+                <article key={p.url} className="card" onClick={() => setSel(p.url)}>
+                  <div className="cimg"><img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                    <span className="stg" style={{ background: STAGE[stageOf(p.delivery)][1] }}>{STAGE[stageOf(p.delivery)][0].split(' (')[0]}</span>
+                    {p.walk?.score != null && <span className="ws">🚶 {p.walk.score}</span>}</div>
+                  <div className="cbody">
+                    <div className="cprice">{p.from_price ? <>From {money(p.from_price)}</> : 'Price on request'}</div>
+                    <div className="cspec">{[beds(p), area(p)?.split(' (')[0]].filter(Boolean).join(' · ') || '—'}</div>
+                    <div className="cname">{p.name}</div>
+                    <div className="caddr">{p.address ?? ''}</div>
+                    <div className="cfoot">{p.status === 'unknown' ? <span className="muted">Availability not stated</span> : <span className="badge">{unitsLeft(p)}</span>}{p.metro && <span>🚇 {p.metro.min} min</span>}</div>
+                    <div className="cmeta">{p.plans.length} floor plans · {p.gallery.length + 1} photos</div>
+                  </div>
+                </article>
+              ))}
+              {!shown.length && <p className="muted pad">No listings match these filters.</p>}
+            </div>
+          </>}
+        </section>
+        <div id="map" ref={el} />
+      </div>
       {zoom && <div className="lightbox" onClick={() => setZoom(null)}>
         <img src={zoom.list[zoom.i].full} referrerPolicy="no-referrer" alt="" onClick={e => e.stopPropagation()} />
         <span className="count">{zoom.i + 1} / {zoom.list.length} · ←/→ to browse, Esc to close</span></div>}
