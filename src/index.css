@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:#111}
+.app{display:flex;height:100vh}
+.side{width:340px;display:flex;flex-direction:column;border-right:1px solid #ddd;background:#fff}
+.side h1{font-size:16px;margin:0;padding:14px 14px 4px}
+.side .sub{padding:0 14px 8px;color:#666;font-size:12px}
+.side input{margin:0 14px 8px;padding:8px;border:1px solid #ccc;border-radius:6px}
+.list{overflow:auto;flex:1}
+.item{display:flex;gap:10px;padding:10px 14px;border-top:1px solid #eee;cursor:pointer}
+.item:hover,.item.on{background:#eef4ff}
+.item img{width:64px;height:48px;object-fit:cover;border-radius:4px;flex:none;background:#ddd}
+.item b{font-size:13px}.item small{display:block;color:#666;font-size:12px}
+#map{flex:1}
+.pop img{width:100%;border-radius:4px}.pop h4{margin:6px 0 2px}.pop p{margin:2px 0;font-size:12px}
+.pop a{display:inline-block;margin-top:6px;font-size:12px}
+.pin{width:14px;height:14px;border-radius:50%;background:#e8590c;border:2px solid #fff;box-shadow:0 0 3px #0008;cursor:pointer}
+.pin.on{background:#1971c2;width:20px;height:20px}
