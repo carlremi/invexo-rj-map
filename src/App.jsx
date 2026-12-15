@@ -18,14 +18,14 @@ const dateText = p => deliveryEn(p.delivery) ?? 'Not stated';
 const PMAX = 40e6;
 const toPrice = v => v <= 0 ? 0 : v >= 100 ? PMAX : Math.round(Math.pow(PMAX / 50e3, v / 100) * 50e3 / 5e3) * 5e3;   // log slider 0-100 -> R$ 50K .. 40M
 const toPos = p => p <= 50e3 ? 0 : Math.min(100, Math.round(100 * Math.log(p / 50e3) / Math.log(PMAX / 50e3)));
-const DEFAULT_F = { q: '', hood: '', city: '', stage: '', bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
+const DEFAULT_F = { q: '', hood: '', city: '', stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
 const GROUP = t => /cobertura|penthouse/i.test(t ?? '') ? 'penthouse' : /garden|casa/i.test(t ?? '') ? 'garden' : /studio/i.test(t ?? '') ? 'studio' : /loja|sala comercial/i.test(t ?? '') ? 'commercial' : /duplex/i.test(t ?? '') ? 'duplex' : 'apartment';
 function matches(p, F) {
   const t = `${p.name} ${p.neighborhood} ${p.builder} ${p.address}`.toLowerCase();
   if (F.q && !t.includes(F.q.toLowerCase())) return false;
   if (F.hood && p.neighborhood !== F.hood) return false;
   if (F.city && p.city !== F.city) return false;
-  if (F.stage && stageOf(p.delivery) !== F.stage) return false;
+  if (F.stage.length && !F.stage.includes(stageOf(p.delivery))) return false;
   const avail = p.units.filter(u => u.status === 'available');
   if (F.bd && !(avail.some(u => u.bedrooms >= +F.bd) || (!avail.length && p.beds_max >= +F.bd))) return false;
   if (F.areaMin && !((p.area_max ?? 0) >= +F.areaMin)) return false;
@@ -56,6 +56,10 @@ function Filters({ F, setF, hoods, cities }) {
   return (
     <div className="filters2">
       <input className="search" placeholder="Search name, neighborhood, developer, street…" value={F.q} onChange={e => set('q', e.target.value)} />
+      <div className="status">
+        {Object.entries(STAGE).map(([k, [l, c]]) => <label key={k} className={'schip' + (F.stage.includes(k) ? ' on' : '')} style={{ '--c': c }}>
+          <input type="checkbox" checked={F.stage.includes(k)} onChange={() => set('stage', toggle(F.stage, k))} /><i style={{ background: c }} />{l}</label>)}
+      </div>
       <button className="fbtn" onClick={() => setOpen(o => !o)}>{open ? '▾' : '▸'} Filters{active ? ` (${active} active)` : ''}</button>
       {active > 0 && <button className="fbtn link" onClick={() => setF({ ...DEFAULT_F, q: F.q })}>Reset</button>}
       {open && <div className="fpanel">
@@ -81,7 +85,7 @@ function Filters({ F, setF, hoods, cities }) {
           <select value={F.kind} onChange={e => set('kind', e.target.value)}><option value="">Any unit type</option><option value="studio">Studio</option><option value="apartment">Apartment</option><option value="garden">Garden / house</option><option value="duplex">Duplex</option><option value="penthouse">Penthouse</option><option value="commercial">Shop / office</option></select>
           <select value={F.bd} onChange={e => set('bd', e.target.value)}><option value="">Bedrooms</option>{[1, 2, 3, 4].map(n => <option key={n} value={n}>{n}+ bedrooms</option>)}</select>
           <input type="number" placeholder="Min m² (largest unit)" value={F.areaMin} onChange={e => set('areaMin', e.target.value)} />
-          <select value={F.stage} onChange={e => set('stage', e.target.value)}><option value="">Any stage</option>{Object.entries(STAGE).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}</select></div>
+</div>
         <div className="fgroup"><b>View (all selected)</b><div className="row">
           <Chk k="views" v="sea_view" label="Sea" /><Chk k="views" v="lagoon_view" label="Lagoon" /><Chk k="views" v="christ_view" label="Christ the Redeemer" /><Chk k="views" v="sugarloaf_view" label="Sugarloaf" /><Chk k="views" v="mountain_view" label="Mountain / forest" /><Chk k="amen" v="near_beach" label="Near beach" /></div></div>
         <div className="fgroup"><b>Features</b><div className="row">

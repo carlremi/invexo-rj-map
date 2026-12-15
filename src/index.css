@@ -42,3 +42,5 @@
 .prow{display:flex;gap:6px;align-items:center}.prow input{flex:1;min-width:0}.row{display:flex;flex-wrap:wrap;gap:4px 12px}.chk{display:flex;gap:4px;align-items:center;font-size:12px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}.chips span{background:#eef4ff;border-radius:12px;padding:2px 8px;font-size:12px}.facts p{margin:4px 0;font-size:13px}
 .side input[type=range]{margin:0;padding:0;width:100%}
+.status{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px}.schip{display:flex;align-items:center;gap:6px;font-size:12px;border:1px solid #ddd;border-radius:6px;padding:4px 8px;cursor:pointer}
+.schip input{display:none}.schip i{width:10px;height:10px;border-radius:50%;flex:none}.schip.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);font-weight:600}
