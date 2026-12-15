@@ -141,7 +141,8 @@ function Topbar({ F, setF, hoods, cities }) {
 
 const COMMERCIAL = /upside|offices|office|corporate|business|comercial/;
 
-function Detail({ p, F, onClose, onZoom }) {
+function Detail({ p, F, selUnit, onClose, onZoom }) {
+  useEffect(() => { if (selUnit >= 0) setTimeout(() => document.getElementById('u' + selUnit)?.scrollIntoView({ block: 'center' }), 60); }, [selUnit, p]);
   const hit = new Set(matchedUnits(p, F)); const dim = unitFilterOn(F);
   const avail = p.units.filter(u => u.status === 'available'), sold = p.units.filter(u => u.status === 'sold');
   const photos = [p.image, ...p.gallery].filter(Boolean).filter((u, i, a) => a.indexOf(u) === i).map(u => ({ full: u, thumb: u }));
@@ -170,7 +171,7 @@ function Detail({ p, F, onClose, onZoom }) {
       {p.units.length ? <div className="ucards">{p.units.map((u, ui) => {
         const mine = p.plans.map((pl, i) => pl.units.includes(ui) ? i : -1).filter(i => i >= 0);
         return (
-          <div key={ui} className={'ucard ' + u.status + (dim && !hit.has(u) ? ' nomatch' : '')}>
+          <div key={ui} id={'u' + ui} className={'ucard ' + u.status + (ui === selUnit ? ' picked' : '') + (dim && !hit.has(u) ? ' nomatch' : '')}>
             <div className="uhead"><b>{unitType(u.type)}</b><span>{u.status === 'sold' ? 'SOLD' : u.price ? money(u.price) : 'Price on request'}</span></div>
             <div className="uspec">{fmt(u.area)} m² ({sqft(u.area)} sq ft){u.bedrooms != null ? ` · ${fmt(u.bedrooms)} bd` : ''}{u.suites ? ` · ${fmt(u.suites)} suite${u.suites > 1 ? 's' : ''}` : ''}{u.parking ? ` · ${fmt(u.parking)} parking` : ''}</div>
             {mine.length ? <div className="uplans">{mine.map(i => <img key={i} src={p.plans[i].src} loading="lazy" alt="Floor plan" onClick={() => onZoom(plansAll, i)} />)}</div>
@@ -219,7 +220,7 @@ export default function App() {
   const el = useRef(null), map = useRef(null), markers = useRef(new Map());
   const [all, setAll] = useState([]);
   const [F, setF] = useState(DEFAULT_F);
-  const [sel, setSel] = useState(null), [zoom, setZoom] = useState(null);
+  const [selUnit, setSelUnit] = useState(-1), [sel, setSel] = useState(null), [zoom, setZoom] = useState(null);
 
   useEffect(() => {
     fetch('/properties.json').then(r => r.json()).then(setAll);
@@ -268,11 +269,13 @@ export default function App() {
   const [follow, setFollow] = useState(true);
   const skipUntil = useRef(0);
   const filtered = useMemo(() => all.filter(p => p.coords && matches(p, F)), [all, F]);
+  const entries = useMemo(() => filtered.flatMap(p => { const us = matchUnits(p, F) ?? []; return us.length ? us.map(u => ({ p, u, ui: p.units.indexOf(u) })) : [{ p, u: null, ui: -1 }]; }), [filtered, F]);
   const shown = useMemo(() => {
-    const l = follow && bounds ? filtered.filter(p => p.coords[0] >= bounds[0] && p.coords[0] <= bounds[2] && p.coords[1] >= bounds[1] && p.coords[1] <= bounds[3]) : filtered;
-    const key = { price_asc: p => priceOf(p, F) ?? 1e12, price_desc: p => -(priceOf(p, F) ?? 0), walk: p => -(p.walk?.score ?? -1), metro: p => p.metro?.min ?? 999, size: p => -(p.area_max ?? 0) }[sort];
+    const l = follow && bounds ? entries.filter(({ p }) => p.coords[0] >= bounds[0] && p.coords[0] <= bounds[2] && p.coords[1] >= bounds[1] && p.coords[1] <= bounds[3]) : entries;
+    const pr = e => e.u ? e.u.price : e.p.from_price, ar = e => e.u ? e.u.area : e.p.area_max;
+    const key = { price_asc: e => pr(e) ?? 1e12, price_desc: e => -(pr(e) ?? 0), walk: e => -(e.p.walk?.score ?? -1), metro: e => e.p.metro?.min ?? 999, size: e => -(ar(e) ?? 0) }[sort];
     return key ? [...l].sort((a, b) => key(a) - key(b)) : l;
-  }, [filtered, bounds, follow, sort, F]);
+  }, [entries, bounds, follow, sort]);
   const listRef = useRef(null);
   useEffect(() => { listRef.current?.scrollTo({ top: 0 }); }, [bounds]);
 
@@ -298,28 +301,30 @@ export default function App() {
       <Topbar F={F} setF={setF} hoods={hoods} cities={cities} />
       <div className="main">
         <section className="listpane" style={{ width: leftW }} ref={listRef}>
-          {selected ? <Detail p={selected} F={F} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
+          {selected ? <Detail p={selected} F={F} selUnit={selUnit} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
             <div className="lhead">
-              <div><h1>Rio de Janeiro new developments for sale</h1><div className="sub"><b>{shown.length}</b> {follow ? `in this map area · ${filtered.length} match filters · ` : `match filters · `}{all.length} total · source: lancamento.invexo.com.br/rj</div><label className="chk follow"><input type="checkbox" checked={follow} onChange={e => setFollow(e.target.checked)} />Search as I move the map</label></div>
+              <div><h1>Rio de Janeiro new developments for sale</h1><div className="sub"><b>{shown.length}</b> {follow ? `units for sale in this map area · ${entries.length} match filters · ` : `units match filters · `}{all.length} buildings · source: lancamento.invexo.com.br/rj</div><label className="chk follow"><input type="checkbox" checked={follow} onChange={e => setFollow(e.target.checked)} />Search as I move the map</label></div>
               <label className="sort">Sort: <select value={sort} onChange={e => setSort(e.target.value)}><option value="rel">Default</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="walk">Walk score</option><option value="metro">Nearest metro</option><option value="size">Largest unit</option></select></label>
             </div>
             <div className="cards">
-              {shown.map(p => (
-                <article key={p.url} className="card" onClick={() => setSel(p.url)}>
+              {shown.map(({ p, u, ui }) => {
+                const plan = u ? p.plans.find(pl => pl.units.includes(ui)) : null;
+                const specs = u ? `${fmt(u.area)} m² (${sqft(u.area)} sq ft)${u.bedrooms != null ? ` · ${fmt(u.bedrooms)} bd` : ''}${u.suites ? ` · ${fmt(u.suites)} ste` : ''}${u.parking ? ` · ${fmt(u.parking)} pk` : ''}` : [beds(p), area(p)?.split(' (')[0]].filter(Boolean).join(' · ') || '—';
+                return (
+                <article key={p.url + ':' + ui} className="card" onClick={() => { setSel(p.url); setSelUnit(ui); }}>
                   <div className="cimg"><img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
                     <span className="stg" style={{ background: STAGE[stageOf(p.delivery)][1] }}>{STAGE[stageOf(p.delivery)][0].split(' (')[0]}</span>
+                    {plan && <img className="pthumb" src={plan.src} loading="lazy" alt="Floor plan" />}
                     {p.walk?.score != null && <span className="ws">🚶 {p.walk.score}</span>}</div>
                   <div className="cbody">
-                    <div className="cprice">{priceOf(p, F) ? <>From {money(priceOf(p, F))}</> : 'Price on request'}</div>
-                    <div className="cspec">{[beds(p), area(p)?.split(' (')[0]].filter(Boolean).join(' · ') || '—'}</div>
-                    {unitFilterOn(F) && matchedUnits(p, F).length > 0 && <div className="cmatch">{matchedUnits(p, F).length} of {p.units.filter(u => u.status === 'available').length || p.units.length} units match your filters</div>}
+                    <div className="cprice">{(u ? u.price : p.from_price) ? money(u ? u.price : p.from_price) : 'Price on request'}</div>
+                    <div className="cspec">{u ? <b>{unitType(u.type)}</b> : null}{u ? ' · ' : ''}{specs}</div>
                     <div className="cname">{p.name}</div>
-                    <div className="caddr">{p.address ?? ''}</div>
-                    <div className="cfoot">{p.status === 'unknown' ? <span className="muted">Availability not stated</span> : <span className="badge">{unitsLeft(p)}</span>}{p.metro && <span>🚇 {p.metro.min} min</span>}</div>
-                    <div className="cmeta">{p.plans.length} floor plans · {p.gallery.length + 1} photos</div>
+                    <div className="caddr">{p.address ?? p.neighborhood}</div>
+                    <div className="cfoot">{!u ? <span className="muted">{p.status === 'unknown' ? 'Availability not stated' : 'Unit table not published'}</span> : <span className="badge">For sale</span>}{p.metro && <span>🚇 {p.metro.min} min</span>}</div>
+                    <div className="cmeta">{plan ? 'Floor plan matched' : u ? 'No matched plan' : `${p.plans.length} floor plans`} · {p.gallery.length + 1} photos in building</div>
                   </div>
-                </article>
-              ))}
+                </article>); })}
               {!shown.length && <p className="muted pad">No listings match these filters.</p>}
             </div>
           </>}
