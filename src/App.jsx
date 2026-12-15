@@ -14,19 +14,98 @@ const beds = p => p.beds_min == null ? null : p.beds_min === p.beds_max ? `${p.b
 const area = p => p.area_min == null ? null : `${rng(Math.round(p.area_min), Math.round(p.area_max))} m² (${sqft(p.area_min)}${p.area_max !== p.area_min ? '–' + sqft(p.area_max) : ''} sq ft)`;
 const unitsLeft = p => p.units_available ? `${p.units_available} unit type${p.units_available > 1 ? 's' : ''} available${p.units_sold ? `, ${p.units_sold} sold` : ''}` : 'Units available';
 const dateText = p => deliveryEn(p.delivery) ?? 'Not stated';
-const COMMERCIAL = /upside/;
+// ---------- filters ----------
+const PMAX = 40e6;
+const toPrice = v => v <= 0 ? 0 : v >= 100 ? PMAX : Math.round(Math.pow(PMAX / 50e3, v / 100) * 50e3 / 5e3) * 5e3;   // log slider 0-100 -> R$ 50K .. 40M
+const toPos = p => p <= 50e3 ? 0 : Math.min(100, Math.round(100 * Math.log(p / 50e3) / Math.log(PMAX / 50e3)));
+const DEFAULT_F = { q: '', hood: '', city: '', stage: '', bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
+const GROUP = t => /cobertura|penthouse/i.test(t ?? '') ? 'penthouse' : /garden|casa/i.test(t ?? '') ? 'garden' : /studio/i.test(t ?? '') ? 'studio' : /loja|sala comercial/i.test(t ?? '') ? 'commercial' : /duplex/i.test(t ?? '') ? 'duplex' : 'apartment';
+function matches(p, F) {
+  const t = `${p.name} ${p.neighborhood} ${p.builder} ${p.address}`.toLowerCase();
+  if (F.q && !t.includes(F.q.toLowerCase())) return false;
+  if (F.hood && p.neighborhood !== F.hood) return false;
+  if (F.city && p.city !== F.city) return false;
+  if (F.stage && stageOf(p.delivery) !== F.stage) return false;
+  const avail = p.units.filter(u => u.status === 'available');
+  if (F.bd && !(avail.some(u => u.bedrooms >= +F.bd) || (!avail.length && p.beds_max >= +F.bd))) return false;
+  if (F.areaMin && !((p.area_max ?? 0) >= +F.areaMin)) return false;
+  const priced = p.from_price != null;
+  if (F.pmin > 0 || F.pmax < PMAX) { if (!priced) { if (!F.pOnReq) return false; } else if (p.from_price < F.pmin || p.from_price > F.pmax) return false; }
+  else if (!priced && !F.pOnReq) return false;
+  if (F.floorsMin && !(p.building_floors >= +F.floorsMin)) return false;
+  if (F.floorsMax && !(p.building_floors <= +F.floorsMax)) return false;
+  if (F.levels.length && !F.levels.some(l => avail.some(u => GROUP(u.type) === l) || p.units.some(u => GROUP(u.type) === l && u.status !== 'sold'))) return false;
+  if (F.kind && !(avail.length ? avail : p.units).some(u => GROUP(u.type) === F.kind)) return false;
+  if (F.views.length && !F.views.every(v => p.f[v])) return false;
+  if (F.balcony && !p.f.balcony) return false;
+  if (F.airbnb && !(p.f.short_term_rental && !p.f.short_term_banned)) return false;
+  if (F.pets && !(p.f.pets && !p.f.pets_banned)) return false;
+  if (F.amen.length && !F.amen.every(a => p.f[a])) return false;
+  if (F.walkMin && !(p.walk?.score >= F.walkMin)) return false;
+  if (F.metroMax <= 30 && !(p.metro && p.metro.min <= F.metroMax)) return false;
+  return true;
+}
+const toggle = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+function Filters({ F, setF, hoods, cities }) {
+  const [open, setOpen] = useState(false);
+  const set = (k, v) => setF(f => ({ ...f, [k]: v }));
+  const active = Object.keys(DEFAULT_F).filter(k => JSON.stringify(F[k]) !== JSON.stringify(DEFAULT_F[k]) && k !== 'q').length;
+  const Chk = ({ k, v, label }) => <label className="chk"><input type="checkbox" checked={F[k].includes(v)} onChange={() => set(k, toggle(F[k], v))} />{label}</label>;
+  const Bool = ({ k, label }) => <label className="chk"><input type="checkbox" checked={F[k]} onChange={e => set(k, e.target.checked)} />{label}</label>;
+  const priceTxt = v => v === 0 ? '' : v;
+  return (
+    <div className="filters2">
+      <input className="search" placeholder="Search name, neighborhood, developer, street…" value={F.q} onChange={e => set('q', e.target.value)} />
+      <button className="fbtn" onClick={() => setOpen(o => !o)}>{open ? '▾' : '▸'} Filters{active ? ` (${active} active)` : ''}</button>
+      {active > 0 && <button className="fbtn link" onClick={() => setF({ ...DEFAULT_F, q: F.q })}>Reset</button>}
+      {open && <div className="fpanel">
+        <div className="fgroup"><b>Price (from-price, R$)</b>
+          <div className="prow"><input type="number" placeholder="Min" value={priceTxt(F.pmin)} onChange={e => set('pmin', +e.target.value || 0)} /><span>–</span><input type="number" placeholder="Max" value={F.pmax >= PMAX ? '' : F.pmax} onChange={e => set('pmax', +e.target.value || PMAX)} /></div>
+          <input type="range" min="0" max="100" value={toPos(F.pmin)} onChange={e => set('pmin', Math.min(toPrice(+e.target.value), F.pmax))} />
+          <input type="range" min="0" max="100" value={toPos(F.pmax)} onChange={e => set('pmax', Math.max(toPrice(+e.target.value), F.pmin))} />
+          <div className="small muted">{money(F.pmin || 0)} – {F.pmax >= PMAX ? 'any' : money(F.pmax)}</div>
+          <Bool k="pOnReq" label="Include “price on request”" /></div>
+        <div className="fgroup"><b>Location</b>
+          <select value={F.city} onChange={e => set('city', e.target.value)}><option value="">All cities</option>{cities.map(c => <option key={c}>{c}</option>)}</select>
+          <select value={F.hood} onChange={e => set('hood', e.target.value)}><option value="">All neighborhoods</option>{hoods.map(h => <option key={h}>{h}</option>)}</select>
+          <label className="small">Walkability score (How Walkable): {F.walkMin ? `≥ ${F.walkMin}` : 'any'}</label>
+          <input type="range" min="0" max="100" step="5" value={F.walkMin} onChange={e => set('walkMin', +e.target.value)} />
+          <label className="small">Walk to metro: {F.metroMax > 30 ? 'any' : `≤ ${F.metroMax} min`}</label>
+          <input type="range" min="3" max="31" value={F.metroMax} onChange={e => set('metroMax', +e.target.value)} />
+          <div className="small muted">Metro distance is a walking-route estimate to the nearest Rio metro station.</div></div>
+        <div className="fgroup"><b>Floor / building</b>
+          <div className="prow"><input type="number" placeholder="Bldg floors min" value={F.floorsMin} onChange={e => set('floorsMin', e.target.value)} /><span>–</span><input type="number" placeholder="max" value={F.floorsMax} onChange={e => set('floorsMax', e.target.value)} /></div>
+          <div className="small muted">Floors known for only ~14% of buildings.</div>
+          <div className="row"><Chk k="levels" v="garden" label="Garden / ground" /><Chk k="levels" v="apartment" label="Typical floor" /><Chk k="levels" v="penthouse" label="Penthouse / top" /></div></div>
+        <div className="fgroup"><b>Unit</b>
+          <select value={F.kind} onChange={e => set('kind', e.target.value)}><option value="">Any unit type</option><option value="studio">Studio</option><option value="apartment">Apartment</option><option value="garden">Garden / house</option><option value="duplex">Duplex</option><option value="penthouse">Penthouse</option><option value="commercial">Shop / office</option></select>
+          <select value={F.bd} onChange={e => set('bd', e.target.value)}><option value="">Bedrooms</option>{[1, 2, 3, 4].map(n => <option key={n} value={n}>{n}+ bedrooms</option>)}</select>
+          <input type="number" placeholder="Min m² (largest unit)" value={F.areaMin} onChange={e => set('areaMin', e.target.value)} />
+          <select value={F.stage} onChange={e => set('stage', e.target.value)}><option value="">Any stage</option>{Object.entries(STAGE).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}</select></div>
+        <div className="fgroup"><b>View (all selected)</b><div className="row">
+          <Chk k="views" v="sea_view" label="Sea" /><Chk k="views" v="lagoon_view" label="Lagoon" /><Chk k="views" v="christ_view" label="Christ the Redeemer" /><Chk k="views" v="sugarloaf_view" label="Sugarloaf" /><Chk k="views" v="mountain_view" label="Mountain / forest" /><Chk k="amen" v="near_beach" label="Near beach" /></div></div>
+        <div className="fgroup"><b>Features</b><div className="row">
+          <Bool k="balcony" label="Balcony / terrace" /><Bool k="airbnb" label="Airbnb / short-term possible" /><Bool k="pets" label="Dog / pet friendly" />
+          <Chk k="amen" v="pool" label="Pool" /><Chk k="amen" v="gym" label="Gym" /><Chk k="amen" v="rooftop" label="Rooftop" /><Chk k="amen" v="furnished" label="Furnished" /></div>
+          <div className="small muted">Airbnb / pet / balcony / view filters match what the developer’s page mentions; pages that are silent are excluded when a filter is on.</div></div>
+      </div>}
+    </div>);
+}
+
+const COMMERCIAL = /upside|offices|office|corporate|business|comercial/;
 
 function Detail({ p, onClose, onZoom }) {
   const avail = p.units.filter(u => u.status === 'available'), sold = p.units.filter(u => u.status === 'sold');
-  const photos = [p.image && { thumb: p.image, full: p.image }, ...p.gallery].filter(Boolean);
+  const photos = [p.image, ...p.gallery].filter(Boolean).filter((u, i, a) => a.indexOf(u) === i).map(u => ({ full: u, thumb: u }));
+  const plansAll = p.plans.map(pl => ({ full: pl.src, thumb: pl.src }));
   return (
     <div className="detail">
       <button className="back" onClick={onClose}>← All listings</button>
       <img className="hero" src={photos[0]?.thumb} referrerPolicy="no-referrer" alt={p.name} onClick={() => onZoom(photos, 0)} />
       <h2>{p.name}</h2>
-      <p className="badge">For sale · {unitsLeft(p)}</p>
+      {p.status === 'unknown' ? <p className="warn">Availability not stated on the source page</p> : <p className="badge">For sale · {unitsLeft(p)}</p>}
       {COMMERCIAL.test(p.slug) && <p className="warn">Note: commercial building (offices and shops), not residential.</p>}
-      <p className="addr">{p.address}, Rio de Janeiro{p.geo_precision === 'neighborhood' ? ' (map position approximate — neighborhood center)' : ''}</p>
+      <p className="addr">{p.address}{p.city !== 'Rio de Janeiro' ? `, ${p.city}` : ', Rio de Janeiro'}{p.geo_precision === 'neighborhood' ? ' (map position approximate — neighborhood center)' : ''}</p>
       <dl>
         <dt>Price from</dt><dd>{p.from_price ? money(p.from_price) : 'On request'}</dd>
         <dt>Stage / delivery</dt><dd>{STAGE[stageOf(p.delivery)][0]}{p.delivery && stageOf(p.delivery) === 'building' ? ` · ${dateText(p)}` : ''}</dd>
@@ -36,25 +115,43 @@ function Detail({ p, onClose, onZoom }) {
         <dt>Developer / builder</dt><dd>{p.builder ?? '–'}</dd>
         <dt>Project type</dt><dd>{works(p.works_type) ?? '–'}</dd>
       </dl>
+      <Facts p={p} />
       <p className="intro">{p.intro_en}</p>
 
-      <h3>Available units ({avail.length || '—'})</h3>
-      {avail.length ? <UnitTable units={avail} /> : <p className="muted">No unit-by-unit table on the source page; see ranges above.</p>}
-      {sold.length > 0 && <><h3 className="muted">Already sold ({sold.length})</h3><UnitTable units={sold} /></>}
+      <h3>Units & their floor plans</h3>
+      {p.units.length ? <div className="ucards">{p.units.map((u, ui) => {
+        const mine = p.plans.map((pl, i) => pl.units.includes(ui) ? i : -1).filter(i => i >= 0);
+        return (
+          <div key={ui} className={'ucard ' + u.status}>
+            <div className="uhead"><b>{unitType(u.type)}</b><span>{u.status === 'sold' ? 'SOLD' : u.price ? money(u.price) : 'Price on request'}</span></div>
+            <div className="uspec">{fmt(u.area)} m² ({sqft(u.area)} sq ft){u.bedrooms != null ? ` · ${fmt(u.bedrooms)} bd` : ''}{u.suites ? ` · ${fmt(u.suites)} suite${u.suites > 1 ? 's' : ''}` : ''}{u.parking ? ` · ${fmt(u.parking)} parking` : ''}</div>
+            {mine.length ? <div className="uplans">{mine.map(i => <img key={i} src={p.plans[i].src} loading="lazy" alt="Floor plan" onClick={() => onZoom(plansAll, i)} />)}</div>
+              : <div className="muted small">{p.plans.length ? 'No plan matched to this unit by size — see all project plans below.' : 'No floor plan published for this project.'}</div>}
+          </div>);
+      })}</div> : <p className="muted">No unit-by-unit table on the source page; see ranges above.</p>}
 
-      <h3>Floor plans ({p.floorplans.length})</h3>
-      {p.floorplans.length ? (
-        <>
-          <p className="muted small">The source site publishes plans per project, not per unit type — match them to the units above by size.</p>
-          <div className="grid">{p.floorplans.map((f, i) => <img key={f.full} src={f.thumb} loading="lazy" referrerPolicy="no-referrer" alt={`Floor plan ${i + 1}`} onClick={() => onZoom(p.floorplans, i)} />)}</div>
-        </>
-      ) : <p className="muted">The source page has no floor plans published for this project.</p>}
+      <h3>All floor plans for this project ({p.plans.length})</h3>
+      {p.plans.length ? <div className="grid">{p.plans.map((f, i) => <img key={f.src} src={f.src} loading="lazy" alt={`Floor plan ${i + 1}`} onClick={() => onZoom(plansAll, i)} />)}</div>
+        : <p className="muted">The source page has no floor plans published for this project.</p>}
 
       <h3>Photos & renders ({photos.length})</h3>
       <div className="grid">{photos.map((f, i) => <img key={f.full + i} src={f.thumb} loading="lazy" referrerPolicy="no-referrer" alt="" onClick={() => onZoom(photos, i)} />)}</div>
       <a className="src" href={p.url} target="_blank" rel="noopener">Original listing page (Portuguese) ↗</a>
     </div>
   );
+}
+
+const FLAGS = [['sea_view', 'Sea view'], ['lagoon_view', 'Lagoon view'], ['christ_view', 'Christ the Redeemer view'], ['sugarloaf_view', 'Sugarloaf view'], ['mountain_view', 'Mountain / forest view'], ['near_beach', 'Near the beach'], ['balcony', 'Balcony / terrace'], ['pool', 'Pool'], ['gym', 'Gym'], ['rooftop', 'Rooftop / solarium'], ['furnished', 'Furnished / decorated'], ['short_term_rental', 'Airbnb / short-term rental mentioned'], ['pets', 'Pet amenities mentioned']];
+function Facts({ p }) {
+  const on = FLAGS.filter(([k]) => p.f[k]);
+  return (
+    <div className="facts">
+      <div className="chips">{on.length ? on.map(([k, l]) => <span key={k} title={p.evidence?.[k] ? '“…' + p.evidence[k] + '…” (Portuguese source text)' : ''}>{l}</span>) : <span className="muted">No view/amenity keywords found on the source page</span>}</div>
+      <p className="small muted">Tags come from keywords on the developer’s page; a missing tag means “not mentioned”, not “no”. Hover a tag for the source sentence.</p>
+      <p>{p.metro ? <>🚇 <b>{p.metro.min} min walk</b> ({p.metro.meters.toLocaleString('en-US')} m) to {p.metro.station} metro station{p.metro.via === 'estimate' ? ' (estimated)' : ''}{p.metro.precise ? '' : ' — approximate, pin is neighborhood-level'}</> : <span className="muted">🚇 No metro station within ~4 km</span>}</p>
+      {p.walk?.score != null && <p>🚶 <b>Walkability {p.walk.score}/100</b> — {p.walk.rating}{p.geo_precision === 'neighborhood' ? ' (neighborhood-center position)' : ''} · <a href={p.walk.url} target="_blank" rel="noopener">view on How Walkable ↗</a><br /><span className="small muted">Score for this address from <a href="https://howwalkable.com" target="_blank" rel="noopener">How Walkable</a> (CC BY 4.0); pin position is geocoded from the listing’s street address.</span></p>}
+      {p.building_floors && <p>🏢 {p.building_floors} floors (per page)</p>}
+    </div>);
 }
 
 function UnitTable({ units }) {
@@ -73,46 +170,55 @@ const popupHtml = p => `<div class="pop">${p.image ? `<img src="${p.image}" refe
 export default function App() {
   const el = useRef(null), map = useRef(null), markers = useRef(new Map());
   const [all, setAll] = useState([]);
-  const [q, setQ] = useState(''), [hood, setHood] = useState(''), [stage, setStage] = useState(''), [bd, setBd] = useState(''), [maxPrice, setMaxPrice] = useState('');
+  const [F, setF] = useState(DEFAULT_F);
   const [sel, setSel] = useState(null), [zoom, setZoom] = useState(null);
 
   useEffect(() => {
-    Promise.all([fetch('/properties.json').then(r => r.json()), fetch('/intro_en.json').then(r => r.json())])
-      .then(([ps, en]) => setAll(ps.map(p => ({ ...p, intro_en: en[p.slug] }))));
+    fetch('/properties.json').then(r => r.json()).then(setAll);
   }, []);
+  const geo = useRef(null);
   useEffect(() => {
     if (map.current) return;
-    map.current = new mapboxgl.Map({ container: el.current, style: 'mapbox://styles/mapbox/light-v11', center: [-43.25, -22.95], zoom: 10.5 });
-    map.current.addControl(new mapboxgl.NavigationControl());
+    const m = map.current = new mapboxgl.Map({ container: el.current, style: 'mapbox://styles/mapbox/light-v11', center: [-43.25, -22.95], zoom: 10.5 });
+    m.addControl(new mapboxgl.NavigationControl());
+    m.on('load', () => {
+      m.addSource('p', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, cluster: true, clusterRadius: 38, clusterMaxZoom: 14 });
+      m.addLayer({ id: 'clusters', type: 'circle', source: 'p', filter: ['has', 'point_count'], paint: { 'circle-color': '#364fc7', 'circle-opacity': .85, 'circle-radius': ['step', ['get', 'point_count'], 14, 10, 18, 50, 24], 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' } });
+      m.addLayer({ id: 'cluster-n', type: 'symbol', source: 'p', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 12 }, paint: { 'text-color': '#fff' } });
+      m.addLayer({ id: 'pts', type: 'circle', source: 'p', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['get', 'color'], 'circle-radius': 7, 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' } });
+      m.addLayer({ id: 'sel', type: 'circle', source: 'p', filter: ['==', ['get', 'url'], ''], paint: { 'circle-color': 'rgba(0,0,0,0)', 'circle-radius': 13, 'circle-stroke-width': 3, 'circle-stroke-color': '#111' } });
+      m.on('click', 'clusters', e => { const f = m.queryRenderedFeatures(e.point, { layers: ['clusters'] })[0]; m.getSource('p').getClusterExpansionZoom(f.properties.cluster_id, (err, z) => !err && m.easeTo({ center: f.geometry.coordinates, zoom: z + .5 })); });
+      m.on('click', 'pts', e => setSel(e.features[0].properties.url));
+      const pop = new mapboxgl.Popup({ closeButton: false, closeOnClick: false, offset: 12 });
+      m.on('mouseenter', 'pts', e => { m.getCanvas().style.cursor = 'pointer'; const f = e.features[0]; pop.setLngLat(f.geometry.coordinates).setHTML(`<b>${f.properties.name}</b><br>${f.properties.neighborhood}<br>${f.properties.line}`).addTo(m); });
+      m.on('mouseleave', 'pts', () => { m.getCanvas().style.cursor = ''; pop.remove(); });
+      m.on('mouseenter', 'clusters', () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', 'clusters', () => m.getCanvas().style.cursor = '');
+      geo.current = true; setMapReady(true);
+    });
   }, []);
+  const [mapReady, setMapReady] = useState(false);
   useEffect(() => {
     const k = e => { if (!zoom) return; if (e.key === 'Escape') setZoom(null); if (e.key === 'ArrowRight') setZoom(z => ({ ...z, i: (z.i + 1) % z.list.length })); if (e.key === 'ArrowLeft') setZoom(z => ({ ...z, i: (z.i - 1 + z.list.length) % z.list.length })); };
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, [zoom]);
 
-  const hoods = useMemo(() => [...new Set(all.map(p => p.neighborhood))].sort(), [all]);
-  const shown = useMemo(() => all.filter(p => p.coords
-    && `${p.name} ${p.neighborhood} ${p.builder} ${p.address}`.toLowerCase().includes(q.toLowerCase())
-    && (!hood || p.neighborhood === hood) && (!stage || stageOf(p.delivery) === stage)
-    && (!bd || p.units.some(u => u.status === 'available' && u.bedrooms >= +bd) || (!p.units.length && p.beds_max >= +bd))
-    && (!maxPrice || (p.from_price && p.from_price <= +maxPrice))), [all, q, hood, stage, bd, maxPrice]);
+  const hoods = useMemo(() => [...new Set(all.map(p => p.neighborhood).filter(Boolean))].sort(), [all]);
+  const shown = useMemo(() => all.filter(p => p.coords && matches(p, F)), [all, F]);
 
   useEffect(() => {
-    markers.current.forEach(m => m.remove()); markers.current.clear();
-    shown.forEach(p => {
-      const pin = document.createElement('div'); pin.className = 'pin'; pin.style.background = STAGE[stageOf(p.delivery)][1];
-      pin.addEventListener('click', () => setSel(p.url));
-      markers.current.set(p.url, new mapboxgl.Marker({ element: pin }).setLngLat(p.coords)
-        .setPopup(new mapboxgl.Popup({ offset: 14, maxWidth: '300px' }).setHTML(popupHtml(p))).addTo(map.current));
-    });
-    if (shown.length && shown.length < all.length) { const b = new mapboxgl.LngLatBounds(); shown.forEach(p => b.extend(p.coords)); map.current.fitBounds(b, { padding: 80, maxZoom: 14 }); }
-  }, [shown]);
+    if (!mapReady) return;
+    const m = map.current;
+    m.getSource('p').setData({ type: 'FeatureCollection', features: shown.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: p.coords },
+      properties: { url: p.url, name: p.name, neighborhood: p.neighborhood ?? '', color: STAGE[stageOf(p.delivery)][1], line: [beds(p), p.from_price ? 'from ' + money(p.from_price) : 'price on request'].filter(Boolean).join(' · ') } })) });
+    if (shown.length && shown.length < all.length) { const b = new mapboxgl.LngLatBounds(); shown.forEach(p => b.extend(p.coords)); m.fitBounds(b, { padding: 80, maxZoom: 14 }); }
+  }, [shown, mapReady]);
 
   useEffect(() => {
-    markers.current.forEach((m, url) => m.getElement().classList.toggle('on', url === sel));
-    const p = all.find(x => x.url === sel), m = markers.current.get(sel);
-    if (p && m) { map.current.flyTo({ center: p.coords, zoom: Math.max(map.current.getZoom(), 14) }); if (!m.getPopup().isOpen()) m.togglePopup(); }
-  }, [sel]);
+    if (!mapReady) return;
+    map.current.setFilter('sel', ['==', ['get', 'url'], sel ?? '']);
+    const p = all.find(x => x.url === sel);
+    if (p) map.current.flyTo({ center: p.coords, zoom: Math.max(map.current.getZoom(), 15) });
+  }, [sel, mapReady]);
 
   const selected = all.find(p => p.url === sel);
   return (
@@ -121,20 +227,14 @@ export default function App() {
         {selected ? <Detail p={selected} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
           <h1>Rio de Janeiro — new developments for sale</h1>
           <div className="sub">{shown.length} of {all.length} developments with units for sale · source: lancamento.invexo.com.br/rj (each listing's own page, translated from Portuguese)</div>
-          <input placeholder="Search name, neighborhood, developer, street…" value={q} onChange={e => setQ(e.target.value)} />
-          <div className="filters">
-            <select value={hood} onChange={e => setHood(e.target.value)}><option value="">All neighborhoods</option>{hoods.map(h => <option key={h}>{h}</option>)}</select>
-            <select value={stage} onChange={e => setStage(e.target.value)}><option value="">Any stage</option>{Object.entries(STAGE).map(([k, [l]]) => <option key={k} value={k}>{l}</option>)}</select>
-            <select value={bd} onChange={e => setBd(e.target.value)}><option value="">Bedrooms</option>{[1, 2, 3, 4].map(n => <option key={n} value={n}>{n}+ bedrooms</option>)}</select>
-            <select value={maxPrice} onChange={e => setMaxPrice(e.target.value)}><option value="">Max price</option>{[500e3, 1e6, 2e6, 3e6, 6e6].map(n => <option key={n} value={n}>up to {money(n)}</option>)}</select>
-          </div>
+          <Filters F={F} setF={setF} hoods={hoods} cities={[...new Set(all.map(p => p.city))].sort()} />
           <div className="legend">{Object.values(STAGE).map(([l, c]) => <span key={l}><i style={{ background: c }} />{l}</span>)}</div>
           <div className="list">
             {shown.map(p => (
               <div key={p.url} className="item" onClick={() => setSel(p.url)}>
                 <img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
                 <div><b>{p.name}</b><small>{p.neighborhood} · {p.address}</small><small>{[beds(p), area(p)].filter(Boolean).join(' · ')}</small>
-                  <small>{p.from_price ? 'From ' + money(p.from_price) : 'Price on request'} · {p.floorplans.length} floor plans · {p.gallery.length} photos</small><small className="badge">For sale · {unitsLeft(p)}</small></div>
+                  <small>{p.from_price ? 'From ' + money(p.from_price) : 'Price on request'} · {p.plans.length} floor plans · {p.gallery.length} photos</small><small className="badge">For sale · {unitsLeft(p)}</small>{p.walk?.score != null && <small>🚶 Walk score <b>{p.walk.score}</b>/100{p.metro ? ` · 🚇 ${p.metro.min} min` : ''}</small>}</div>
               </div>
             ))}
           </div>

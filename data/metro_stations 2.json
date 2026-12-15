@@ -1,0 +1,330 @@
+[
+ {
+  "name": "Uruguai",
+  "coords": [
+   -43.24445,
+   -22.9321
+  ],
+  "matched": "Rua Uruguai, Tijuca, Rio de Janeiro - Rio de Janeiro, 20511, Brazil"
+ },
+ {
+  "name": "Saens Peña",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "São Francisco Xavier",
+  "coords": [
+   -43.239827,
+   -22.906558
+  ],
+  "matched": "Rua São Francisco Xavier, São Francisco Xavier, Rio de Janeiro - Rio de Janeiro, 20550, Brazil"
+ },
+ {
+  "name": "Afonso Pena",
+  "coords": [
+   -43.22319,
+   -22.912815
+  ],
+  "matched": "Rua Afonso Pena, Maracanã, Rio de Janeiro - Rio de Janeiro, 20271, Brazil"
+ },
+ {
+  "name": "Estácio",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Praça Onze",
+  "coords": [
+   -43.269899,
+   -22.994975
+  ],
+  "matched": "Rua Rio De Janeiro, São Conrado, Rio de Janeiro - Rio de Janeiro, 22610, Brazil"
+ },
+ {
+  "name": "Cidade Nova",
+  "coords": [
+   -43.248903,
+   -22.989461
+  ],
+  "matched": "Rua Cidade Nova, Rocinha, Rio de Janeiro - Rio de Janeiro, 22451, Brazil"
+ },
+ {
+  "name": "Central",
+  "coords": [
+   -43.260025,
+   -22.87788
+  ],
+  "matched": "Rua Central, Higienópolis, Rio de Janeiro - Rio de Janeiro, 21050, Brazil"
+ },
+ {
+  "name": "Presidente Vargas",
+  "coords": [
+   -43.21043,
+   -22.911697
+  ],
+  "matched": "Avenida Presidente Vargas, Praça Da Bandeira, Rio de Janeiro - Rio de Janeiro, 20260, Brazil"
+ },
+ {
+  "name": "Uruguaiana",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Carioca",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Cinelândia",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Glória",
+  "coords": [
+   -43.263386,
+   -22.889837
+  ],
+  "matched": "Travessa Gloria, Jacarezinho, Rio de Janeiro - Rio de Janeiro, 20970, Brazil"
+ },
+ {
+  "name": "Catete",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Largo do Machado",
+  "coords": [
+   -43.178843,
+   -22.931233
+  ],
+  "matched": "Largo Do Machado, Catete, Rio de Janeiro - Rio de Janeiro, 22221, Brazil"
+ },
+ {
+  "name": "Flamengo",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Botafogo",
+  "coords": [
+   -43.442228,
+   -22.803024
+  ],
+  "matched": "Rua Botafogo, Mesquita - Rio de Janeiro, 26585, Brazil"
+ },
+ {
+  "name": "Cardeal Arcoverde",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Siqueira Campos",
+  "coords": [
+   -43.378578,
+   -22.806351
+  ],
+  "matched": "Rua Siqueira Campos, Engenheiro Belford, São João de Meriti - Rio de Janeiro, 25520, Brazil"
+ },
+ {
+  "name": "Cantagalo",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "General Osório",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Nossa Senhora da Paz",
+  "coords": [
+   -43.339569,
+   -22.894876
+  ],
+  "matched": "Beco Nossa Senhora Da Paz, Praça Seca, Rio de Janeiro - Rio de Janeiro, 21320, Brazil"
+ },
+ {
+  "name": "Antero de Quental",
+  "coords": [
+   -43.289448,
+   -22.843313
+  ],
+  "matched": "Travessa Antero, Penha, Rio de Janeiro - Rio de Janeiro, 21070, Brazil"
+ },
+ {
+  "name": "Pavuna",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Engenheiro Rubens Paiva",
+  "coords": [
+   -43.380238,
+   -22.805031
+  ],
+  "matched": "Rua Rubens Paiva, Engenheiro Belford, São João de Meriti - Rio de Janeiro, 25520, Brazil"
+ },
+ {
+  "name": "Acari/Fazenda Botafogo",
+  "coords": [
+   -43.352872,
+   -22.831402
+  ],
+  "matched": "Caminho Fazenda Botafogo, Coelho Neto, Rio de Janeiro - Rio de Janeiro, 21530, Brazil"
+ },
+ {
+  "name": "Coelho Neto",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Colégio",
+  "coords": [
+   -43.269899,
+   -22.994975
+  ],
+  "matched": "Rua Rio De Janeiro, São Conrado, Rio de Janeiro - Rio de Janeiro, 22610, Brazil"
+ },
+ {
+  "name": "Irajá",
+  "coords": [
+   -43.324634,
+   -22.823765
+  ],
+  "matched": "Iraja, Irajá, Rio de Janeiro - Rio de Janeiro, 21230, Brazil"
+ },
+ {
+  "name": "Vicente de Carvalho",
+  "coords": [
+   -43.300144,
+   -22.846513
+  ],
+  "matched": "Rua Helvetia, Penha Circular, Rio de Janeiro - Rio de Janeiro, 21221, Brazil"
+ },
+ {
+  "name": "Thomaz Coelho",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Engenho da Rainha",
+  "coords": [
+   -43.286022,
+   -22.871224
+  ],
+  "matched": "Rua Engenho Da Rainha, Inhaúma, Rio de Janeiro - Rio de Janeiro, 20765, Brazil"
+ },
+ {
+  "name": "Inhaúma",
+  "coords": [
+   -43.269899,
+   -22.994975
+  ],
+  "matched": "Rua Rio De Janeiro, São Conrado, Rio de Janeiro - Rio de Janeiro, 22610, Brazil"
+ },
+ {
+  "name": "Nova América/Del Castilho",
+  "coords": [
+   -43.263813,
+   -22.916455
+  ],
+  "matched": "Rua Nova, Engenho Novo, Rio de Janeiro - Rio de Janeiro, 20715, Brazil"
+ },
+ {
+  "name": "Maria da Graça",
+  "coords": [
+   -43.345181,
+   -22.826356
+  ],
+  "matched": "Rua Maria Da Graca, Acari, Rio de Janeiro - Rio de Janeiro, 21531, Brazil"
+ },
+ {
+  "name": "Triagem",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "Maracanã",
+  "coords": [
+   -43.252112,
+   -22.882532
+  ],
+  "matched": "Rua Maracanã, Manguinhos, Rio de Janeiro - Rio de Janeiro, 21050, Brazil"
+ },
+ {
+  "name": "São Cristóvão",
+  "coords": [
+   -43.279908,
+   -22.86246
+  ],
+  "matched": "Rua São Cristóvão, Complexo Do Alemão, Rio de Janeiro - Rio de Janeiro, 21061, Brazil"
+ },
+ {
+  "name": "Gávea",
+  "coords": [
+   -43.324081,
+   -22.848337
+  ],
+  "matched": "Travessa Metro, Irajá, Rio de Janeiro - Rio de Janeiro, 21371, Brazil"
+ },
+ {
+  "name": "São Conrado",
+  "coords": [
+   -43.269899,
+   -22.994975
+  ],
+  "matched": "Rua Rio De Janeiro, São Conrado, Rio de Janeiro - Rio de Janeiro, 22610, Brazil"
+ },
+ {
+  "name": "Jardim Oceânico",
+  "coords": [
+   -43.413267,
+   -22.817009
+  ],
+  "matched": "Rua Jardim, Centro De Olinda, Nilópolis - Rio de Janeiro, 26510, Brazil"
+ }
+]

@@ -1,0 +1,296 @@
+[
+ {
+  "name": "Acari / Fazenda Botafogo",
+  "coords": [
+   -43.3493,
+   -22.825
+  ]
+ },
+ {
+  "name": "Afonso Pena / Tijuca",
+  "coords": [
+   -43.2177,
+   -22.9184
+  ]
+ },
+ {
+  "name": "Antero de Quental / Leblon",
+  "coords": [
+   -43.2236,
+   -22.9845
+  ]
+ },
+ {
+  "name": "Botafogo",
+  "coords": [
+   -43.1842,
+   -22.9504
+  ]
+ },
+ {
+  "name": "Cantagalo / Copacabana",
+  "coords": [
+   -43.1945,
+   -22.9755
+  ]
+ },
+ {
+  "name": "Cardeal Arcoverde / Copacabana",
+  "coords": [
+   -43.1814,
+   -22.9638
+  ]
+ },
+ {
+  "name": "Carioca / Centro",
+  "coords": [
+   -43.178,
+   -22.9076
+  ]
+ },
+ {
+  "name": "Catete",
+  "coords": [
+   -43.1766,
+   -22.926
+  ]
+ },
+ {
+  "name": "Central do Brasil / Centro",
+  "coords": [
+   -43.1911,
+   -22.9046
+  ]
+ },
+ {
+  "name": "Cidade Nova",
+  "coords": [
+   -43.2063,
+   -22.9087
+  ]
+ },
+ {
+  "name": "Cinelândia / Centro",
+  "coords": [
+   -43.1757,
+   -22.9109
+  ]
+ },
+ {
+  "name": "Coelho Neto",
+  "coords": [
+   -43.3429,
+   -22.8319
+  ]
+ },
+ {
+  "name": "Colégio",
+  "coords": [
+   -43.3345,
+   -22.8427
+  ]
+ },
+ {
+  "name": "Del Castilho",
+  "coords": [
+   -43.2719,
+   -22.8793
+  ]
+ },
+ {
+  "name": "Engenheiro Rubens Paiva",
+  "coords": [
+   -43.3585,
+   -22.8163
+  ]
+ },
+ {
+  "name": "Engenho da Rainha",
+  "coords": [
+   -43.2974,
+   -22.8679
+  ]
+ },
+ {
+  "name": "Estácio",
+  "coords": [
+   -43.2066,
+   -22.9135
+  ]
+ },
+ {
+  "name": "Flamengo",
+  "coords": [
+   -43.1785,
+   -22.9372
+  ]
+ },
+ {
+  "name": "General Osório / Ipanema",
+  "coords": [
+   -43.1964,
+   -22.9821
+  ]
+ },
+ {
+  "name": "Glória",
+  "coords": [
+   -43.1766,
+   -22.9206
+  ]
+ },
+ {
+  "name": "Gávea",
+  "coords": [
+   -43.2323,
+   -22.9795
+  ]
+ },
+ {
+  "name": "Inhaúma",
+  "coords": [
+   -43.2835,
+   -22.8746
+  ]
+ },
+ {
+  "name": "Irajá",
+  "coords": [
+   -43.3233,
+   -22.848
+  ]
+ },
+ {
+  "name": "Jardim Oceânico / Barra da Tijuca",
+  "coords": [
+   -43.311,
+   -23.0068
+  ]
+ },
+ {
+  "name": "Jardim de Alah / Leblon",
+  "coords": [
+   -43.2163,
+   -22.9837
+  ]
+ },
+ {
+  "name": "Largo do Machado",
+  "coords": [
+   -43.1777,
+   -22.9311
+  ]
+ },
+ {
+  "name": "Maria da Graça",
+  "coords": [
+   -43.2602,
+   -22.8815
+  ]
+ },
+ {
+  "name": "Nossa Senhora da Paz / Ipanema",
+  "coords": [
+   -43.206,
+   -22.9837
+  ]
+ },
+ {
+  "name": "Pavuna",
+  "coords": [
+   -43.3655,
+   -22.8063
+  ]
+ },
+ {
+  "name": "Praça Onze",
+  "coords": [
+   -43.2003,
+   -22.9099
+  ]
+ },
+ {
+  "name": "Rei Pelé / Maracanã",
+  "coords": [
+   -43.2339,
+   -22.9097
+  ]
+ },
+ {
+  "name": "Saara / Presidente Vargas",
+  "coords": [
+   -43.1862,
+   -22.9033
+  ]
+ },
+ {
+  "name": "Saens Peña / Tijuca",
+  "coords": [
+   -43.2326,
+   -22.9242
+  ]
+ },
+ {
+  "name": "Siqueira Campos / Copacabana",
+  "coords": [
+   -43.1873,
+   -22.9673
+  ]
+ },
+ {
+  "name": "São Conrado",
+  "coords": [
+   -43.255,
+   -22.9912
+  ]
+ },
+ {
+  "name": "São Cristóvão",
+  "coords": [
+   -43.221,
+   -22.9097
+  ]
+ },
+ {
+  "name": "São Francisco Xavier / Tijuca",
+  "coords": [
+   -43.2237,
+   -22.9206
+  ]
+ },
+ {
+  "name": "Thomáz Coelho",
+  "coords": [
+   -43.3068,
+   -22.8626
+  ]
+ },
+ {
+  "name": "Triagem",
+  "coords": [
+   -43.2445,
+   -22.8969
+  ]
+ },
+ {
+  "name": "Uruguai / Tijuca",
+  "coords": [
+   -43.2383,
+   -22.9309
+  ]
+ },
+ {
+  "name": "Uruguaiana / Engenheiro Fernando Mac Dowell",
+  "coords": [
+   -43.1818,
+   -22.9029
+  ]
+ },
+ {
+  "name": "Vicente de Carvalho",
+  "coords": [
+   -43.3132,
+   -22.854
+  ]
+ }
+]

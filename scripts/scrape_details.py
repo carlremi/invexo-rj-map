@@ -6,7 +6,18 @@ import json, re, html, pathlib, urllib.request
 from html.parser import HTMLParser
 root = pathlib.Path(__file__).resolve().parent.parent
 (root/'raw/details').mkdir(parents=True, exist_ok=True)
-listings = json.loads((root/'data/listings.json').read_text())
+def base_from_page(url):
+    slug=url.rstrip('/').split('/')[-1]; f=root/f'raw/details/{slug}.html'
+    if not f.exists(): f.write_bytes(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})).read())
+    h=f.read_text(encoding='utf8')
+    nm=re.search(r'<h1[^>]*>(.*?)</h1>',h,re.S); im=re.search(r'property="og:image" content="([^"]+)"',h)
+    ad=re.search(r'Endereço</span>\s*<span class="go-fact-value">(.*?)</span>',h,re.S)
+    segs=[x.strip() for x in html.unescape(re.sub(r'<[^>]+>','',ad.group(1)) if ad else '').replace(' - ',', ').split(',') if x.strip()]
+    segs=[x for x in segs if x.lower() not in ('rio de janeiro','rj','brasil')]
+    hood=segs[-1] if len(segs)>1 or (segs and not re.search(r'\d|^(rua|av|avenida|estrada|travessa|praça|largo)\b',segs[0],re.I)) else None
+    return {'name':html.unescape(re.sub(r'<[^>]+>','',nm.group(1))).strip() if nm else slug,'url':url,'city':'Rio de Janeiro','neighborhood':hood,
+            'image':im.group(1) if im else None}
+listings=[base_from_page(u.strip()) for u in (root/'raw/urls.txt').read_text().split() if u.strip()]
 
 class P(HTMLParser):
     def __init__(s): super().__init__(); s.skip=0; s.tables=[]; s.cur=None; s.row=None; s.cell=None; s.lines=[]; s.buf=''
