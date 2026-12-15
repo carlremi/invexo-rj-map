@@ -78,6 +78,13 @@ for l in listings:
     else: status='unknown'
     areas=[u['area'] for u in units if u['area']] or rng
     beds=[u['bedrooms'] for u in avail if u['bedrooms']]
+    raw=f.read_text(encoding='utf8')
+    def media(kind):
+        full=list(dict.fromkeys(re.findall(r'data-lightbox="%s"[^>]*?data-src="([^"]+)"'%kind,raw)))
+        return [{'full':u,'thumb':re.sub(r'-scaled(\.\w+)$',r'\1',u)} for u in full]
+    gallery,plans=media('gallery'),media('floorplans')
+    j=next((k for k,x in enumerate(L) if x=='Ver Valores'),None)
+    intro=L[j-1] if j else ''
     desc=next((x for x in L if len(x)>120 and slug.split('-')[0] in x.lower()), '')
     out.append({**l,'slug':slug,'address':after('Endereço'),'works_type':after('Tipo de Obra'),
         'total_units':(lambda v: int(v) if v and v.isdigit() else None)(after('Unidades')),
@@ -85,7 +92,7 @@ for l in listings:
         'units':units,'units_available':len(avail),'units_sold':len(sold),
         'area_min':min(areas) if areas else None,'area_max':max(areas) if areas else None,
         'beds_min':min(beds) if beds else None,'beds_max':max(beds) if beds else None,
-        'summary':desc[:400]})
+        'summary':desc[:400],'intro_pt':intro,'gallery':gallery,'floorplans':plans})
 (root/'data/properties.json').write_text(json.dumps(out,ensure_ascii=False,indent=1))
 import collections
 print(collections.Counter(o['status'] for o in out), 'no unit table:',sum(1 for o in out if not o['units']))
