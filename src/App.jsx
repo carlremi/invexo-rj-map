@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import { unitType, delivery as deliveryEn, works } from './i18n.js';
 
@@ -14,16 +14,43 @@ const beds = p => p.beds_min == null ? null : p.beds_min === p.beds_max ? `${p.b
 const area = p => p.area_min == null ? null : `${rng(Math.round(p.area_min), Math.round(p.area_max))} m² (${sqft(p.area_min)}${p.area_max !== p.area_min ? '–' + sqft(p.area_max) : ''} sq ft)`;
 const unitsLeft = p => p.units_available ? `${p.units_available} unit type${p.units_available > 1 ? 's' : ''} available${p.units_sold ? `, ${p.units_sold} sold` : ''}` : 'Units available';
 const dateText = p => deliveryEn(p.delivery) ?? 'Not stated';
+
+// ---------- affordability model ----------
+const MON = { janeiro: 1, fevereiro: 2, 'março': 3, marco: 3, abril: 4, maio: 5, junho: 6, julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12 };
+const monthsToKeys = (d, def) => {
+  if (/pront/i.test(d ?? '')) return 0;
+  const now = new Date(), cur = now.getFullYear() * 12 + now.getMonth();
+  let m = /([A-Za-zçÇ]+)\s*\/?\s*(20\d\d)/.exec(d ?? '');
+  if (m && MON[m[1].toLowerCase()]) return Math.max(0, +m[2] * 12 + MON[m[1].toLowerCase()] - 1 - cur);
+  m = /^\s*(?:\d{1,2}\/)?(20\d\d)\s*$/.exec(d ?? ''); if (m) return Math.max(0, +m[1] * 12 + 11 - cur);
+  return +def;
+};
+// Can this price be bought with: cash at signing + monthly budget (paid during works, then as the mortgage)?
+function afford(p, u, F) {
+  const P = u ? u.price : p.from_price; if (!P) return null;
+  const M = monthsToKeys(p.delivery, F.defM), fx = +F.fx || 5.76, r = F.rate / 1200, n = F.termY * 12;
+  const f = r / (1 - Math.pow(1 + r, -n)), cap = F.payUsd * fx, cash = (F.dpUsd + F.payUsd * M) * fx;
+  const Lmax = cap / f;
+  const s = F.share !== '' ? Math.max(.2, +F.share / 100) : Math.max(.2, 1 - Lmax / P);   // share paid before keys (bank finances at most 80%)
+  const loan = P * (1 - s), pmt = loan * f;
+  const need = s * P + P * F.closePct / 100 + s * P * (F.inccPct / 100) * (M / 12) / 2;
+  return { ok: pmt <= cap * 1.001 && need <= cash, s, M, need: need / fx, cash: cash / fx, pmt: pmt / fx, loan };
+}
+function AffordLine({ p, u, F }) {
+  if (!F.afford) return null;
+  const a = afford(p, u, F); if (!a) return null;
+  return <div className="cfit">✔ Fits: {Math.round(a.s * 100)}% before keys · need ≈ US${Math.round(a.need).toLocaleString('en-US')} of your ≈ US${Math.round(a.cash).toLocaleString('en-US')} ({a.M ? `${a.M} mo to keys` : 'ready'}) · mortgage ≈ US${Math.round(a.pmt)}/mo</div>;
+}
 // ---------- filters ----------
 const PMAX = 40e6;
 const toPrice = v => v <= 0 ? 0 : v >= 100 ? PMAX : Math.round(Math.pow(PMAX / 50e3, v / 100) * 50e3 / 5e3) * 5e3;   // log slider 0-100 -> R$ 50K .. 40M
 const toPos = p => p <= 50e3 ? 0 : Math.min(100, Math.round(100 * Math.log(p / 50e3) / Math.log(PMAX / 50e3)));
-const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], viewMode: 'and', balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0, bdMax: '', yieldMin: '', revMin: '' };
+const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], viewMode: 'and', balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0, afford: false, dpUsd: 30000, payUsd: 750, fx: 5.76, rate: 11.49, termY: 35, closePct: 4.6, inccPct: 6, defM: 30, share: '', bdMax: '', yieldMin: '', revMin: '' };
 const GROUP = t => /cobertura|penthouse/i.test(t ?? '') ? 'penthouse' : /garden|casa/i.test(t ?? '') ? 'garden' : /studio/i.test(t ?? '') ? 'studio' : /loja|sala comercial/i.test(t ?? '') ? 'commercial' : /duplex/i.test(t ?? '') ? 'duplex' : 'apartment';
 // Unit-level criteria (bedrooms, price, size, type, level) must ALL be met by the SAME unit.
 const airOf = (p, u) => u ? u.air : p.air;
 const yieldOf = (p, u) => { const a = airOf(p, u), pr = u ? u.price : p.from_price; const y = a && pr ? a.rev / pr * 100 : null; return y != null && y <= 25 ? y : null; };   // >25% means the listed price is not a real unit price
-const unitFilterOn = F => !!(F.bdMax || F.yieldMin || F.revMin || F.bd || F.areaMin || F.kind || F.levels.length || F.pmin > 0 || F.pmax < PMAX || !F.pOnReq);
+const unitFilterOn = F => !!(F.afford || F.bdMax || F.yieldMin || F.revMin || F.bd || F.areaMin || F.kind || F.levels.length || F.pmin > 0 || F.pmax < PMAX || !F.pOnReq);
 function matchUnits(p, F) {
   const live = p.units.filter(u => u.status === 'available'), pool = live.length ? live : p.units.filter(u => u.status !== 'sold');
   if (!pool.length) {   // no unit table: fall back to the project's ranges
@@ -34,6 +61,7 @@ function matchUnits(p, F) {
     if (F.revMin && !((p.air?.rev ?? 0) >= +F.revMin * 1000)) return null;
     if (F.yieldMin && !((yieldOf(p, null) ?? -1) >= +F.yieldMin)) return null;
     const pr = p.from_price; if (pr == null ? !F.pOnReq : (pr < F.pmin || pr > F.pmax)) return null;
+    if (F.afford && !afford(p, null, F)?.ok) return null;
     return [];
   }
   const ok = pool.filter(u => {
@@ -42,6 +70,7 @@ function matchUnits(p, F) {
     if (F.areaMin && !(u.area >= +F.areaMin)) return false;
     if (F.kind && GROUP(u.type) !== F.kind) return false;
     if (F.revMin && !((u.air?.rev ?? 0) >= +F.revMin * 1000)) return false;
+    if (F.afford && !afford(p, u, F)?.ok) return false;
     if (F.yieldMin && !((yieldOf(p, u) ?? -1) >= +F.yieldMin)) return false;
     if (F.levels.length && !F.levels.includes(GROUP(u.type))) return false;
     if (u.price == null ? !F.pOnReq : (u.price < F.pmin || u.price > F.pmax)) return false;
@@ -81,6 +110,18 @@ function CheckList({ title, items, sel, onChange, searchable }) {
       <div className="clb">{shown.map(([n, c]) => <label key={n} className="chk"><input type="checkbox" checked={sel.includes(n)} onChange={() => onChange(toggle(sel, n))} />{n} <span className="muted">({c})</span></label>)}</div>
     </div>);
 }
+const PillCtx = createContext(null);
+// defined at module level so it keeps its identity between renders (inputs inside keep focus while typing)
+function Pill({ id, label, keys, children, wide }) {
+  const { F, setF, openK, setOpenK } = useContext(PillCtx);
+  const on = keys.some(k => JSON.stringify(F[k]) !== JSON.stringify(DEFAULT_F[k]));
+  return (
+    <div className="pillwrap">
+      <button className={'pill' + (on ? ' on' : '') + (openK === id ? ' open' : '')} onClick={() => setOpenK(openK === id ? null : id)}>{label} ▾</button>
+      {openK === id && <div className={'pop2' + (wide ? ' wide' : '')}>{children}<div className="pfoot"><button className="fbtn link" onClick={() => setF(f => ({ ...f, ...Object.fromEntries(keys.map(k => [k, DEFAULT_F[k]])) }))}>Clear</button><button className="fbtn done" onClick={() => setOpenK(null)}>Done</button></div></div>}
+    </div>);
+}
+
 function Topbar({ F, setF, hoods, cities }) {
   const [openK, setOpenK] = useState(null);
   const ref = useRef(null);
@@ -91,16 +132,32 @@ function Topbar({ F, setF, hoods, cities }) {
   const isOn = ks => ks.some(k => JSON.stringify(F[k]) !== JSON.stringify(DEFAULT_F[k]));
   const nOn = Object.keys(DEFAULT_F).filter(k => k !== 'q' && JSON.stringify(F[k]) !== JSON.stringify(DEFAULT_F[k])).length;
   const priceLabel = F.pmin > 0 || F.pmax < PMAX ? `${money(F.pmin || 0)} – ${F.pmax >= PMAX ? 'any' : money(F.pmax)}` : 'Price';
-  const Pill = ({ id, label, keys, children, wide }) => (
-    <div className="pillwrap">
-      <button className={'pill' + (isOn(keys) ? ' on' : '') + (openK === id ? ' open' : '')} onClick={() => setOpenK(openK === id ? null : id)}>{label} ▾</button>
-      {openK === id && <div className={'pop2' + (wide ? ' wide' : '')}>{children}<div className="pfoot"><button className="fbtn link" onClick={() => setF(f => ({ ...f, ...Object.fromEntries(keys.map(k => [k, DEFAULT_F[k]])) }))}>Clear</button><button className="fbtn done" onClick={() => setOpenK(null)}>Done</button></div></div>}
-    </div>);
   return (
-    <header className="top" ref={ref}>
+    <PillCtx.Provider value={{ F, setF, openK, setOpenK }}><header className="top" ref={ref}>
       <div className="brand">Rio<b>Launches</b></div>
       <input className="tsearch" placeholder="Search name, neighborhood, developer, street…" value={F.q} onChange={e => set('q', e.target.value)} />
       <div className="pills">
+        <Pill id="afford" label={F.afford ? `Affordability · US$${(F.dpUsd / 1000).toFixed(0)}K + $${F.payUsd}/mo` : 'Affordability'} keys={['afford', 'dpUsd', 'payUsd', 'fx', 'rate', 'termY', 'closePct', 'inccPct', 'defM', 'share']} wide>
+          <label className="chk big"><input type="checkbox" checked={F.afford} onChange={e => set('afford', e.target.checked)} /><b>Show only what works for me</b></label>
+          <label className="small">Cash I can put in at signing (US$)</label>
+          <div className="prow"><input type="number" value={F.dpUsd} onChange={e => set('dpUsd', +e.target.value || 0)} />{[20000, 25000, 30000].map(v => <button key={v} className="fbtn" onClick={() => set('dpUsd', v)}>{v / 1000}K</button>)}</div>
+          <input type="range" min="0" max="150000" step="1000" value={F.dpUsd} onChange={e => set('dpUsd', +e.target.value)} />
+          <label className="small">Monthly payment I can afford (US$/mo): construction installments, then the mortgage</label>
+          <div className="prow"><input type="number" value={F.payUsd} onChange={e => set('payUsd', +e.target.value || 0)} /></div>
+          <input type="range" min="100" max="5000" step="50" value={F.payUsd} onChange={e => set('payUsd', +e.target.value)} />
+          <div className="small muted">Works = your cash by delivery (signing + monthly × months to keys) covers the pre-keys payments + closing costs, and the bank loan for the rest has a payment ≤ your monthly number.</div>
+          <details><summary className="small">Assumptions (editable)</summary>
+            <div className="agrid">
+              <label>R$ per US$<input type="number" step="0.01" value={F.fx} onChange={e => set('fx', +e.target.value || 5.76)} /></label>
+              <label>Mortgage rate %/yr<input type="number" step="0.1" value={F.rate} onChange={e => set('rate', +e.target.value || 0.1)} /></label>
+              <label>Mortgage term (yrs)<input type="number" value={F.termY} onChange={e => set('termY', +e.target.value || 1)} /></label>
+              <label>Closing costs % (ITBI 3% + registry)<input type="number" step="0.1" value={F.closePct} onChange={e => set('closePct', +e.target.value || 0)} /></label>
+              <label>Index drift %/yr on installments<input type="number" step="0.1" value={F.inccPct} onChange={e => set('inccPct', +e.target.value || 0)} /></label>
+              <label>Months to keys if date unknown<input type="number" value={F.defM} onChange={e => set('defM', +e.target.value || 0)} /></label>
+              <label>Developer’s pre-keys share % (blank = lowest that fits)<input type="number" value={F.share} onChange={e => set('share', e.target.value)} /></label>
+            </div>
+            <div className="small muted">Defaults: Caixa-style rate ~11.5% + TR, 35 yrs, max 80% financed, construction index about 6%/yr. Replace with the developer’s and bank’s real numbers.</div></details>
+        </Pill>
         <Pill id="status" label={F.stage.length ? `Status · ${F.stage.length}` : 'Status'} keys={['stage']}>
           {Object.entries(STAGE).map(([k, [l, c]]) => <label key={k} className="chk big"><input type="checkbox" checked={F.stage.includes(k)} onChange={() => set('stage', toggle(F.stage, k))} /><i className="dot" style={{ background: c }} />{l}</label>)}
         </Pill>
@@ -151,7 +208,7 @@ function Topbar({ F, setF, hoods, cities }) {
         </Pill>
         {nOn > 0 && <button className="fbtn link" onClick={() => setF({ ...DEFAULT_F, q: F.q })}>Reset all</button>}
       </div>
-    </header>);
+    </header></PillCtx.Provider>);
 }
 
 const COMMERCIAL = /upside|offices|office|corporate|business|comercial/;
@@ -189,6 +246,7 @@ function Detail({ p, F, selUnit, onClose, onZoom }) {
           <div key={ui} id={'u' + ui} className={'ucard ' + u.status + (ui === selUnit ? ' picked' : '') + (dim && !hit.has(u) ? ' nomatch' : '')}>
             <div className="uhead"><b>{unitType(u.type)}</b><span>{u.status === 'sold' ? 'SOLD' : u.price ? money(u.price) : 'Price on request'}</span></div>
             <div className="uspec">{fmt(u.area)} m² ({sqft(u.area)} sq ft){u.bedrooms != null ? ` · ${fmt(u.bedrooms)} bd` : ''}{u.suites ? ` · ${fmt(u.suites)} suite${u.suites > 1 ? 's' : ''}` : ''}{u.parking ? ` · ${fmt(u.parking)} parking` : ''}</div>
+            <AffordLine p={p} u={u} F={F} />
             {u.air && <div className="uair">🏖 Est. Airbnb revenue <b>R$ {Math.round(u.air.rev / 1000)}K/yr</b> (typical range R$ {Math.round(u.air.lo / 1000)}–{Math.round(u.air.hi / 1000)}K){yieldOf(p, u) != null ? <> · gross yield <b>{yieldOf(p, u).toFixed(1)}%</b></> : null}<div className="small muted">≈ R$ {u.air.adr}/night × {u.air.occ} booked nights · based on {u.air.n} active {u.bedrooms === 0 ? 'studio' : u.bedrooms + '-bedroom'} Airbnb listings within {u.air.r >= 1000 ? u.air.r / 1000 + ' km' : u.air.r + ' m'}{p.f.short_term_banned ? ' · this building’s page mentions short-term rental restrictions' : ''}</div></div>}
             {mine.length ? <div className="uplans">{mine.map(i => <img key={i} src={p.plans[i].src} referrerPolicy="no-referrer" loading="lazy" alt="Floor plan" onClick={() => onZoom(plansAll, i)} />)}</div>
               : <div className="muted small">{p.plans.length ? 'No plan matched to this unit by size — see all project plans below.' : 'No floor plan published for this project.'}</div>}
@@ -335,6 +393,8 @@ export default function App() {
                   <div className="cbody">
                     <div className="cprice">{(u ? u.price : p.from_price) ? money(u ? u.price : p.from_price) : 'Price on request'}</div>
                     <div className="cspec">{u ? <b>{unitType(u.type)}</b> : null}{u ? ' · ' : ''}{specs}</div>
+                    <AffordLine p={p} u={u} F={F} />
+                    {p.stale && <div className="cwarn" title={p.stale}>⚠ Check price/dates: {p.stale}</div>}
                     {airOf(p, u) && <div className="cair">🏖 Est. Airbnb{!airOf(p, u).conf && <span className="muted" title="Few or distant comparable listings"> (low confidence)</span>} <b>R$ {Math.round(airOf(p, u).rev / 1000)}K/yr</b>{yieldOf(p, u) != null && <> · <b>{yieldOf(p, u).toFixed(1)}%</b> gross yield</>}{p.f.short_term_banned && <span className="warn"> · rentals restricted</span>}</div>}
                     <div className="cname">{p.name}</div>
                     <div className="caddr">{p.address ?? p.neighborhood}</div>

@@ -41,6 +41,20 @@ def clean_hood(h, addr):
     return None
 hw = json.loads((root/'data/howwalkable.json').read_text()) if (root/'data/howwalkable.json').exists() else {}
 air = json.loads((root/'data/airbnb.json').read_text()) if (root/'data/airbnb.json').exists() else {}
+# Invexo figures contradicted by other sources when checked in Dec 2026 (portals / developer pages)
+STALE = {
+    'on-life-flamengo': 'Other sources: already delivered (Nov 2026), from R$ 715K (apto.vc)',
+    'soul-rio-flamengo': 'Other sources: from R$ 688-910K, delivery 2028-2029',
+    '23-paysandu-flamengo': 'QuintoAndar: units from R$ 1.1M, not R$ 504K',
+    'residencial-peixoto-copacabana': 'Lopes lists it as still in structure stage, not ready',
+    'icono-parque-flamengo': 'Price looks wrong (R$ 195K for 72 m2)',
+    'selfie-copacabana': 'Appears to be Selfie Tech: built, from about R$ 1.2M (QuintoAndar)',
+    'pratik-jardim-botanico': 'apto.vc lists it as already delivered; price on request',
+    'soul-rio-ipanema': 'apto.vc: delivery Dec 2029, from R$ 1.93M',
+    'ceu-laranjeiras': 'apto.vc: from R$ 678K, delivery Dec 2028',
+    'soul-rio-gago-coutinho': 'Only one price source; brokers say delivery 2028-2029',
+    'guima-botafogo': 'Botafogo (Rua Pinheiro Guimarães 83); construction not started, delivery about May 2029',
+}
 out = []; stats = dict(plans=0, matched=0, units=0, units_with_plan=0)
 for p in props:
     if p['status'] == 'sold_out': continue
@@ -85,6 +99,7 @@ for p in props:
             e['f'] = round(f, 2); e['conf'] = e['r'] <= 1500 and e['n'] >= 15
             u['air'] = e
     if q['beds_min'] is not None and str(int(min(q['beds_min'], 4))) in a: q['air'] = {**a[str(int(min(q['beds_min'], 4)))], 'conf': a[str(int(min(q['beds_min'], 4)))]['r'] <= 1500 and a[str(int(min(q['beds_min'], 4)))]['n'] >= 15}
+    if p['slug'] in STALE: q['stale'] = STALE[p['slug']]
     out.append(q)
 (root/'public/properties.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 print(len(out), stats)
