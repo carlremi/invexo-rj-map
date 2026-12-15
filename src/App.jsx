@@ -20,22 +20,38 @@ const toPrice = v => v <= 0 ? 0 : v >= 100 ? PMAX : Math.round(Math.pow(PMAX / 5
 const toPos = p => p <= 50e3 ? 0 : Math.min(100, Math.round(100 * Math.log(p / 50e3) / Math.log(PMAX / 50e3)));
 const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], viewMode: 'and', balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
 const GROUP = t => /cobertura|penthouse/i.test(t ?? '') ? 'penthouse' : /garden|casa/i.test(t ?? '') ? 'garden' : /studio/i.test(t ?? '') ? 'studio' : /loja|sala comercial/i.test(t ?? '') ? 'commercial' : /duplex/i.test(t ?? '') ? 'duplex' : 'apartment';
+// Unit-level criteria (bedrooms, price, size, type, level) must ALL be met by the SAME unit.
+const unitFilterOn = F => !!(F.bd || F.areaMin || F.kind || F.levels.length || F.pmin > 0 || F.pmax < PMAX || !F.pOnReq);
+function matchUnits(p, F) {
+  const live = p.units.filter(u => u.status === 'available'), pool = live.length ? live : p.units.filter(u => u.status !== 'sold');
+  if (!pool.length) {   // no unit table: fall back to the project's ranges
+    if (F.bd && !(p.beds_max >= +F.bd)) return null;
+    if (F.areaMin && !((p.area_max ?? 0) >= +F.areaMin)) return null;
+    if (F.kind || F.levels.length) return null;
+    const pr = p.from_price; if (pr == null ? !F.pOnReq : (pr < F.pmin || pr > F.pmax)) return null;
+    return [];
+  }
+  const ok = pool.filter(u => {
+    if (F.bd && !(u.bedrooms >= +F.bd)) return false;
+    if (F.areaMin && !(u.area >= +F.areaMin)) return false;
+    if (F.kind && GROUP(u.type) !== F.kind) return false;
+    if (F.levels.length && !F.levels.includes(GROUP(u.type))) return false;
+    if (u.price == null ? !F.pOnReq : (u.price < F.pmin || u.price > F.pmax)) return false;
+    return true;
+  });
+  return ok.length ? ok : null;
+}
+const matchedUnits = (p, F) => unitFilterOn(F) ? (matchUnits(p, F) ?? []) : [];
+const priceOf = (p, F) => { const all = matchedUnits(p, F); if (!all.length) return p.from_price; const m = all.filter(u => u.price != null); return m.length ? Math.min(...m.map(u => u.price)) : null; };
 function matches(p, F) {
   const t = `${p.name} ${p.neighborhood} ${p.builder} ${p.address}`.toLowerCase();
   if (F.q && !t.includes(F.q.toLowerCase())) return false;
   if (F.hood.length && !F.hood.includes(p.neighborhood)) return false;
   if (F.city.length && !F.city.includes(p.city)) return false;
   if (F.stage.length && !F.stage.includes(stageOf(p.delivery))) return false;
-  const avail = p.units.filter(u => u.status === 'available');
-  if (F.bd && !(avail.some(u => u.bedrooms >= +F.bd) || (!avail.length && p.beds_max >= +F.bd))) return false;
-  if (F.areaMin && !((p.area_max ?? 0) >= +F.areaMin)) return false;
-  const priced = p.from_price != null;
-  if (F.pmin > 0 || F.pmax < PMAX) { if (!priced) { if (!F.pOnReq) return false; } else if (p.from_price < F.pmin || p.from_price > F.pmax) return false; }
-  else if (!priced && !F.pOnReq) return false;
+  if (!matchUnits(p, F)) return false;
   if (F.floorsMin && !(p.building_floors >= +F.floorsMin)) return false;
   if (F.floorsMax && !(p.building_floors <= +F.floorsMax)) return false;
-  if (F.levels.length && !F.levels.some(l => avail.some(u => GROUP(u.type) === l) || p.units.some(u => GROUP(u.type) === l && u.status !== 'sold'))) return false;
-  if (F.kind && !(avail.length ? avail : p.units).some(u => GROUP(u.type) === F.kind)) return false;
   if (F.views.length && !(F.viewMode === 'or' ? F.views.some(v => p.f[v]) : F.views.every(v => p.f[v]))) return false;
   if (F.balcony && !p.f.balcony) return false;
   if (F.airbnb && !(p.f.short_term_rental && !p.f.short_term_banned)) return false;
@@ -125,7 +141,8 @@ function Topbar({ F, setF, hoods, cities }) {
 
 const COMMERCIAL = /upside|offices|office|corporate|business|comercial/;
 
-function Detail({ p, onClose, onZoom }) {
+function Detail({ p, F, onClose, onZoom }) {
+  const hit = new Set(matchedUnits(p, F)); const dim = unitFilterOn(F);
   const avail = p.units.filter(u => u.status === 'available'), sold = p.units.filter(u => u.status === 'sold');
   const photos = [p.image, ...p.gallery].filter(Boolean).filter((u, i, a) => a.indexOf(u) === i).map(u => ({ full: u, thumb: u }));
   const plansAll = p.plans.map(pl => ({ full: pl.src, thumb: pl.src }));
@@ -153,7 +170,7 @@ function Detail({ p, onClose, onZoom }) {
       {p.units.length ? <div className="ucards">{p.units.map((u, ui) => {
         const mine = p.plans.map((pl, i) => pl.units.includes(ui) ? i : -1).filter(i => i >= 0);
         return (
-          <div key={ui} className={'ucard ' + u.status}>
+          <div key={ui} className={'ucard ' + u.status + (dim && !hit.has(u) ? ' nomatch' : '')}>
             <div className="uhead"><b>{unitType(u.type)}</b><span>{u.status === 'sold' ? 'SOLD' : u.price ? money(u.price) : 'Price on request'}</span></div>
             <div className="uspec">{fmt(u.area)} m² ({sqft(u.area)} sq ft){u.bedrooms != null ? ` · ${fmt(u.bedrooms)} bd` : ''}{u.suites ? ` · ${fmt(u.suites)} suite${u.suites > 1 ? 's' : ''}` : ''}{u.parking ? ` · ${fmt(u.parking)} parking` : ''}</div>
             {mine.length ? <div className="uplans">{mine.map(i => <img key={i} src={p.plans[i].src} loading="lazy" alt="Floor plan" onClick={() => onZoom(plansAll, i)} />)}</div>
@@ -253,9 +270,9 @@ export default function App() {
   const filtered = useMemo(() => all.filter(p => p.coords && matches(p, F)), [all, F]);
   const shown = useMemo(() => {
     const l = follow && bounds ? filtered.filter(p => p.coords[0] >= bounds[0] && p.coords[0] <= bounds[2] && p.coords[1] >= bounds[1] && p.coords[1] <= bounds[3]) : filtered;
-    const key = { price_asc: p => p.from_price ?? 1e12, price_desc: p => -(p.from_price ?? 0), walk: p => -(p.walk?.score ?? -1), metro: p => p.metro?.min ?? 999, size: p => -(p.area_max ?? 0) }[sort];
+    const key = { price_asc: p => priceOf(p, F) ?? 1e12, price_desc: p => -(priceOf(p, F) ?? 0), walk: p => -(p.walk?.score ?? -1), metro: p => p.metro?.min ?? 999, size: p => -(p.area_max ?? 0) }[sort];
     return key ? [...l].sort((a, b) => key(a) - key(b)) : l;
-  }, [filtered, bounds, follow, sort]);
+  }, [filtered, bounds, follow, sort, F]);
   const listRef = useRef(null);
   useEffect(() => { listRef.current?.scrollTo({ top: 0 }); }, [bounds]);
 
@@ -263,7 +280,7 @@ export default function App() {
     if (!mapReady) return;
     const m = map.current;
     m.getSource('p').setData({ type: 'FeatureCollection', features: filtered.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: p.coords },
-      properties: { url: p.url, name: p.name, neighborhood: p.neighborhood ?? '', color: STAGE[stageOf(p.delivery)][1], line: [beds(p), p.from_price ? 'from ' + money(p.from_price) : 'price on request'].filter(Boolean).join(' · ') } })) });
+      properties: { url: p.url, name: p.name, neighborhood: p.neighborhood ?? '', color: STAGE[stageOf(p.delivery)][1], line: [beds(p), priceOf(p, F) ? 'from ' + money(priceOf(p, F)) : 'price on request'].filter(Boolean).join(' · ') } })) });
     if (filtered.length >= all.length - 1) m.jumpTo({ center: [-43.27, -22.95], zoom: 10.2 });
     else if (filtered.length) { const b = new mapboxgl.LngLatBounds(); filtered.forEach(p => b.extend(p.coords)); m.fitBounds(b, { padding: 60, maxZoom: 14, duration: 0 }); }
   }, [filtered, mapReady]);
@@ -281,7 +298,7 @@ export default function App() {
       <Topbar F={F} setF={setF} hoods={hoods} cities={cities} />
       <div className="main">
         <section className="listpane" style={{ width: leftW }} ref={listRef}>
-          {selected ? <Detail p={selected} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
+          {selected ? <Detail p={selected} F={F} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
             <div className="lhead">
               <div><h1>Rio de Janeiro new developments for sale</h1><div className="sub"><b>{shown.length}</b> {follow ? `in this map area · ${filtered.length} match filters · ` : `match filters · `}{all.length} total · source: lancamento.invexo.com.br/rj</div><label className="chk follow"><input type="checkbox" checked={follow} onChange={e => setFollow(e.target.checked)} />Search as I move the map</label></div>
               <label className="sort">Sort: <select value={sort} onChange={e => setSort(e.target.value)}><option value="rel">Default</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="walk">Walk score</option><option value="metro">Nearest metro</option><option value="size">Largest unit</option></select></label>
@@ -293,8 +310,9 @@ export default function App() {
                     <span className="stg" style={{ background: STAGE[stageOf(p.delivery)][1] }}>{STAGE[stageOf(p.delivery)][0].split(' (')[0]}</span>
                     {p.walk?.score != null && <span className="ws">🚶 {p.walk.score}</span>}</div>
                   <div className="cbody">
-                    <div className="cprice">{p.from_price ? <>From {money(p.from_price)}</> : 'Price on request'}</div>
+                    <div className="cprice">{priceOf(p, F) ? <>From {money(priceOf(p, F))}</> : 'Price on request'}</div>
                     <div className="cspec">{[beds(p), area(p)?.split(' (')[0]].filter(Boolean).join(' · ') || '—'}</div>
+                    {unitFilterOn(F) && matchedUnits(p, F).length > 0 && <div className="cmatch">{matchedUnits(p, F).length} of {p.units.filter(u => u.status === 'available').length || p.units.length} units match your filters</div>}
                     <div className="cname">{p.name}</div>
                     <div className="caddr">{p.address ?? ''}</div>
                     <div className="cfoot">{p.status === 'unknown' ? <span className="muted">Availability not stated</span> : <span className="badge">{unitsLeft(p)}</span>}{p.metro && <span>🚇 {p.metro.min} min</span>}</div>
