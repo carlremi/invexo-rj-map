@@ -18,16 +18,17 @@ const dateText = p => deliveryEn(p.delivery) ?? 'Not stated';
 const PMAX = 40e6;
 const toPrice = v => v <= 0 ? 0 : v >= 100 ? PMAX : Math.round(Math.pow(PMAX / 50e3, v / 100) * 50e3 / 5e3) * 5e3;   // log slider 0-100 -> R$ 50K .. 40M
 const toPos = p => p <= 50e3 ? 0 : Math.min(100, Math.round(100 * Math.log(p / 50e3) / Math.log(PMAX / 50e3)));
-const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], viewMode: 'and', balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0, yieldMin: '', revMin: '' };
+const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], viewMode: 'and', balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0, bdMax: '', yieldMin: '', revMin: '' };
 const GROUP = t => /cobertura|penthouse/i.test(t ?? '') ? 'penthouse' : /garden|casa/i.test(t ?? '') ? 'garden' : /studio/i.test(t ?? '') ? 'studio' : /loja|sala comercial/i.test(t ?? '') ? 'commercial' : /duplex/i.test(t ?? '') ? 'duplex' : 'apartment';
 // Unit-level criteria (bedrooms, price, size, type, level) must ALL be met by the SAME unit.
 const airOf = (p, u) => u ? u.air : p.air;
 const yieldOf = (p, u) => { const a = airOf(p, u), pr = u ? u.price : p.from_price; const y = a && pr ? a.rev / pr * 100 : null; return y != null && y <= 25 ? y : null; };   // >25% means the listed price is not a real unit price
-const unitFilterOn = F => !!(F.yieldMin || F.revMin || F.bd || F.areaMin || F.kind || F.levels.length || F.pmin > 0 || F.pmax < PMAX || !F.pOnReq);
+const unitFilterOn = F => !!(F.bdMax || F.yieldMin || F.revMin || F.bd || F.areaMin || F.kind || F.levels.length || F.pmin > 0 || F.pmax < PMAX || !F.pOnReq);
 function matchUnits(p, F) {
   const live = p.units.filter(u => u.status === 'available'), pool = live.length ? live : p.units.filter(u => u.status !== 'sold');
   if (!pool.length) {   // no unit table: fall back to the project's ranges
     if (F.bd && !(p.beds_max >= +F.bd)) return null;
+    if (F.bdMax && !(p.beds_min <= +F.bdMax)) return null;
     if (F.areaMin && !((p.area_max ?? 0) >= +F.areaMin)) return null;
     if (F.kind || F.levels.length) return null;
     if (F.revMin && !((p.air?.rev ?? 0) >= +F.revMin * 1000)) return null;
@@ -37,6 +38,7 @@ function matchUnits(p, F) {
   }
   const ok = pool.filter(u => {
     if (F.bd && !(u.bedrooms >= +F.bd)) return false;
+    if (F.bdMax && !(u.bedrooms <= +F.bdMax)) return false;
     if (F.areaMin && !(u.area >= +F.areaMin)) return false;
     if (F.kind && GROUP(u.type) !== F.kind) return false;
     if (F.revMin && !((u.air?.rev ?? 0) >= +F.revMin * 1000)) return false;
@@ -110,11 +112,13 @@ function Topbar({ F, setF, hoods, cities }) {
           <Bool k="pOnReq" label="Include “price on request”" />
         </Pill>
         <Pill id="loc" label={F.hood.length + F.city.length ? `Location · ${F.hood.length + F.city.length}` : 'Location'} keys={['hood', 'city']} wide>
+          <div className="row"><button className="fbtn done" onClick={() => setF(f => ({ ...f, city: [], hood: ['Catete', 'Laranjeiras', 'Flamengo', 'Botafogo', 'Urca', 'Copacabana', 'Arpoador', 'Ipanema', 'Leblon'] }))}>Preset: Largo do Machado → Leblon</button></div>
           <div className="two"><CheckList title="Cities" items={cities} sel={F.city} onChange={v => set('city', v)} /><CheckList title="Neighborhoods" items={hoods} sel={F.hood} onChange={v => set('hood', v)} searchable /></div>
         </Pill>
-        <Pill id="home" label="Home type" keys={['kind', 'bd', 'areaMin', 'levels']}>
+        <Pill id="home" label="Home type" keys={['kind', 'bd', 'bdMax', 'areaMin', 'levels']}>
           <select value={F.kind} onChange={e => set('kind', e.target.value)}><option value="">Any unit type</option><option value="studio">Studio</option><option value="apartment">Apartment</option><option value="garden">Garden / house</option><option value="duplex">Duplex</option><option value="penthouse">Penthouse</option><option value="commercial">Shop / office</option></select>
-          <select value={F.bd} onChange={e => set('bd', e.target.value)}><option value="">Any bedrooms</option>{[1, 2, 3, 4].map(n => <option key={n} value={n}>{n}+ bedrooms</option>)}</select>
+          <select value={F.bd} onChange={e => set('bd', e.target.value)}><option value="">Min bedrooms</option>{[1, 2, 3, 4].map(n => <option key={n} value={n}>{n}+ bedrooms</option>)}</select>
+          <select value={F.bdMax} onChange={e => set('bdMax', e.target.value)}><option value="">Max bedrooms</option>{[1, 2, 3].map(n => <option key={n} value={n}>up to {n} bedroom{n > 1 ? 's' : ''}</option>)}</select>
           <input type="number" placeholder="Min m² (largest unit)" value={F.areaMin} onChange={e => set('areaMin', e.target.value)} />
           <b className="sm">Unit level</b><div className="row"><Chk k="levels" v="garden" label="Garden / ground" /><Chk k="levels" v="apartment" label="Typical floor" /><Chk k="levels" v="penthouse" label="Penthouse / top" /></div>
         </Pill>
