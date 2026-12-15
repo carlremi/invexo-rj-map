@@ -26,7 +26,7 @@ metro = json.loads((root/'data/metro.json').read_text()) if (root/'data/metro.js
 import unicodedata, difflib, collections
 norm = lambda x: re.sub(r'[^a-z ]', '', unicodedata.normalize('NFKD', (x or '').lower()).encode('ascii', 'ignore').decode()).strip()
 cnt = collections.Counter(p['neighborhood'] for p in props if p.get('neighborhood'))
-CANON = {norm(n): n for n, c in cnt.items() if c >= 3 and not re.search(r'\d', n)}
+CANON = {norm(n): n for n, c in cnt.items() if c >= 2 and not re.search(r'\d', n)}
 CANON.update({norm(k): v for k, v in {'Barra Olimpica': 'Barra Olímpica', 'Recreio': 'Recreio dos Bandeirantes', 'Meier': 'Méier'}.items()})
 def clean_hood(h, addr):
     n = norm(h)
