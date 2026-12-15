@@ -53,3 +53,4 @@
 body.resizing{cursor:col-resize;user-select:none}body.resizing #map,body.resizing .listpane{pointer-events:none}
 @media (max-width:900px){.divider{display:none}.listpane{width:100%!important}}
 .follow{margin-top:4px;font-size:12px}
+.seg{display:flex;border:1px solid #006aff;border-radius:6px;overflow:hidden}.seg button{flex:1;border:0;background:#fff;padding:5px;font-size:12px;cursor:pointer;color:#006aff}.seg button.on{background:#006aff;color:#fff}

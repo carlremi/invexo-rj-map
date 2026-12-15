@@ -18,7 +18,7 @@ const dateText = p => deliveryEn(p.delivery) ?? 'Not stated';
 const PMAX = 40e6;
 const toPrice = v => v <= 0 ? 0 : v >= 100 ? PMAX : Math.round(Math.pow(PMAX / 50e3, v / 100) * 50e3 / 5e3) * 5e3;   // log slider 0-100 -> R$ 50K .. 40M
 const toPos = p => p <= 50e3 ? 0 : Math.min(100, Math.round(100 * Math.log(p / 50e3) / Math.log(PMAX / 50e3)));
-const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
+const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], viewMode: 'and', balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
 const GROUP = t => /cobertura|penthouse/i.test(t ?? '') ? 'penthouse' : /garden|casa/i.test(t ?? '') ? 'garden' : /studio/i.test(t ?? '') ? 'studio' : /loja|sala comercial/i.test(t ?? '') ? 'commercial' : /duplex/i.test(t ?? '') ? 'duplex' : 'apartment';
 function matches(p, F) {
   const t = `${p.name} ${p.neighborhood} ${p.builder} ${p.address}`.toLowerCase();
@@ -36,7 +36,7 @@ function matches(p, F) {
   if (F.floorsMax && !(p.building_floors <= +F.floorsMax)) return false;
   if (F.levels.length && !F.levels.some(l => avail.some(u => GROUP(u.type) === l) || p.units.some(u => GROUP(u.type) === l && u.status !== 'sold'))) return false;
   if (F.kind && !(avail.length ? avail : p.units).some(u => GROUP(u.type) === F.kind)) return false;
-  if (F.views.length && !F.views.every(v => p.f[v])) return false;
+  if (F.views.length && !(F.viewMode === 'or' ? F.views.some(v => p.f[v]) : F.views.every(v => p.f[v]))) return false;
   if (F.balcony && !p.f.balcony) return false;
   if (F.airbnb && !(p.f.short_term_rental && !p.f.short_term_banned)) return false;
   if (F.pets && !(p.f.pets && !p.f.pets_banned)) return false;
@@ -101,9 +101,10 @@ function Topbar({ F, setF, hoods, cities }) {
           <div className="prow"><input type="number" placeholder="Min" value={F.floorsMin} onChange={e => set('floorsMin', e.target.value)} /><span>–</span><input type="number" placeholder="Max" value={F.floorsMax} onChange={e => set('floorsMax', e.target.value)} /></div>
           <div className="small muted">Floor count is stated on only ~14% of pages; others drop out when this is set.</div>
         </Pill>
-        <Pill id="view" label={F.views.length ? `View · ${F.views.length}` : 'View'} keys={['views']}>
+        <Pill id="view" label={F.views.length ? `View · ${F.views.length}` : 'View'} keys={['views', 'viewMode']}>
+          <div className="seg"><button className={F.viewMode === 'and' ? 'on' : ''} onClick={() => set('viewMode', 'and')}>Match ALL</button><button className={F.viewMode === 'or' ? 'on' : ''} onClick={() => set('viewMode', 'or')}>Match ANY</button></div>
           <Chk k="views" v="sea_view" label="Sea" /><Chk k="views" v="lagoon_view" label="Lagoon" /><Chk k="views" v="christ_view" label="Christ the Redeemer" /><Chk k="views" v="sugarloaf_view" label="Sugarloaf" /><Chk k="views" v="mountain_view" label="Mountain / forest" />
-          <div className="small muted">All selected must be mentioned on the developer’s page.</div>
+          <div className="small muted">{F.viewMode === 'or' ? 'Listings mentioning at least one selected view.' : 'Listings mentioning every selected view.'}</div>
         </Pill>
         <Pill id="walk" label="Walk & transit" keys={['walkMin', 'metroMax']}>
           <label className="small">Walkability score (How Walkable): <b>{F.walkMin ? `≥ ${F.walkMin}` : 'any'}</b></label>
