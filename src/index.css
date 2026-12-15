@@ -19,7 +19,7 @@
 .cl input[type=text]{margin:4px 0}.clb{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:2px}
 /* split view */
 .main{flex:1;display:flex;min-height:0}
-.listpane{width:54%;min-width:420px;overflow:auto;background:#fafafa;border-right:1px solid #e3e3e3}
+.listpane{flex:none;overflow:auto;background:#fafafa;border-right:1px solid #e3e3e3}
 #map{flex:1;min-width:0}
 .lhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:14px 18px 8px;position:sticky;top:0;background:#fafafaf2;z-index:5}
 .lhead h1{font-size:19px;margin:0}.sub{font-size:12px;color:#666;margin-top:2px}.sort{font-size:12px;white-space:nowrap}.sort select{padding:5px;border-radius:6px;border:1px solid #ccc}
@@ -47,3 +47,9 @@
 .lightbox img{max-width:94vw;max-height:88vh;background:#fff}.lightbox .count{color:#fff;font-size:12px;margin-top:8px}
 .mapboxgl-popup-content{font-size:12px}
 @media (max-width:900px){.main{flex-direction:column-reverse}.listpane{width:100%;min-width:0;height:55%}#map{height:45%;flex:none}.tsearch{width:100%}}
+
+.divider{flex:none;width:10px;margin:0 -5px;cursor:col-resize;position:relative;z-index:6;display:flex;align-items:center;justify-content:center}
+.divider i{width:4px;height:44px;border-radius:2px;background:#bbb;transition:background .15s}.divider:hover i,body.resizing .divider i{background:#006aff}
+body.resizing{cursor:col-resize;user-select:none}body.resizing #map,body.resizing .listpane{pointer-events:none}
+@media (max-width:900px){.divider{display:none}.listpane{width:100%!important}}
+.follow{margin-top:4px;font-size:12px}

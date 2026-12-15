@@ -223,6 +223,7 @@ export default function App() {
       m.on('mouseenter', 'pts', e => { m.getCanvas().style.cursor = 'pointer'; const f = e.features[0]; pop.setLngLat(f.geometry.coordinates).setHTML(`<b>${f.properties.name}</b><br>${f.properties.neighborhood}<br>${f.properties.line}`).addTo(m); });
       m.on('mouseleave', 'pts', () => { m.getCanvas().style.cursor = ''; pop.remove(); });
       m.on('mouseenter', 'clusters', () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', 'clusters', () => m.getCanvas().style.cursor = '');
+      m.on('moveend', () => { if (Date.now() < skipUntil.current) return; const b = m.getBounds(); setBounds([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]); });
       m.resize(); geo.current = true; setMapReady(true);
     });
   }, []);
@@ -236,26 +237,41 @@ export default function App() {
   const hoods = useMemo(() => count('neighborhood'), [all]);
   const cities = useMemo(() => count('city'), [all]);
   const [sort, setSort] = useState('rel');
+  const [leftW, setLeftW] = useState(() => +localStorage.getItem('leftW') || Math.round(window.innerWidth * 0.54));
+  const dragging = useRef(false);
+  useEffect(() => {
+    const move = e => { if (!dragging.current) return; const x = (e.touches ? e.touches[0].clientX : e.clientX); setLeftW(Math.min(Math.max(x, 320), window.innerWidth - 280)); };
+    const up = () => { if (!dragging.current) return; dragging.current = false; document.body.classList.remove('resizing'); };
+    window.addEventListener('mousemove', move); window.addEventListener('mouseup', up); window.addEventListener('touchmove', move); window.addEventListener('touchend', up);
+    return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); window.removeEventListener('touchmove', move); window.removeEventListener('touchend', up); };
+  }, []);
+  useEffect(() => { localStorage.setItem('leftW', leftW); map.current?.resize(); }, [leftW]);
+  const [bounds, setBounds] = useState(null);
+  const [follow, setFollow] = useState(true);
+  const skipUntil = useRef(0);
+  const filtered = useMemo(() => all.filter(p => p.coords && matches(p, F)), [all, F]);
   const shown = useMemo(() => {
-    const l = all.filter(p => p.coords && matches(p, F));
+    const l = follow && bounds ? filtered.filter(p => p.coords[0] >= bounds[0] && p.coords[0] <= bounds[2] && p.coords[1] >= bounds[1] && p.coords[1] <= bounds[3]) : filtered;
     const key = { price_asc: p => p.from_price ?? 1e12, price_desc: p => -(p.from_price ?? 0), walk: p => -(p.walk?.score ?? -1), metro: p => p.metro?.min ?? 999, size: p => -(p.area_max ?? 0) }[sort];
     return key ? [...l].sort((a, b) => key(a) - key(b)) : l;
-  }, [all, F, sort]);
+  }, [filtered, bounds, follow, sort]);
+  const listRef = useRef(null);
+  useEffect(() => { listRef.current?.scrollTo({ top: 0 }); }, [bounds]);
 
   useEffect(() => {
     if (!mapReady) return;
     const m = map.current;
-    m.getSource('p').setData({ type: 'FeatureCollection', features: shown.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: p.coords },
+    m.getSource('p').setData({ type: 'FeatureCollection', features: filtered.map(p => ({ type: 'Feature', geometry: { type: 'Point', coordinates: p.coords },
       properties: { url: p.url, name: p.name, neighborhood: p.neighborhood ?? '', color: STAGE[stageOf(p.delivery)][1], line: [beds(p), p.from_price ? 'from ' + money(p.from_price) : 'price on request'].filter(Boolean).join(' · ') } })) });
-    if (shown.length >= all.length - 1) m.jumpTo({ center: [-43.27, -22.95], zoom: 10.2 });
-    else if (shown.length) { const b = new mapboxgl.LngLatBounds(); shown.forEach(p => b.extend(p.coords)); m.fitBounds(b, { padding: 60, maxZoom: 14, duration: 0 }); }
-  }, [shown, mapReady]);
+    if (filtered.length >= all.length - 1) m.jumpTo({ center: [-43.27, -22.95], zoom: 10.2 });
+    else if (filtered.length) { const b = new mapboxgl.LngLatBounds(); filtered.forEach(p => b.extend(p.coords)); m.fitBounds(b, { padding: 60, maxZoom: 14, duration: 0 }); }
+  }, [filtered, mapReady]);
 
   useEffect(() => {
     if (!mapReady) return;
     map.current.setFilter('sel', ['==', ['get', 'url'], sel ?? '']);
     const p = all.find(x => x.url === sel);
-    if (p) map.current.flyTo({ center: p.coords, zoom: Math.max(map.current.getZoom(), 15) });
+    if (p) { skipUntil.current = Date.now() + 2500; } if (p) map.current.flyTo({ center: p.coords, zoom: Math.max(map.current.getZoom(), 15) });
   }, [sel, mapReady]);
 
   const selected = all.find(p => p.url === sel);
@@ -263,10 +279,10 @@ export default function App() {
     <div className="app">
       <Topbar F={F} setF={setF} hoods={hoods} cities={cities} />
       <div className="main">
-        <section className="listpane">
+        <section className="listpane" style={{ width: leftW }} ref={listRef}>
           {selected ? <Detail p={selected} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
             <div className="lhead">
-              <div><h1>Rio de Janeiro new developments for sale</h1><div className="sub"><b>{shown.length}</b> of {all.length} listings · source: lancamento.invexo.com.br/rj</div></div>
+              <div><h1>Rio de Janeiro new developments for sale</h1><div className="sub"><b>{shown.length}</b> {follow ? `in this map area · ${filtered.length} match filters · ` : `match filters · `}{all.length} total · source: lancamento.invexo.com.br/rj</div><label className="chk follow"><input type="checkbox" checked={follow} onChange={e => setFollow(e.target.checked)} />Search as I move the map</label></div>
               <label className="sort">Sort: <select value={sort} onChange={e => setSort(e.target.value)}><option value="rel">Default</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="walk">Walk score</option><option value="metro">Nearest metro</option><option value="size">Largest unit</option></select></label>
             </div>
             <div className="cards">
@@ -289,6 +305,9 @@ export default function App() {
             </div>
           </>}
         </section>
+        <div className="divider" role="separator" aria-orientation="vertical" title="Drag to resize · double-click to reset"
+          onMouseDown={() => { dragging.current = true; document.body.classList.add('resizing'); }} onTouchStart={() => { dragging.current = true; }}
+          onDoubleClick={() => setLeftW(Math.round(window.innerWidth * 0.54))}><i /></div>
         <div id="map" ref={el} />
       </div>
       {zoom && <div className="lightbox" onClick={() => setZoom(null)}>
