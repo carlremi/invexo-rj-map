@@ -18,16 +18,20 @@ const dateText = p => deliveryEn(p.delivery) ?? 'Not stated';
 const PMAX = 40e6;
 const toPrice = v => v <= 0 ? 0 : v >= 100 ? PMAX : Math.round(Math.pow(PMAX / 50e3, v / 100) * 50e3 / 5e3) * 5e3;   // log slider 0-100 -> R$ 50K .. 40M
 const toPos = p => p <= 50e3 ? 0 : Math.min(100, Math.round(100 * Math.log(p / 50e3) / Math.log(PMAX / 50e3)));
-const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], viewMode: 'and', balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0 };
+const DEFAULT_F = { q: '', hood: [], city: [], stage: [], bd: '', pmin: 0, pmax: PMAX, pOnReq: true, areaMin: '', floorsMin: '', floorsMax: '', levels: [], kind: '', views: [], viewMode: 'and', balcony: false, airbnb: false, pets: false, amen: [], metroMax: 31, walkMin: 0, yieldMin: '', revMin: '' };
 const GROUP = t => /cobertura|penthouse/i.test(t ?? '') ? 'penthouse' : /garden|casa/i.test(t ?? '') ? 'garden' : /studio/i.test(t ?? '') ? 'studio' : /loja|sala comercial/i.test(t ?? '') ? 'commercial' : /duplex/i.test(t ?? '') ? 'duplex' : 'apartment';
 // Unit-level criteria (bedrooms, price, size, type, level) must ALL be met by the SAME unit.
-const unitFilterOn = F => !!(F.bd || F.areaMin || F.kind || F.levels.length || F.pmin > 0 || F.pmax < PMAX || !F.pOnReq);
+const airOf = (p, u) => u ? u.air : p.air;
+const yieldOf = (p, u) => { const a = airOf(p, u), pr = u ? u.price : p.from_price; const y = a && pr ? a.rev / pr * 100 : null; return y != null && y <= 25 ? y : null; };   // >25% means the listed price is not a real unit price
+const unitFilterOn = F => !!(F.yieldMin || F.revMin || F.bd || F.areaMin || F.kind || F.levels.length || F.pmin > 0 || F.pmax < PMAX || !F.pOnReq);
 function matchUnits(p, F) {
   const live = p.units.filter(u => u.status === 'available'), pool = live.length ? live : p.units.filter(u => u.status !== 'sold');
   if (!pool.length) {   // no unit table: fall back to the project's ranges
     if (F.bd && !(p.beds_max >= +F.bd)) return null;
     if (F.areaMin && !((p.area_max ?? 0) >= +F.areaMin)) return null;
     if (F.kind || F.levels.length) return null;
+    if (F.revMin && !((p.air?.rev ?? 0) >= +F.revMin * 1000)) return null;
+    if (F.yieldMin && !((yieldOf(p, null) ?? -1) >= +F.yieldMin)) return null;
     const pr = p.from_price; if (pr == null ? !F.pOnReq : (pr < F.pmin || pr > F.pmax)) return null;
     return [];
   }
@@ -35,6 +39,8 @@ function matchUnits(p, F) {
     if (F.bd && !(u.bedrooms >= +F.bd)) return false;
     if (F.areaMin && !(u.area >= +F.areaMin)) return false;
     if (F.kind && GROUP(u.type) !== F.kind) return false;
+    if (F.revMin && !((u.air?.rev ?? 0) >= +F.revMin * 1000)) return false;
+    if (F.yieldMin && !((yieldOf(p, u) ?? -1) >= +F.yieldMin)) return false;
     if (F.levels.length && !F.levels.includes(GROUP(u.type))) return false;
     if (u.price == null ? !F.pOnReq : (u.price < F.pmin || u.price > F.pmax)) return false;
     return true;
@@ -129,6 +135,11 @@ function Topbar({ F, setF, hoods, cities }) {
           <input type="range" min="3" max="31" value={F.metroMax} onChange={e => set('metroMax', +e.target.value)} />
           <div className="small muted">Metro time is a walking-route estimate to the nearest Rio metro station.</div>
         </Pill>
+        <Pill id="air" label={F.yieldMin || F.revMin ? 'Airbnb income · on' : 'Airbnb income'} keys={['yieldMin', 'revMin']}>
+          <label className="small">Min gross yield (% of unit price / yr)</label><input type="number" placeholder="e.g. 6" value={F.yieldMin} onChange={e => set('yieldMin', e.target.value)} />
+          <label className="small">Min est. revenue (R$ thousand / yr)</label><input type="number" placeholder="e.g. 60" value={F.revMin} onChange={e => set('revMin', e.target.value)} />
+          <div className="small muted">Estimate = median 12-month revenue of actively booked (60+ nights) entire-home Airbnb listings with the same bedroom count nearest to the building (Inside Airbnb, Sep 2026), adjusted for the unit’s size. “Low confidence” = fewer than 15 comps within 1.5 km; those sort last. Gross, before fees, costs and vacancy risk; assumes the unit is operated as a short-term rental, which not every building allows.</div>
+        </Pill>
         <Pill id="more" label={F.balcony || F.airbnb || F.pets || F.amen.length ? 'More · on' : 'More'} keys={['balcony', 'airbnb', 'pets', 'amen']}>
           <Bool k="balcony" label="Balcony / terrace" /><Bool k="airbnb" label="Airbnb / short-term rental possible" /><Bool k="pets" label="Dog / pet friendly" />
           <Chk k="amen" v="near_beach" label="Near the beach" /><Chk k="amen" v="pool" label="Pool" /><Chk k="amen" v="gym" label="Gym" /><Chk k="amen" v="rooftop" label="Rooftop" /><Chk k="amen" v="furnished" label="Furnished" />
@@ -174,6 +185,7 @@ function Detail({ p, F, selUnit, onClose, onZoom }) {
           <div key={ui} id={'u' + ui} className={'ucard ' + u.status + (ui === selUnit ? ' picked' : '') + (dim && !hit.has(u) ? ' nomatch' : '')}>
             <div className="uhead"><b>{unitType(u.type)}</b><span>{u.status === 'sold' ? 'SOLD' : u.price ? money(u.price) : 'Price on request'}</span></div>
             <div className="uspec">{fmt(u.area)} m² ({sqft(u.area)} sq ft){u.bedrooms != null ? ` · ${fmt(u.bedrooms)} bd` : ''}{u.suites ? ` · ${fmt(u.suites)} suite${u.suites > 1 ? 's' : ''}` : ''}{u.parking ? ` · ${fmt(u.parking)} parking` : ''}</div>
+            {u.air && <div className="uair">🏖 Est. Airbnb revenue <b>R$ {Math.round(u.air.rev / 1000)}K/yr</b> (typical range R$ {Math.round(u.air.lo / 1000)}–{Math.round(u.air.hi / 1000)}K){yieldOf(p, u) != null ? <> · gross yield <b>{yieldOf(p, u).toFixed(1)}%</b></> : null}<div className="small muted">≈ R$ {u.air.adr}/night × {u.air.occ} booked nights · based on {u.air.n} active {u.bedrooms === 0 ? 'studio' : u.bedrooms + '-bedroom'} Airbnb listings within {u.air.r >= 1000 ? u.air.r / 1000 + ' km' : u.air.r + ' m'}{p.f.short_term_banned ? ' · this building’s page mentions short-term rental restrictions' : ''}</div></div>}
             {mine.length ? <div className="uplans">{mine.map(i => <img key={i} src={p.plans[i].src} referrerPolicy="no-referrer" loading="lazy" alt="Floor plan" onClick={() => onZoom(plansAll, i)} />)}</div>
               : <div className="muted small">{p.plans.length ? 'No plan matched to this unit by size — see all project plans below.' : 'No floor plan published for this project.'}</div>}
           </div>);
@@ -273,7 +285,7 @@ export default function App() {
   const shown = useMemo(() => {
     const l = follow && bounds ? entries.filter(({ p }) => p.coords[0] >= bounds[0] && p.coords[0] <= bounds[2] && p.coords[1] >= bounds[1] && p.coords[1] <= bounds[3]) : entries;
     const pr = e => e.u ? e.u.price : e.p.from_price, ar = e => e.u ? e.u.area : e.p.area_max;
-    const key = { price_asc: e => pr(e) ?? 1e12, price_desc: e => -(pr(e) ?? 0), walk: e => -(e.p.walk?.score ?? -1), metro: e => e.p.metro?.min ?? 999, size: e => -(ar(e) ?? 0) }[sort];
+    const key = { price_asc: e => pr(e) ?? 1e12, price_desc: e => -(pr(e) ?? 0), walk: e => -(e.p.walk?.score ?? -1), metro: e => e.p.metro?.min ?? 999, size: e => -(ar(e) ?? 0), yield: e => -(yieldOf(e.p, e.u) ?? -1) + (airOf(e.p, e.u)?.conf ? 0 : 1000), rev: e => -(airOf(e.p, e.u)?.rev ?? -1) + (airOf(e.p, e.u)?.conf ? 0 : 1e9) }[sort];
     return key ? [...l].sort((a, b) => key(a) - key(b)) : l;
   }, [entries, bounds, follow, sort]);
   const listRef = useRef(null);
@@ -304,7 +316,7 @@ export default function App() {
           {selected ? <Detail p={selected} F={F} selUnit={selUnit} onClose={() => setSel(null)} onZoom={(list, i) => setZoom({ list, i })} /> : <>
             <div className="lhead">
               <div><h1>Rio de Janeiro new developments for sale</h1><div className="sub"><b>{shown.length}</b> {follow ? `units for sale in this map area · ${entries.length} match filters · ` : `units match filters · `}{all.length} buildings · source: lancamento.invexo.com.br/rj</div><label className="chk follow"><input type="checkbox" checked={follow} onChange={e => setFollow(e.target.checked)} />Search as I move the map</label></div>
-              <label className="sort">Sort: <select value={sort} onChange={e => setSort(e.target.value)}><option value="rel">Default</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="walk">Walk score</option><option value="metro">Nearest metro</option><option value="size">Largest unit</option></select></label>
+              <label className="sort">Sort: <select value={sort} onChange={e => setSort(e.target.value)}><option value="rel">Default</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="walk">Walk score</option><option value="metro">Nearest metro</option><option value="size">Largest unit</option><option value="yield">Airbnb gross yield</option><option value="rev">Est. Airbnb revenue</option></select></label>
             </div>
             <div className="cards">
               {shown.map(({ p, u, ui }) => {
@@ -319,6 +331,7 @@ export default function App() {
                   <div className="cbody">
                     <div className="cprice">{(u ? u.price : p.from_price) ? money(u ? u.price : p.from_price) : 'Price on request'}</div>
                     <div className="cspec">{u ? <b>{unitType(u.type)}</b> : null}{u ? ' · ' : ''}{specs}</div>
+                    {airOf(p, u) && <div className="cair">🏖 Est. Airbnb{!airOf(p, u).conf && <span className="muted" title="Few or distant comparable listings"> (low confidence)</span>} <b>R$ {Math.round(airOf(p, u).rev / 1000)}K/yr</b>{yieldOf(p, u) != null && <> · <b>{yieldOf(p, u).toFixed(1)}%</b> gross yield</>}{p.f.short_term_banned && <span className="warn"> · rentals restricted</span>}</div>}
                     <div className="cname">{p.name}</div>
                     <div className="caddr">{p.address ?? p.neighborhood}</div>
                     <div className="cfoot">{!u ? <span className="muted">{p.status === 'unknown' ? 'Availability not stated' : 'Unit table not published'}</span> : <span className="badge">For sale</span>}{p.metro && <span>🚇 {p.metro.min} min</span>}</div>

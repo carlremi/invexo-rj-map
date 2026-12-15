@@ -40,6 +40,7 @@ def clean_hood(h, addr):
         if len(k) > 4 and k in na: return v
     return None
 hw = json.loads((root/'data/howwalkable.json').read_text()) if (root/'data/howwalkable.json').exists() else {}
+air = json.loads((root/'data/airbnb.json').read_text()) if (root/'data/airbnb.json').exists() else {}
 out = []; stats = dict(plans=0, matched=0, units=0, units_with_plan=0)
 for p in props:
     if p['status'] == 'sold_out': continue
@@ -70,6 +71,20 @@ for p in props:
     q['metro'] = metro.get(p['slug'])
     q['walk'] = hw.get(p['slug'])
     q['intro_en'] = intro.get(p['slug'], ''); 
+    for u in q['units']:
+        if u.get('price') is not None and u['price'] < 50000: u['price'] = None   # mis-parsed (e.g. per-night or '2.1M' written as 2.1)
+    if q['from_price'] is not None and q['from_price'] < 50000: q['from_price'] = None
+    a = air.get(p['slug'], {})
+    for u in q['units']:
+        bd = u.get('bedrooms'); isstudio = bool(re.search(r'studio', u.get('type') or '', re.I))
+        cls = '0' if isstudio or bd == 0 else (str(int(min(bd, 4))) if bd else None)
+        if cls and cls in a:
+            e = dict(a[cls]); ref = {'0': 30, '1': 45, '2': 70, '3': 110, '4': 160}[cls]
+            f = min(1.4, max(.6, (u['area'] / ref) ** .5)) if u.get('area') else 1   # revenue scales sub-linearly with size vs the typical listing of that bedroom count
+            for k in ('rev', 'lo', 'hi'): e[k] = round(e[k] * f)
+            e['f'] = round(f, 2); e['conf'] = e['r'] <= 1500 and e['n'] >= 15
+            u['air'] = e
+    if q['beds_min'] is not None and str(int(min(q['beds_min'], 4))) in a: q['air'] = {**a[str(int(min(q['beds_min'], 4)))], 'conf': a[str(int(min(q['beds_min'], 4)))]['r'] <= 1500 and a[str(int(min(q['beds_min'], 4)))]['n'] >= 15}
     out.append(q)
 (root/'public/properties.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 print(len(out), stats)

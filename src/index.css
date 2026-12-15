@@ -56,3 +56,4 @@ body.resizing{cursor:col-resize;user-select:none}body.resizing #map,body.resizin
 .seg{display:flex;border:1px solid #006aff;border-radius:6px;overflow:hidden}.seg button{flex:1;border:0;background:#fff;padding:5px;font-size:12px;cursor:pointer;color:#006aff}.seg button.on{background:#006aff;color:#fff}
 .cmatch{font-size:12px;color:#0050c8;font-weight:600}.ucard.nomatch{opacity:.4}
 .pthumb{position:absolute;left:8px;bottom:8px;width:64px;height:48px;object-fit:contain!important;background:#fff;border:1px solid #ccc;border-radius:5px;inset:auto auto 8px 8px!important}.ucard.picked{border:2px solid #006aff;box-shadow:0 0 0 3px #cfe0ff}.cspec b{font-weight:700}
+.cair{font-size:12px;color:#0b6e4f;margin-top:2px}.uair{font-size:13px;margin:4px 0 8px;color:#0b6e4f}
