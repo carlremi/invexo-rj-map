@@ -1,0 +1,4117 @@
+[
+ {
+  "name": "Studios by Multiplan",
+  "url": "https://lancamento.invexo.com.br/rj/studios-by-multiplan/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Barra da Tijuca",
+  "price": "Consulte valores",
+  "specs": [
+   "29 m²"
+  ],
+  "builder": "Multiplan",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/12/studios-by-multiplan-barra-da-tijuca-rio-de-janeiro-rj1-768x451.jpeg",
+  "slug": "studios-by-multiplan",
+  "address": "Avenida das Américas, Barra da Tijuca",
+  "works_type": null,
+  "total_units": 264,
+  "delivery": "Lançamento",
+  "from_price": null,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": null,
+    "area": 29,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 0,
+  "area_min": 29,
+  "area_max": 29,
+  "beds_min": null,
+  "beds_max": null,
+  "summary": "O Studios by Multiplan reúne studios de 29,00 m² de área privativa na Barra da Tijuca, colados ao VillageMall. Cada unidade tem ambiente integrado, numa planta compacta para quem quer morar perto de compras, restaurantes e serviços, e para quem compra para alugar. O prédio tem lazer completo e é incorporado pela Multiplan, a empresa dona do shopping vizinho, no mesmo complexo do Residencial Multip",
+  "coords": [
+   -43.320737,
+   -23.005474
+  ],
+  "geo_precision": "street",
+  "geo_query": "Avenida das Américas, Barra da Tijuca, Barra da Tijuca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Residencial Multiplan",
+  "url": "https://lancamento.invexo.com.br/rj/residencial-multiplan/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Barra da Tijuca",
+  "price": "Consulte valores",
+  "specs": [
+   "3 - 4 qts",
+   "120 - 200 m²"
+  ],
+  "builder": "Multiplan",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/12/residencial-multiplan-barra-da-tijuca-rio-de-janeiro-rj1.jpeg",
+  "slug": "residencial-multiplan",
+  "address": "Avenida das Américas, Barra da Tijuca",
+  "works_type": null,
+  "total_units": 360,
+  "delivery": "Lançamento",
+  "from_price": null,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 120,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 156,
+    "bedrooms": 4,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 175,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 200,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": null
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 120,
+  "area_max": 200,
+  "beds_min": 3,
+  "beds_max": 4,
+  "summary": "O Residencial Multiplan reúne apartamentos de 3 e 4 quartos na Barra da Tijuca, com plantas de 120,00 m² a 200,00 m². As opções começam em 120,00 m² a 130,00 m² com 3 suítes, passam por 156,00 m² com 4 quartos e chegam a 175,00 m² e 200,00 m² com 4 suítes. O condomínio fica colado ao VillageMall, tem lazer completo e é incorporado pela Multiplan, a empresa dona do shopping vizinho.",
+  "coords": [
+   -43.320737,
+   -23.005474
+  ],
+  "geo_precision": "street",
+  "geo_query": "Avenida das Américas, Barra da Tijuca, Barra da Tijuca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Pura Ilha Pura por Artefacto",
+  "url": "https://lancamento.invexo.com.br/rj/pura-ilha-pura/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Barra da Tijuca",
+  "price": "A partir de  R$ 1.199.000,00",
+  "specs": [
+   "3 - 5 qts",
+   "117 - 264 m²",
+   "2 - 3 vagas"
+  ],
+  "builder": "Carvalho Hosken",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/11/pura-ilha-pura-por-artefacto-rio-de-janeiro-rj1-768x400.jpeg",
+  "slug": "pura-ilha-pura",
+  "address": "Rua Escritor Rodrigo Melo Franco, 830, Barra da Tijuca",
+  "works_type": "Incorporação",
+  "total_units": 544,
+  "delivery": "Março/2027",
+  "from_price": 1199000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1199000,
+    "area": 117.95,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1433786,
+    "area": 118.47,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1259000,
+    "area": 123.58,
+    "bedrooms": 4,
+    "suites": 2,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1280797,
+    "area": 125.63,
+    "bedrooms": 4,
+    "suites": 2,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1503429,
+    "area": 126.14,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1564262,
+    "area": 126.66,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 2415475,
+    "area": 249.77,
+    "bedrooms": 4,
+    "suites": 1,
+    "parking": 3
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 2349472,
+    "area": 253.7,
+    "bedrooms": 4,
+    "suites": 1,
+    "parking": 3
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 2379782,
+    "area": 253.93,
+    "bedrooms": 5,
+    "suites": 2,
+    "parking": 3
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 2402186,
+    "area": 264.01,
+    "bedrooms": 5,
+    "suites": 2,
+    "parking": 3
+   }
+  ],
+  "units_available": 10,
+  "units_sold": 0,
+  "area_min": 117.95,
+  "area_max": 264.01,
+  "beds_min": 3,
+  "beds_max": 5,
+  "summary": "O Pura Ilha Pura por Artefacto tem apartamentos de 3 e 4 quartos e coberturas duplex de 4 e 5 quartos no Ilha Pura, na Barra da Tijuca. Os apartamentos vão de 117,95 m² a 126,66 m², com 1 ou 2 suítes e 2 vagas, e as coberturas vão de 249,77 m² a 264,01 m², com 3 vagas. As unidades têm varanda gourmet, ar-condicionado plug and play nas salas e nos quartos e forro de gesso em todos os cômodos.",
+  "coords": [
+   -43.414827,
+   -22.98515
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Escritor Rodrigo Melo Franco, 830, Barra da Tijuca, Barra da Tijuca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Ilha Stay Home Resort",
+  "url": "https://lancamento.invexo.com.br/rj/ilha-stay-home-resort/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Barra Olímpica",
+  "price": "A partir de  R$ 340.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "28 - 70 m²"
+  ],
+  "builder": "Riva",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/10/ilha-stay-rio-de-janeiro-rj1-768x431.jpeg",
+  "slug": "ilha-stay-home-resort",
+  "address": "Praça Professora Heley Batista, Barra Olímpica",
+  "works_type": "Incorporação",
+  "total_units": 714,
+  "delivery": "Lançamento",
+  "from_price": 340000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 340000,
+    "area": 28,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 550000,
+    "area": 47,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": null,
+    "area": 40,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": null,
+    "area": 70,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 28,
+  "area_max": 70,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "O Ilha Stay Home Resort é um lançamento da Riva Incorporadora, do Grupo Direcional, na Praça Professora Heley Batista, na Barra Olímpica, em frente ao Parque Frans Krajcberg, da Ilha Pura. São apartamentos de 1 quarto, double suítes e gardens de 28,00 m² a 70,00 m², a partir de R$ 340.000,00 em dezembro de 2026. A Riva ainda não divulgou a previsão de entrega, e o stand de vendas fica no próprio e",
+  "coords": [
+   -43.39,
+   -22.978
+  ],
+  "geo_precision": "neighborhood",
+  "geo_query": "Praça Professora Heley Batista, Barra Olímpica, Barra Olímpica, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Swell Ipanema All Suites",
+  "url": "https://lancamento.invexo.com.br/rj/swell-ipanema-all-suites/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Ipanema",
+  "price": "A partir de  R$ 2.920.000,00",
+  "specs": [
+   "39 - 137 m²"
+  ],
+  "builder": "SIG",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/11/swell-ipanema-all-suites-rio-de-janeiro-rj1-768x432.jpeg",
+  "slug": "swell-ipanema-all-suites",
+  "address": "Rua Farme de Amoedo, 16, Ipanema",
+  "works_type": "Incorporação",
+  "total_units": 75,
+  "delivery": "Lançamento",
+  "from_price": 2920000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": null,
+    "area": 39.95,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio frontal",
+    "status": "available",
+    "price": 2920000,
+    "area": 44.1,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio frontal",
+    "status": "available",
+    "price": 2920000,
+    "area": 50.09,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Double studio",
+    "status": "available",
+    "price": null,
+    "area": 81.17,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio garden",
+    "status": "available",
+    "price": null,
+    "area": 49.64,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Double studio garden",
+    "status": "available",
+    "price": null,
+    "area": 88.82,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": null,
+    "area": 67.67,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Loja",
+    "status": "available",
+    "price": null,
+    "area": 137.01,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 8,
+  "units_sold": 0,
+  "area_min": 39.95,
+  "area_max": 137.01,
+  "beds_min": null,
+  "beds_max": null,
+  "summary": "O Swell Ipanema All Suites tem studios de 39,95 m² a 50,09 m² e double studios de 81,17 m², na Rua Farme de Amoedo, em Ipanema, no Rio de Janeiro. No 2º pavimento ficam os studios garden de 49,64 m² e 51,26 m² e o double studio garden de 88,82 m², e no 10º pavimento, junto ao rooftop, as coberturas de 67,67 m² e 72,07 m². São 74 unidades residenciais e uma loja de 137,01 m² no térreo. A arquitetur",
+  "coords": [
+   -43.200688,
+   -22.986139
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Farme de Amoedo, 16, Ipanema, Ipanema, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Jaguaripe 289",
+  "url": "https://lancamento.invexo.com.br/rj/jaguaripe-289/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Ipanema",
+  "price": "A partir de  R$ 1.389.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "29 - 72 m²"
+  ],
+  "builder": "Piimo",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/09/foto-jaguaripe-289-rio-de-janeiro-rj1-768x882.jpeg",
+  "slug": "jaguaripe-289",
+  "address": "Rua Barão de Jaguaripe, 289 - Ipanema - Rio de Janeiro",
+  "works_type": "Incorporação",
+  "total_units": 45,
+  "delivery": null,
+  "from_price": 1389000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 1389000,
+    "area": 29.02,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1433000,
+    "area": 29.71,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 3417000,
+    "area": 67.25,
+    "bedrooms": 2,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": null,
+    "area": 72.63,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 29.02,
+  "area_max": 72.63,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "O Jaguaripe 289 fica na Rua Barão de Jaguaripe, em Ipanema, no Rio de Janeiro. São 45 unidades de 29,02 m² a 72,63 m², entre studios, apartamentos de sala e quarto e double suítes. O rooftop tem piscina voltada para o Cristo Redentor e a Lagoa Rodrigo de Freitas, e o subsolo abriga um espaço wellness com academia, saunas e circuito de águas.",
+  "coords": [
+   -43.209807,
+   -22.981427
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Barão de Jaguaripe, 289, Ipanema, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Be in Rio Barão de Jaguaripe 225",
+  "url": "https://lancamento.invexo.com.br/rj/be-in-rio-barao-de-jaguaripe-225/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Ipanema",
+  "price": "A partir de  R$ 1.585.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "33 - 70 m²"
+  ],
+  "builder": "Opportunity",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/09/foto-be-in-rio-barao-de-jaguaripe-225-rio-de-janeiro-rj1-768x987.jpeg",
+  "slug": "be-in-rio-barao-de-jaguaripe-225",
+  "address": "Rua Barão de Jaguaripe, 225 - Ipanema - Rio de Janeiro",
+  "works_type": "Incorporação",
+  "total_units": 22,
+  "delivery": "Lançamento",
+  "from_price": 1585000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 1585000,
+    "area": 33.46,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Double suíte",
+    "status": "available",
+    "price": 2795600,
+    "area": 70.05,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 0,
+  "area_min": 33.46,
+  "area_max": 70.05,
+  "beds_min": 2,
+  "beds_max": 2,
+  "summary": "O Be in Rio Barão de Jaguaripe 225 fica na Rua Barão de Jaguaripe, em Ipanema, no Rio de Janeiro. São 22 unidades em torre única, com apartamentos de 33,46 m² a 48,14 m² e duas double suítes de 69,89 m² e 70,05 m². O terreno tem 168,00 m² e a área construída, 1.561,66 m². O projeto arquitetônico é da a+ arquitetura e o de interiores das áreas comuns, da Rio Arquitetura.",
+  "coords": [
+   -43.208245,
+   -22.981514
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Barão de Jaguaripe, 225, Ipanema, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Parque Studios Ipanema",
+  "url": "https://lancamento.invexo.com.br/rj/parque-studios-ipanema/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Ipanema",
+  "price": "A partir de  R$ 1.481.000,00",
+  "specs": [
+   "1 qto",
+   "35 - 109 m²"
+  ],
+  "builder": "Balassiano",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/07/parque-studios-ipanema-rio-de-janeiro-rj17-768x864.jpeg",
+  "slug": "parque-studios-ipanema",
+  "address": "Rua Visconde de Pirajá, 640 - Ipanema",
+  "works_type": "Incorporação",
+  "total_units": 69,
+  "delivery": "Lançamento",
+  "from_price": 1481760,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 1481760,
+    "area": 35.28,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Double Suites",
+    "status": "available",
+    "price": 2326380,
+    "area": 55.39,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": null,
+    "area": 52.37,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Loja",
+    "status": "available",
+    "price": null,
+    "area": 95,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Loja",
+    "status": "available",
+    "price": null,
+    "area": 109,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 5,
+  "units_sold": 0,
+  "area_min": 35.28,
+  "area_max": 109,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "O Parque Studios fica em Ipanema e reúne studios, lofts, double studios e coberturas, com áreas privativas que vão de 35,28 m² a 59,79 m² e lojas de até 109,00 m². As unidades chegam com bancada para cooktop, infraestrutura para ar-condicionado tipo split, fechadura eletrônica e esquadrias de alumínio, além de layouts funcionais voltados para moradia e locação.",
+  "coords": [
+   -43.21403,
+   -22.983769
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Visconde de Pirajá, 640, Ipanema, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Fevereiro Botafogo",
+  "url": "https://lancamento.invexo.com.br/rj/fevereiro-botafogo/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Botafogo",
+  "price": "A partir de  R$ 1.380.000,00",
+  "specs": [
+   "2 - 3 qts",
+   "64 - 147 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "RTM Engenharia",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/10/fevereiro-botafogo-rio-de-janeiro-rj1-768x1489.jpeg",
+  "slug": "fevereiro-botafogo",
+  "address": "Rua Dezenove de Fevereiro, 108, Botafogo",
+  "works_type": "Incorporação",
+  "total_units": 16,
+  "delivery": "01/2029",
+  "from_price": 1380000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1380000,
+    "area": 64.98,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1630000,
+    "area": 79.9,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1680000,
+    "area": 81.37,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": 1640000,
+    "area": 85.05,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": 1930000,
+    "area": 98.78,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": 2190000,
+    "area": 122.23,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 2490000,
+    "area": 123.79,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura linear",
+    "status": "available",
+    "price": 2980000,
+    "area": 147.51,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 2
+   }
+  ],
+  "units_available": 8,
+  "units_sold": 0,
+  "area_min": 64.98,
+  "area_max": 147.51,
+  "beds_min": 2,
+  "beds_max": 3,
+  "summary": "O Fevereiro Botafogo Living reúne 16 unidades na Rua Dezenove de Fevereiro, em Botafogo, no Rio de Janeiro, a cerca de 400 metros da estação de metrô. São seis plantas de 64,98 m² a 147,51 m²: apartamentos de 2 e 3 quartos, gardens com terraço e duas coberturas com piscina privativa, todas com varanda e vaga de garagem. O rooftop tem piscina e churrasqueira, e o espaço fitness fica no 6º pavimento",
+  "coords": [
+   -43.186681,
+   -22.953067
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Dezenove de Fevereiro, 108, Botafogo, Botafogo, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Lino 56 Botafogo",
+  "url": "https://lancamento.invexo.com.br/rj/lino-56-botafogo/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Botafogo",
+  "price": "A partir de  R$ 1.347.000,00",
+  "specs": [
+   "1 vaga"
+  ],
+  "builder": null,
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/07/lino-56-botafogo-768x923.jpg",
+  "slug": "lino-56-botafogo",
+  "address": "Rua Visconde de Ouro Preto, Botafogo, Rio de Janeiro",
+  "works_type": "Incorporação",
+  "total_units": 24,
+  "delivery": "Lançamento",
+  "from_price": 1347000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1347000,
+    "area": null,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 0,
+  "area_min": null,
+  "area_max": null,
+  "beds_min": 3,
+  "beds_max": 3,
+  "summary": "O Lino 56 fica em Botafogo, na Rua Visconde de Ouro Preto, no Rio de Janeiro. São apartamentos de 3 quartos, sendo 1 suíte, com 1 vaga de garagem por unidade e vista para o Cristo Redentor. O empreendimento reúne 24 unidades em um endereço a poucos minutos a pé da estação de metrô e do comércio de rua do bairro.",
+  "coords": [
+   -43.184562,
+   -22.94608
+  ],
+  "geo_precision": "street",
+  "geo_query": "Rua Visconde de Ouro Preto, Botafogo, Botafogo, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Guima Botafogo",
+  "url": "https://lancamento.invexo.com.br/rj/guima-botafogo/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Botafogo",
+  "price": "A partir de  R$ 684.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "32 - 77 m²",
+   "1 vaga"
+  ],
+  "builder": "Liga",
+  "tag": "Futuro Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/04/stunning-aerial-view-of-sugarloaf-mountain-surrounded-by-navy-sailboats-on-a-clear-day-in-rio-de-janeiro.-12039485-768x432.jpg",
+  "slug": "guima-botafogo",
+  "address": "Rua Pinheiro Guimarães, 83",
+  "works_type": "Incorporação",
+  "total_units": null,
+  "delivery": "Futuro Lançamento",
+  "from_price": 684000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studios",
+    "status": "available",
+    "price": 684000,
+    "area": 32,
+    "bedrooms": null,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 844000,
+    "area": 40,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 956000,
+    "area": 66,
+    "bedrooms": 2,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1415000,
+    "area": 77,
+    "bedrooms": 2,
+    "suites": null,
+    "parking": 1
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 32,
+  "area_max": 77,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "Apresentamos o Guima Botafogo, um lançamento da construtora Liga em uma das regiões mais valorizadas do Rio de Janeiro. O projeto oferece apartamentos e coberturas com metragens amplas, distribuídos em unidades planejadas para oferecer conforto e sofisticação. As plantas foram desenvolvidas com foco em acabamentos de alto padrão e uma estrutura moderna, atendendo a diferentes perfis de famílias qu",
+  "coords": [
+   -43.194757,
+   -22.958602
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Pinheiro Guimarães, 83, Botafogo, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Estação Botafogo",
+  "url": "https://lancamento.invexo.com.br/rj/estacao-botafogo/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Botafogo",
+  "price": "A partir de  R$ 990.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "62 - 119 m²"
+  ],
+  "builder": "Fato",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/01/Fotos-estacao-botafogo-rio-de-janeiro-rj-1-768x384.jpg",
+  "slug": "estacao-botafogo",
+  "address": "Botafogo, Rio de Janeiro",
+  "works_type": "Incorporação",
+  "total_units": 54,
+  "delivery": "Lançamento",
+  "from_price": 990000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 990000,
+    "area": 62,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1196620,
+    "area": 62,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": null,
+    "area": 62,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Double Suítes",
+    "status": "available",
+    "price": null,
+    "area": 119,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Duplex",
+    "status": "available",
+    "price": null,
+    "area": null,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 5,
+  "units_sold": 0,
+  "area_min": 62,
+  "area_max": 119,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "",
+  "coords": [
+   -43.184135,
+   -22.951317
+  ],
+  "geo_precision": "neighborhood",
+  "geo_query": "Botafogo, Botafogo, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "LeBleu Leblon",
+  "url": "https://lancamento.invexo.com.br/rj/lebleu/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Leblon",
+  "price": "A partir de  R$ 1.900.000,00",
+  "specs": [
+   "37 - 93 m²"
+  ],
+  "builder": "Newview",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/12/lebleu-leblon-rio-de-janeiro-rj1-768x426.jpeg",
+  "slug": "lebleu",
+  "address": "Avenida Bartolomeu Mitre, 204, Leblon",
+  "works_type": "Incorporação",
+  "total_units": null,
+  "delivery": "Lançamento",
+  "from_price": 1900000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 1900000,
+    "area": 37.92,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Up Studio",
+    "status": "available",
+    "price": null,
+    "area": 43.27,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": null,
+    "area": 44.11,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": null,
+    "area": 93.38,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 37.92,
+  "area_max": 93.38,
+  "beds_min": null,
+  "beds_max": null,
+  "summary": "O LeBleu é um lançamento da SIG em parceria com a Newview na Avenida Bartolomeu Mitre, 204, no Leblon, Zona Sul do Rio. O projeto reúne 51 apartamentos entre studios, up studios, up double studios e gardens, de 37,92 m² a 93,38 m², além de duas lojas voltadas para a rua no térreo. O condomínio tem pavimento wellness com spa e piscina aquecida e rooftop com piscina de borda infinita. As vendas abre",
+  "coords": [
+   -43.222767,
+   -22.985036
+  ],
+  "geo_precision": "address",
+  "geo_query": "Avenida Bartolomeu Mitre, 204, Leblon, Leblon, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Arti Leblon",
+  "url": "https://lancamento.invexo.com.br/rj/arti-leblon/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Leblon",
+  "price": "A partir de  R$ 2.200.000,00",
+  "specs": [
+   "1 qto",
+   "36 - 72 m²"
+  ],
+  "builder": "SIG",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/04/Arti-Leblon-Rio-de-Janeiro-RJ-1_1-768x614.jpg",
+  "slug": "arti-leblon",
+  "address": "Rua General Artigas, 119, Leblon, Rio de Janeiro",
+  "works_type": "Incorporação",
+  "total_units": 52,
+  "delivery": null,
+  "from_price": 2200000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 2200000,
+    "area": 36,
+    "bedrooms": 1,
+    "suites": 0,
+    "parking": 0
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 72,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": 0
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 0,
+  "area_min": 36,
+  "area_max": 72,
+  "beds_min": 1,
+  "beds_max": 1,
+  "summary": "Apresentamos o Arti Leblon, um empreendimento exclusivo com 52 unidades. O projeto oferece studios e apartamentos de 1 quarto, com metragens de 36,00 m² a 72,00 m². Cada unidade conta com 1 quarto, 1 suíte e acabamentos de altíssimo padrão. Com arquitetura contemporânea e design assinado, o residencial proporciona ambientes integrados, ventilação natural e luminosidade privilegiada, garantindo sof",
+  "coords": [
+   -43.225422,
+   -22.986362
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua General Artigas, 119, Leblon, Leblon, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Stay 360 Leblon",
+  "url": "https://lancamento.invexo.com.br/rj/stay-360-leblon/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Leblon",
+  "price": "A partir de  R$ 1.467.000,00",
+  "specs": [
+   "1 qto",
+   "28 - 50 m²"
+  ],
+  "builder": "Aros",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/01/stay-360-leblon-rio-de-janeiro-rj-6-768x804.jpg",
+  "slug": "stay-360-leblon",
+  "address": "Avenida Visconde de Albuquerque, 360, Leblon",
+  "works_type": "Incorporação",
+  "total_units": 37,
+  "delivery": null,
+  "from_price": 1467000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 1467000,
+    "area": 32,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Garden",
+    "status": "available",
+    "price": null,
+    "area": 50,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 0,
+  "area_min": 32,
+  "area_max": 50,
+  "beds_min": 1,
+  "beds_max": 1,
+  "summary": "Apresentamos o Stay 360 Leblon, empreendimento residencial com unidades Studios, Gardens e Coberturas Lineares, com metragens de 28,80 m² a 67,44 m², distribuídas em edifício composto por térreo, 3 pavimentos tipo e rooftop. O projeto foi concebido para atender moradia, uso urbano e investimento, reunindo tipologias compactas, plantas funcionais e áreas comuns alinhadas ao estilo de vida contempor",
+  "coords": [
+   -43.229208,
+   -22.985536
+  ],
+  "geo_precision": "address",
+  "geo_query": "Avenida Visconde de Albuquerque, 360, Leblon, Leblon, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "João de Barro Leblon",
+  "url": "https://lancamento.invexo.com.br/rj/joao-de-barro-leblon/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Leblon",
+  "price": "A partir de  R$ 1.550.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "35 - 55 m²"
+  ],
+  "builder": "Brix",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/12/rio-de-janeiro-praia-ipanema-praia-leblon-vista-aerea-da-cidade-zona-sul-rio-de-janeiro-e-lagoa-rodrigo-de-freitas-768x404.jpg",
+  "slug": "joao-de-barro-leblon",
+  "address": "Rua João de Barro, 18, Leblon, Rio de Janeiro",
+  "works_type": "Incorporação",
+  "total_units": 50,
+  "delivery": "Janeiro 2029",
+  "from_price": 1550000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 1550000,
+    "area": 35,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Double Suíte",
+    "status": "available",
+    "price": 2400000,
+    "area": 55,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Cobertura Linear",
+    "status": "available",
+    "price": 2900000,
+    "area": 55,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 0,
+  "area_min": 35,
+  "area_max": 55,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "",
+  "coords": [
+   -43.223893,
+   -22.983086
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua João de Barro, 18, Leblon, Leblon, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Gran Thai Peninsula",
+  "url": "https://lancamento.invexo.com.br/rj/gran-thai-leisure-residence-peninsula/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Barra da Tijuca",
+  "price": "A partir de  R$ 2.151.000,00",
+  "specs": [
+   "3 - 4 qts",
+   "125 - 405 m²",
+   "2 - 3 vagas"
+  ],
+  "builder": "Tegra",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/07/gran-thai-leisure-residence-rio-de-janeiro-rj-2-768x507.jpg",
+  "slug": "gran-thai-leisure-residence-peninsula",
+  "address": "Av dos Flamboyants, Barra da Tijuca",
+  "works_type": "Incorporação",
+  "total_units": 245,
+  "delivery": "Setembro/2028",
+  "from_price": 2151860,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2155150,
+    "area": 125,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 3
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2151860,
+    "area": 128,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 3122380,
+    "area": 174,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 224,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 3
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": 3238220,
+    "area": 222,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 4787610,
+    "area": 302,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   },
+   {
+    "type": "Cobertura Linear",
+    "status": "available",
+    "price": 6464010,
+    "area": 321,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   }
+  ],
+  "units_available": 6,
+  "units_sold": 1,
+  "area_min": 125,
+  "area_max": 321,
+  "beds_min": 3,
+  "beds_max": 4,
+  "summary": "O Gran Thai Península na Av. dos Flamboyants é um lançamento residencial dentro da Península, na Barra da Tijuca, com apartamentos que variam de 127 m² a 203 m², gardens até 227 m² e coberturas de até 405 m². Com opções de 3 ou 4 suítes, o projeto oferece unidades com distribuição inteligente dos espaços, acabamentos refinados e áreas amplas de lazer. A localização privilegiada, aliada ao padrão T",
+  "coords": [
+   -43.351448,
+   -22.990448
+  ],
+  "geo_precision": "street",
+  "geo_query": "Av dos Flamboyants, Barra da Tijuca, Barra da Tijuca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Singular Private Residence",
+  "url": "https://lancamento.invexo.com.br/rj/singular-private-residence-peninsula/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Barra da Tijuca",
+  "price": "A partir de  R$ 3.630.000,00",
+  "specs": [
+   "4 qts",
+   "221 - 452 m²",
+   "3 - 4 vagas"
+  ],
+  "builder": "Tegra",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/07/singular-private-residence-rio-de-janeiro-rj-1-768x1013.jpg",
+  "slug": "singular-private-residence-peninsula",
+  "address": "Avenida das Acácias, Península, Barra da Tijuca, RJ",
+  "works_type": "Incorporação",
+  "total_units": 62,
+  "delivery": "Setembro/2028",
+  "from_price": 3630960,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 3630960,
+    "area": 221.48,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 4363630,
+    "area": 229.49,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": null,
+    "area": 452,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 4
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 0,
+  "area_min": 221.48,
+  "area_max": 452,
+  "beds_min": 4,
+  "beds_max": 4,
+  "summary": "Com plantas amplas e acabamentos sofisticados, o Singular Private Residence é um projeto residencial exclusivo dentro de um dos bairros mais valorizados da Zona Oeste do Rio. O lançamento conta com apartamentos a partir de 221 m² e coberturas de 452 m², distribuídos em um bloco único com 62 unidades. Todas as residências oferecem 4 suítes, ampla varanda, dependência completa e até 4 vagas de garag",
+  "coords": [
+   -43.355187,
+   -22.989027
+  ],
+  "geo_precision": "street",
+  "geo_query": "Avenida das Acácias, Península, Barra da Tijuca, Barra da Tijuca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Península Collection by Tegra",
+  "url": "https://lancamento.invexo.com.br/rj/peninsula-collection-by-tegra/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Barra da Tijuca",
+  "price": "A partir de  R$ 2.151.000,00",
+  "specs": [
+   "3 - 4 qts",
+   "127 - 405 m²",
+   "2 - 3 vagas"
+  ],
+  "builder": "Tegra",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/06/peninsula-collection-rio-de-janeiro-rj-1-768x1152.webp",
+  "slug": "peninsula-collection-by-tegra",
+  "address": "Península, Barra da Tijuca",
+  "works_type": "Incorporação",
+  "total_units": 245,
+  "delivery": "Setembro/2028",
+  "from_price": 2151860,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2151860,
+    "area": 128,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2405510,
+    "area": 143,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 3122380,
+    "area": 174,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 3988080,
+    "area": 203,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 128,
+  "area_max": 203,
+  "beds_min": 3,
+  "beds_max": 4,
+  "summary": "",
+  "coords": [
+   -43.364563,
+   -22.999407
+  ],
+  "geo_precision": "street",
+  "geo_query": "Península, Barra da Tijuca, Barra da Tijuca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Cobertura Ilha Pura",
+  "url": "https://lancamento.invexo.com.br/rj/cobertura-ilha-pura/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Barra da Tijuca",
+  "price": "A partir de  R$ 1.480.000,00",
+  "specs": [
+   "2 - 5 qts",
+   "79 - 325 m²",
+   "1 - 3 vagas"
+  ],
+  "builder": "Carvalho Hosken",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/06/ilha-pura-barra-rio-de-janeiro-rj-1-768x566.jpg",
+  "slug": "cobertura-ilha-pura",
+  "address": "Av Salvador Allende, 3200, Barra da Tijuca",
+  "works_type": "Incorporação",
+  "total_units": null,
+  "delivery": "Pronto para morar",
+  "from_price": 1480714,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 1480714,
+    "area": 158,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 3
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "sold",
+    "price": null,
+    "area": 164,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 3
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": 2242046,
+    "area": 280,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 3
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 1,
+  "area_min": 158,
+  "area_max": 280,
+  "beds_min": 2,
+  "beds_max": 3,
+  "summary": "Confira as últimas duas tipologias de Coberturas Duplex disponíveis à venda no Condomínio Ilha Pura e encante-se com a vista deslumbrante do seu futuro apartamento!",
+  "coords": [
+   -43.412025,
+   -22.983488
+  ],
+  "geo_precision": "address",
+  "geo_query": "Av Salvador Allende, 3200, Barra da Tijuca, Barra da Tijuca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Soul Rio Cinco de Julho",
+  "url": "https://lancamento.invexo.com.br/rj/soul-rio-cinco-de-julho/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Copacabana",
+  "price": "A partir de  R$ 1.190.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "36 - 77 m²"
+  ],
+  "builder": "Monza",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/12/soul-rio-cinco-de-julho-copacabana-rio-de-janeiro-rj1-768x504.jpeg",
+  "slug": "soul-rio-cinco-de-julho",
+  "address": "Rua Cinco de Julho, 154, Copacabana",
+  "works_type": "Incorporação",
+  "total_units": 81,
+  "delivery": "Lançamento",
+  "from_price": 1190000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 1190000,
+    "area": 44.71,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 71.66,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Studio up garden",
+    "status": "available",
+    "price": null,
+    "area": 65.59,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio up garden",
+    "status": "available",
+    "price": null,
+    "area": 74.13,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": null,
+    "area": 40.33,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": null,
+    "area": 62.19,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   }
+  ],
+  "units_available": 6,
+  "units_sold": 0,
+  "area_min": 40.33,
+  "area_max": 74.13,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "O Soul Rio Cinco de Julho é um lançamento da Monza Incorporações na Rua Cinco de Julho, em Copacabana, a cerca de 500 metros do metrô, com studios, studios up garden, double suítes e coberturas de 35,92 m² a 76,55 m², todos com varanda ou terraço. O projeto de arquitetura é de Casé Lima, a fachada é da Citè Arquitetura e a obra é da FMAC, em um terreno de 635,80 m².",
+  "coords": [
+   -43.190017,
+   -22.970745
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Cinco de Julho, 154, Copacabana, Copacabana, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Y’Virá Copacabana",
+  "url": "https://lancamento.invexo.com.br/rj/yvira-copacabana/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Copacabana",
+  "price": "A partir de  R$ 762.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "28 - 125 m²"
+  ],
+  "builder": "Pivô Desenvolvimento Imobiliário",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/11/yvira-copacabana-rio-de-janeiro-rj2-768x991.jpeg",
+  "slug": "yvira-copacabana",
+  "address": "Rua Otaviano Hudson, 37, Copacabana",
+  "works_type": "Incorporação",
+  "total_units": 29,
+  "delivery": "2029",
+  "from_price": 762671,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 762671,
+    "area": 28.9,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 820993.4,
+    "area": 30.32,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1615593.79,
+    "area": 59.52,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 1476549.14,
+    "area": 53.14,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 28.9,
+  "area_max": 59.52,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "",
+  "coords": [
+   -43.181879,
+   -22.963635
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Otaviano Hudson, 37, Copacabana, Copacabana, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Mo.do Copacabana",
+  "url": "https://lancamento.invexo.com.br/rj/modo-copacabana/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Copacabana",
+  "price": "A partir de  R$ 998.000,00",
+  "specs": [
+   "40 - 45 m²"
+  ],
+  "builder": "ARKT Incorporadora",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/10/modo-copacabana-rio-de-janeiro-rj1-768x430.jpeg",
+  "slug": "modo-copacabana",
+  "address": "Rua Santa Clara, 136, Copacabana",
+  "works_type": "Incorporação",
+  "total_units": 50,
+  "delivery": "Lançamento",
+  "from_price": 998000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 998000,
+    "area": 40.53,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 998000,
+    "area": 42.08,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 0,
+  "area_min": 40.53,
+  "area_max": 42.08,
+  "beds_min": null,
+  "beds_max": null,
+  "summary": "",
+  "coords": [
+   -43.188499,
+   -22.969957
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Santa Clara, 136, Copacabana, Copacabana, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Be in Rio Pompeu Loureiro Copacabana",
+  "url": "https://lancamento.invexo.com.br/rj/be-in-rio-pompeu-loureiro-copacabana/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Copacabana",
+  "price": "A partir de  R$ 872.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "30 - 80 m²"
+  ],
+  "builder": "Opportunity",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/02/Pompeu-Loureiro-Rio-de-Janeiro-rj-2-768x1099.jpg",
+  "slug": "be-in-rio-pompeu-loureiro-copacabana",
+  "address": "Rua Pompeu Loureiro, 110 e 112, Copacabana, Rio de Janeiro",
+  "works_type": "Incorporação",
+  "total_units": 53,
+  "delivery": "Agosto 2028",
+  "from_price": 872200,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 872200,
+    "area": 30.69,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 909900,
+    "area": 32.42,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 923600,
+    "area": 32.98,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 1309900,
+    "area": 46.54,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1343100,
+    "area": 48.22,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1686900,
+    "area": 64.35,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Garden Double Suíte",
+    "status": "available",
+    "price": 1299000,
+    "area": 65.02,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Cobertura Linear",
+    "status": "available",
+    "price": 2245600,
+    "area": 80.01,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   }
+  ],
+  "units_available": 8,
+  "units_sold": 0,
+  "area_min": 30.69,
+  "area_max": 80.01,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "Apresentamos o Be in Rio Pompeu Loureiro, com 53 unidades residenciais distribuídas entre studios, unidades double suíte, gardens, up gardens e uma cobertura linear. As metragens variam de 30,69 m² a 80,01 m², com soluções funcionais, fechaduras com biometria, infraestrutura moderna e áreas comuns otimizadas. O projeto conta com elevadores, bicicletário e vaga PCD para operação e serviços.",
+  "coords": [
+   -43.193281,
+   -22.974966
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Pompeu Loureiro, 110 e 112, Copacabana, Copacabana, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Gaví Gávea",
+  "url": "https://lancamento.invexo.com.br/rj/gavi-gavea/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Gávea",
+  "price": "A partir de  R$ 699.000,00",
+  "specs": [
+   "1 - 3 qts",
+   "30 - 106 m²",
+   "1 vaga"
+  ],
+  "builder": "Performance",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/10/lancamento-gavi-gavea-mais-vida-rj-1-768x426.jpg",
+  "slug": "gavi-gavea",
+  "address": "Rua Marquês de São Vicente, 208, Gávea",
+  "works_type": "Incorporação",
+  "total_units": 189,
+  "delivery": "Lançamento",
+  "from_price": 699000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 699000,
+    "area": 30,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1063000,
+    "area": 45,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1878000,
+    "area": 73,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento UpGarden",
+    "status": "available",
+    "price": null,
+    "area": 89,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 30,
+  "area_max": 89,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "",
+  "coords": [
+   -43.232737,
+   -22.97757
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Marquês de São Vicente, 208, Gávea, Gávea, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Gávea 99",
+  "url": "https://lancamento.invexo.com.br/rj/gavea-99/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Gávea",
+  "price": "A partir de  R$ 826.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "34 - 156 m²",
+   "1 vaga"
+  ],
+  "builder": "Aros",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/08/lancamento-gavea-99-rio-de-janeiro-rj-2-768x1113.jpg",
+  "slug": "gavea-99",
+  "address": "Rua Marquês de São Vicente, 99, Gávea",
+  "works_type": "Incorporação",
+  "total_units": 52,
+  "delivery": "Lançamento",
+  "from_price": 826000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 826000,
+    "area": 34,
+    "bedrooms": null,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1002000,
+    "area": 39,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 80,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura linear",
+    "status": "available",
+    "price": 1886000,
+    "area": 56,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": 1
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 1,
+  "area_min": 34,
+  "area_max": 80,
+  "beds_min": 1,
+  "beds_max": 1,
+  "summary": "",
+  "coords": [
+   -43.229869,
+   -22.976784
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Marquês de São Vicente, 99, Gávea, Gávea, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Gera Gávea",
+  "url": "https://lancamento.invexo.com.br/rj/gera-gavea/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Gávea",
+  "price": "A partir de  R$ 884.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "37 - 156 m²",
+   "1 vaga"
+  ],
+  "builder": "Loftz",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/07/gera-gavea-rio-de-janeiro-rj-768x833.jpg",
+  "slug": "gera-gavea",
+  "address": "Rua General Rabelo, 43, Gávea",
+  "works_type": "Incorporação",
+  "total_units": 19,
+  "delivery": "Março/2028",
+  "from_price": 884014.4,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 884014.4,
+    "area": 37,
+    "bedrooms": 1,
+    "suites": 0,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1186486.01,
+    "area": 48,
+    "bedrooms": 1,
+    "suites": 0,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": 1161642.65,
+    "area": 49,
+    "bedrooms": 1,
+    "suites": 0,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": 1366354.59,
+    "area": 59,
+    "bedrooms": 1,
+    "suites": 0,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura",
+    "status": "sold",
+    "price": null,
+    "area": 154,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 2
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 1,
+  "area_min": 37,
+  "area_max": 154,
+  "beds_min": 1,
+  "beds_max": 1,
+  "summary": "O Gera Gávea une arquitetura inteligente, localização estratégica e conforto em um projeto exclusivo no coração da Gávea. Com unidades tipo studio, apartamentos e coberturas, o empreendimento oferece opções funcionais com metragens que variam entre 37 m² a 156 m². As plantas foram pensadas para proporcionar praticidade e bem-estar, com ambientes bem distribuídos e detalhes de acabamento que valori",
+  "coords": [
+   -43.226976,
+   -22.976453
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua General Rabelo, 43, Gávea, Gávea, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Marquês 295 Gávea",
+  "url": "https://lancamento.invexo.com.br/rj/marques-295-gavea/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Gávea",
+  "price": "A partir de  R$ 1.660.000,00",
+  "specs": [
+   "3 - 3 qts",
+   "99 - 216 m²",
+   "1 - 1 vagas"
+  ],
+  "builder": "INTI",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/07/marques-295-gavea-rio-de-janeiro-rj-10-768x566.jpg",
+  "slug": "marques-295-gavea",
+  "address": "Rua Marquês de São Vicente, 295, Gávea",
+  "works_type": "Incorporação",
+  "total_units": 10,
+  "delivery": "Lançamento",
+  "from_price": 1660943,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1660943,
+    "area": 99,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": 2348927,
+    "area": 191,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": 2500451,
+    "area": 216,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 3113012,
+    "area": 195,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 99,
+  "area_max": 216,
+  "beds_min": 3,
+  "beds_max": 3,
+  "summary": "",
+  "coords": [
+   -43.234454,
+   -22.980125
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Marquês de São Vicente, 295, Gávea, Gávea, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Jardins Mozak Jardim Botânico",
+  "url": "https://lancamento.invexo.com.br/rj/jardins-mozak-jardim-botanico/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Jardim Botânico",
+  "price": "A partir de  R$ 2.501.000,00",
+  "specs": [
+   "2 - 5 qts",
+   "79 - 260 m²",
+   "2 - 2 vagas"
+  ],
+  "builder": "Mozak",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/01/jardins-mozak-jardim-botanico-rio-de-janeiro-rj-1-768x566.jpg",
+  "slug": "jardins-mozak-jardim-botanico",
+  "address": "Rua J. Carlos, 101, Jardim Botânico",
+  "works_type": "Administração",
+  "total_units": 8,
+  "delivery": "Lançamento",
+  "from_price": 2501516.75,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 79,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 109,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 131,
+    "bedrooms": 4,
+    "suites": 1,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 160,
+    "bedrooms": 4,
+    "suites": 2,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "sold",
+    "price": null,
+    "area": 205,
+    "bedrooms": 4,
+    "suites": 1,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "sold",
+    "price": null,
+    "area": 195,
+    "bedrooms": 5,
+    "suites": 2,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "sold",
+    "price": null,
+    "area": 255,
+    "bedrooms": 5,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 6450000,
+    "area": 260,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 7,
+  "area_min": 79,
+  "area_max": 260,
+  "beds_min": 3,
+  "beds_max": 3,
+  "summary": "Última unidade disponível no Jardins, no Jardim Botânico! Uma cobertura duplex exclusiva com vista impressionante para o Cristo Redentor, com 3 suítes e 2 vagas de garagem.",
+  "coords": [
+   -43.208905,
+   -22.959948
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua J. Carlos, 101, Jardim Botânico, Jardim Botânico, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Abade 66",
+  "url": "https://lancamento.invexo.com.br/rj/abade-66/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Jardim Botânico",
+  "price": "Consulte valores",
+  "specs": [
+   "2 - 3 qts",
+   "90 - 183 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "RBG Homes",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/09/abade-66-jardim-botanico-rio-de-janeiro-rj-11-768x722.png",
+  "slug": "abade-66",
+  "address": "Rua Abade Ramos, 66, Jardim Botânico",
+  "works_type": "Incorporação",
+  "total_units": null,
+  "delivery": null,
+  "from_price": null,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 90,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": null,
+    "area": 170,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": null,
+    "area": 183,
+    "bedrooms": 3,
+    "suites": 2,
+    "parking": 2
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 0,
+  "area_min": 90,
+  "area_max": 183,
+  "beds_min": 2,
+  "beds_max": 3,
+  "summary": "O Abade 66 apresenta um conceito exclusivo de casas suspensas no coração do Jardim Botânico. Com unidades que variam entre 90 m² e 183 m², o projeto oferece diferentes tipologias, incluindo apartamentos tipo, gardens e coberturas. Cada planta foi cuidadosamente elaborada pelo arquiteto Marcelo Franco, garantindo funcionalidade, sofisticação e integração com a natureza do entorno.",
+  "coords": [
+   -43.215768,
+   -22.961388
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Abade Ramos, 66, Jardim Botânico, Jardim Botânico, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Quintas 292 Jardim Botanico",
+  "url": "https://lancamento.invexo.com.br/rj/quintas-292-jardim-botanico/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Jardim Botânico",
+  "price": "A partir de  R$ 2.406.000,00",
+  "specs": [
+   "3 - 4 qts",
+   "137 - 269 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "Itten",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/06/quintas-292-jardim-botanico-rio-de-janeiro-rj-1.jpg",
+  "slug": "quintas-292-jardim-botanico",
+  "address": "Rua Lopes Quintas, 292, Jardim Botânico",
+  "works_type": "Administração",
+  "total_units": null,
+  "delivery": "Pronto para Morar",
+  "from_price": 2406000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2406000,
+    "area": 137,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2464490.85,
+    "area": 137,
+    "bedrooms": 4,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": 3200000,
+    "area": 207,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 3500000,
+    "area": 269.84,
+    "bedrooms": 4,
+    "suites": 3,
+    "parking": 2
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 137,
+  "area_max": 269.84,
+  "beds_min": 3,
+  "beds_max": 4,
+  "summary": "é um condomínio de luxo situado na Rua Lopes Quintas 292, Zona Sul do Rio de Janeiro. O prédio fica a 2 quadras da Lagoa Rodrigo de Freitas, a 150 metros do parque Jardim Botânico que dá nome ao bairro, a 170 metros do Jockey e a 10 minutos da Hípica e Parque Lage, em uma região cuja oferta de estabelecimentos úteis é bastante diversificada.",
+  "coords": [
+   -43.221243,
+   -22.964221
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Lopes Quintas, 292, Jardim Botânico, Jardim Botânico, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Botanique 211 Calçada",
+  "url": "https://lancamento.invexo.com.br/rj/botanique-211-calcada/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Jardim Botânico",
+  "price": "A partir de  R$ 2.475.000,00",
+  "specs": [
+   "3 - 4 qts",
+   "113 - 256 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "Calçada",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/05/botanique-211-rio-de-janeiro-rj-1.jpg",
+  "slug": "botanique-211-calcada",
+  "address": "Rua Jardim Botânico, 211, Jardim Botânico",
+  "works_type": "Incorporação",
+  "total_units": 24,
+  "delivery": "Lançamento",
+  "from_price": 2475000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2667000,
+    "area": 113,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2475000,
+    "area": 114,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 3200000,
+    "area": 116,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 3400000,
+    "area": 123,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 5804000,
+    "area": 227,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 5904000,
+    "area": 231,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 5904000,
+    "area": 234,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": 6200000,
+    "area": 256,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Loja",
+    "status": "available",
+    "price": 7198000,
+    "area": 516,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 9,
+  "units_sold": 0,
+  "area_min": 113,
+  "area_max": 516,
+  "beds_min": 3,
+  "beds_max": 4,
+  "summary": "O empreendimento conta com um sistema de segurança moderno com monitoramento por CFTV, controle de acessos de veículos, segurança perimetral, guarita e biometria. O Botanique 211 também conta com um projeto elaborado com o devido cuidado para com a natureza, apresentando itens inteligentes que se unem a sustentabilidade para a criação de uma arquitetura singular, com hidrômetros individuais, ilumi",
+  "coords": [
+   -43.208475,
+   -22.96104
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Jardim Botânico, 211, Jardim Botânico, Jardim Botânico, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Ares Lagoa",
+  "url": "https://lancamento.invexo.com.br/rj/ares-lagoa/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Lagoa",
+  "price": "A partir de  R$ 5.340.000,00",
+  "specs": [
+   "3 qts",
+   "106 - 265 m²",
+   "1 vaga"
+  ],
+  "builder": "Piimo",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2024/12/ares-lagoa-rio-de-janeiro-rj-2-768x602.jpg",
+  "slug": "ares-lagoa",
+  "address": "Rua Carvalho de Azevedo, 52, Lagoa",
+  "works_type": "Administração",
+  "total_units": 12,
+  "delivery": "Pronto para morar",
+  "from_price": 5340000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 5340000,
+    "area": 265,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "sold",
+    "price": null,
+    "area": 132,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 136,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 174,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 226,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 4,
+  "area_min": 132,
+  "area_max": 265,
+  "beds_min": 4,
+  "beds_max": 4,
+  "summary": "apresentam metragens que vão de 136 m² a 226 m², até 3 suítes, vaga reservada no estacionamento e box privativo no térreo do condomínio. As unidades residenciais são entregues com varanda gourmet e churrasqueira, em um espaço que pode vir a ser uma área de lazer privativa e acolhedora para as reuniões familiares.",
+  "coords": [
+   -43.203634,
+   -22.923595
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Carvalho de Azevedo, 52, Lagoa, Lagoa, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Azuis Mozak",
+  "url": "https://lancamento.invexo.com.br/rj/azuis-mozak/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Lagoa",
+  "price": "A partir de  R$ 14.500.000,00",
+  "specs": [
+   "4 - 4 qts",
+   "138 - 298 m²",
+   "2 - 2 vagas"
+  ],
+  "builder": "Mozak",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2024/12/azuis-lagoa-rio-de-janeiro-rj-1-768x566.jpg",
+  "slug": "azuis-mozak",
+  "address": "Av Epitácio Pessoa, 1498, Lagoa",
+  "works_type": "Administração",
+  "total_units": 6,
+  "delivery": "Pronto para morar",
+  "from_price": 14500000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 14500000,
+    "area": 298,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": null
+   },
+   {
+    "type": "Cobertura linear",
+    "status": "available",
+    "price": 24000000,
+    "area": 492,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 0,
+  "area_min": 298,
+  "area_max": 492,
+  "beds_min": 3,
+  "beds_max": 4,
+  "summary": "O Azuis Lagoa é composto por 6 exclusivos apartamentos tipo com área total interna de 298 m², 4 quartos, 4 suítes e 2 vagas de garagem, com sua última unidade dispondo de um incrível terraço particular. O projeto arquitetônico do residencial propõe seguir o padrão refinado e contemporâneo do bairro, e inclui área de lazer e serviços diferenciados aos moradores.",
+  "coords": [
+   -43.204926,
+   -22.980468
+  ],
+  "geo_precision": "address",
+  "geo_query": "Av Epitácio Pessoa, 1498, Lagoa, Lagoa, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Indigo Lagoa Mozak",
+  "url": "https://lancamento.invexo.com.br/rj/indigo-lagoa-mozak/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Lagoa",
+  "price": "A partir de  R$ 10.000.000,00",
+  "specs": [
+   "4 - 4 qts",
+   "236 - 479 m²",
+   "2 - 2 vagas"
+  ],
+  "builder": "Mozak",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2024/12/indigo-lagoa-mozak-lagoa-rio-de-janeiro-rj-6.jpg",
+  "slug": "indigo-lagoa-mozak",
+  "address": "Avenida Epitacio Pessoa, 944, Lagoa",
+  "works_type": "Administração",
+  "total_units": null,
+  "delivery": "Janeiro/2024",
+  "from_price": 10000000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 10000000,
+    "area": 236.79,
+    "bedrooms": 4,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "sold",
+    "price": null,
+    "area": 354.36,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 1800000000,
+    "area": 479.89,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 1,
+  "area_min": 236.79,
+  "area_max": 479.89,
+  "beds_min": 4,
+  "beds_max": 4,
+  "summary": "O Indigo Mozak Lagoa é um lançamento exclusivo com apenas 7 unidades de alto padrão, que variam de 236 m² a 479 m², localizado na charmosa Avenida Epitácio Pessoa, 944, na Lagoa. Oferecendo apartamentos de 4 suítes, incluindo opções personalizáveis e uma cobertura duplex, o empreendimento combina design sofisticado, soluções modernas de automação e sustentabilidade. Cada unidade é entregue com aca",
+  "coords": [
+   -43.210002,
+   -22.980908
+  ],
+  "geo_precision": "address",
+  "geo_query": "Avenida Epitacio Pessoa, 944, Lagoa, Lagoa, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Esplendido Lagoa Residencial",
+  "url": "https://lancamento.invexo.com.br/rj/esplendido-lagoa-residencial/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Lagoa",
+  "price": "A partir de  R$ 2.940.000,00",
+  "specs": [
+   "4 - 4 qts",
+   "175 - 351 m²",
+   "2 - 3 vagas"
+  ],
+  "builder": "Piimo",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2024/12/esplendido-lagoa-rio-de-janeiro-rj-1.jpg",
+  "slug": "esplendido-lagoa-residencial",
+  "address": "Avenida Epitácio Pessoa, 4696, Lagoa",
+  "works_type": "Administração",
+  "total_units": 5,
+  "delivery": "Lançamento",
+  "from_price": 2940973.35,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2940973.35,
+    "area": 175,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": null,
+    "area": 309,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": null,
+    "area": 351,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 0,
+  "area_min": 175,
+  "area_max": 351,
+  "beds_min": 4,
+  "beds_max": 4,
+  "summary": "",
+  "coords": [
+   -43.203136,
+   -22.966328
+  ],
+  "geo_precision": "address",
+  "geo_query": "Avenida Epitácio Pessoa, 4696, Lagoa, Lagoa, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Janeiro 183",
+  "url": "https://lancamento.invexo.com.br/rj/janeiro-183-humaita/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Humaitá",
+  "price": "A partir de  R$ 1.659.000,00",
+  "specs": [
+   "2 qts",
+   "39 - 187 m²",
+   "1 vaga"
+  ],
+  "builder": "Aros",
+  "tag": "Em Breve",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/01/janeiro-183-humaita-residencial-rio-de-janeiro-rj-15-768x768.webp",
+  "slug": "janeiro-183-humaita",
+  "address": "Rua Viúva Lacerda, 183, Humaitá",
+  "works_type": "Administração",
+  "total_units": 7,
+  "delivery": "Em Breve",
+  "from_price": 1659000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1659000,
+    "area": 95,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": 1749000,
+    "area": 109,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 769000,
+    "area": 39,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 769000,
+    "area": 41,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio rooftop",
+    "status": "available",
+    "price": 1119000,
+    "area": null,
+    "bedrooms": null,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2419000,
+    "area": 187,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   }
+  ],
+  "units_available": 6,
+  "units_sold": 0,
+  "area_min": 39,
+  "area_max": 187,
+  "beds_min": 2,
+  "beds_max": 2,
+  "summary": "e projetado pela Construtora Aros, cujo projeto arquitetônico é incrivelmente moderno e agradável ao olhar. O prédio estará localizado de forma estratégica em um logradouro tranquilo do bairro Humaitá e situado em uma região privilegiada na Zona Sul do Rio de Janeiro, onde boa parte da região é composta por áreas de proteção ambiental, um belo cenário natural para compor uma vista indescritível.",
+  "coords": [
+   -43.199848,
+   -22.955997
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Viúva Lacerda, 183, Humaitá, Humaitá, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "First Humaita",
+  "url": "https://lancamento.invexo.com.br/rj/first-humaita/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Humaitá",
+  "price": "A partir de  R$ 869.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "32 - 79 m²"
+  ],
+  "builder": "Fator",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/01/first-humaita-rio-de-janeiro-rj-1.jpg",
+  "slug": "first-humaita",
+  "address": "Rua Largo dos Leões 15, Humaitá",
+  "works_type": "Incorporação",
+  "total_units": 159,
+  "delivery": "Lançamento",
+  "from_price": 869000,
+  "status": "for_sale",
+  "units": [],
+  "units_available": 0,
+  "units_sold": 0,
+  "area_min": 32,
+  "area_max": 79,
+  "beds_min": null,
+  "beds_max": null,
+  "summary": "O First Life Friendly é composto por 159 unidades, sendo 2 lojas localizadas no térreo e 157 unidades residenciais. Incluindo studios e apartamentos com metragens entre 32 m² e 79 m², as plantas apresentam opções de 1 e 2 quartos. A infraestrutura do condomínio é excelente, possuindo sistema avançado de segurança, serviços e lazer completo.",
+  "coords": [
+   -43.19623,
+   -22.953047
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Largo dos Leões 15, Humaitá, Humaitá, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Huma 73 INTI",
+  "url": "https://lancamento.invexo.com.br/rj/residencial-humaita-73/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Humaitá",
+  "price": "A partir de  R$ 1.350.000,00",
+  "specs": [
+   "3 - 3 qts",
+   "144 - 176 m²",
+   "2 - 2 vagas"
+  ],
+  "builder": "INTI",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/01/huma-73-humaita-rio-de-janeiro-rj-3.png",
+  "slug": "residencial-humaita-73",
+  "address": "Rua Humaita, 73, Humaita",
+  "works_type": "Administração",
+  "total_units": 5,
+  "delivery": "Lançamento",
+  "from_price": 1350000,
+  "status": "for_sale",
+  "units": [],
+  "units_available": 0,
+  "units_sold": 0,
+  "area_min": 144,
+  "area_max": 176,
+  "beds_min": null,
+  "beds_max": null,
+  "summary": "A localização do condomínio é privilegiada, concedendo aos futuros moradores a comodidade de obter acesso facilitado aos comércios, serviços essenciais, metrô e instituições de ensino locais. Situado na principal via do bairro, o residencial oferece ampla mobilidade para as regiões vizinhas e uma vista particular para o Cristo Redentor.",
+  "coords": [
+   -43.198162,
+   -22.955265
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Humaita, 73, Humaita, Humaitá, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Villa Humaita",
+  "url": "https://lancamento.invexo.com.br/rj/villa-humaita/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Humaitá",
+  "price": "A partir de  R$ 1.150.000,00",
+  "specs": [
+   "2 - 3 qts",
+   "64 - 84 m²",
+   "1 - 1 vagas"
+  ],
+  "builder": "Mozak",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/01/villa-humaita-rio-de-janeiro-rj-11.jpg",
+  "slug": "villa-humaita",
+  "address": "Rua David Campista, 143, Humaitá",
+  "works_type": "Administração",
+  "total_units": 13,
+  "delivery": "Pronto para morar",
+  "from_price": 1150000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento tipo",
+    "status": "sold",
+    "price": null,
+    "area": 64,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento tipo",
+    "status": "sold",
+    "price": null,
+    "area": 84,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": 1150000,
+    "area": 82,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 2,
+  "area_min": 64,
+  "area_max": 84,
+  "beds_min": 2,
+  "beds_max": 2,
+  "summary": "O Villa Humaitá é um empreendimento projetado pela construtora Mozak, composto por 13 exclusivos apartamentos garden e tipo, com metragens que vão de 64 m² a 84 m², 2 ou 3 quartos e 1 vaga de garagem. O prédio possui estacionamento no subsolo, segurança e iniciativas sustentáveis como espaço de bicicletário.",
+  "coords": [
+   -43.197704,
+   -22.95459
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua David Campista, 143, Humaitá, Humaitá, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Arpx Studios",
+  "url": "https://lancamento.invexo.com.br/rj/arpx-studios/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Arpoador",
+  "price": "A partir de  R$ 1.227.000,00",
+  "specs": [
+   "1 qto",
+   "32 - 342 m²",
+   "- vagas"
+  ],
+  "builder": "Balassiano",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/09/arpx-studios-arpoador-rio-de-janeiro-rj-1-768x1219.jpg",
+  "slug": "arpx-studios",
+  "address": "Av. Nossa Senhora de Copacabana, 1380, Arpoador",
+  "works_type": "Incorporação",
+  "total_units": 76,
+  "delivery": "Lançamento",
+  "from_price": 1227000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento Studio",
+    "status": "sold",
+    "price": null,
+    "area": 32,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Double",
+    "status": "available",
+    "price": 1990000,
+    "area": 72,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": 1227000,
+    "area": 56,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 2189000,
+    "area": 72,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Loja",
+    "status": "available",
+    "price": 8927000,
+    "area": 329,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 1,
+  "area_min": 32,
+  "area_max": 329,
+  "beds_min": 1,
+  "beds_max": 1,
+  "summary": "O Arpx Studios é um lançamento que une sofisticação e funcionalidade em um dos endereços mais emblemáticos do Rio. O projeto oferece diferentes tipologias, como studios, gardens e coberturas, com metragens entre 32 m² e 72 m². As unidades foram projetadas para atender a diferentes estilos de vida, com acabamentos de alto padrão e infraestrutura moderna. O condomínio conta com lazer completo e serv",
+  "coords": [
+   -43.190232,
+   -22.985351
+  ],
+  "geo_precision": "address",
+  "geo_query": "Av. Nossa Senhora de Copacabana, 1380, Arpoador, Arpoador, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Studios Arpoador Balassiano",
+  "url": "https://lancamento.invexo.com.br/rj/studios-arpoador-balassiano/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Arpoador",
+  "price": "A partir de  R$ 896.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "32 - 64 m²",
+   "1 vaga"
+  ],
+  "builder": "Balassiano",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/08/studios-arpoador-balassiano-lancamento.jpg",
+  "slug": "studios-arpoador-balassiano",
+  "address": "Av. Nossa Senhora de Copacabana, 1380, Arpoador",
+  "works_type": "Incorporação",
+  "total_units": 76,
+  "delivery": "Lançamento",
+  "from_price": 1227000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento Studio",
+    "status": "sold",
+    "price": null,
+    "area": 32,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Double",
+    "status": "available",
+    "price": 1990000,
+    "area": 72,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": 1227000,
+    "area": 56,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 2189000,
+    "area": 72,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Loja",
+    "status": "available",
+    "price": 8927000,
+    "area": 329,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 1,
+  "area_min": 32,
+  "area_max": 329,
+  "beds_min": 1,
+  "beds_max": 1,
+  "summary": "O Arpx Studios é um lançamento que une sofisticação e funcionalidade em um dos endereços mais emblemáticos do Rio. O projeto oferece diferentes tipologias, como studios, gardens e coberturas, com metragens entre 32 m² e 72 m². As unidades foram projetadas para atender a diferentes estilos de vida, com acabamentos de alto padrão e infraestrutura moderna. O condomínio conta com lazer completo e serv",
+  "coords": [
+   -43.190232,
+   -22.985351
+  ],
+  "geo_precision": "address",
+  "geo_query": "Av. Nossa Senhora de Copacabana, 1380, Arpoador, Arpoador, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Be in Rio Arpoador",
+  "url": "https://lancamento.invexo.com.br/rj/be-in-rio-arpoador/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Arpoador",
+  "price": "A partir de  R$ 1.710.000,00",
+  "specs": [
+   "1 - 3 qts",
+   "43 - 92 m²",
+   "1 vaga"
+  ],
+  "builder": "Opportunity",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/02/be-in-rio-arpoador-rio-de-janeiro-rj-4-768x1182.jpg",
+  "slug": "be-in-rio-arpoador",
+  "address": "Rua Bulhões de Carvalho, 396, Arpoador",
+  "works_type": "Incorporação",
+  "total_units": 17,
+  "delivery": "Outubro/2026",
+  "from_price": 1710783.83,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento Double Suites",
+    "status": "available",
+    "price": 1710783.83,
+    "area": 43,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Apartamento Double Suites",
+    "status": "available",
+    "price": 1806512.84,
+    "area": 49,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": null
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "sold",
+    "price": null,
+    "area": 89,
+    "bedrooms": 1,
+    "suites": 1,
+    "parking": 1
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 1,
+  "area_min": 43,
+  "area_max": 89,
+  "beds_min": 2,
+  "beds_max": 2,
+  "summary": "O Be in Rio Copacabana, da Opportunity, situado na Rua Bulhões de Carvalho, é composto por espaçosos e modernos apartamentos e por uma cobertura duplex. Com acabamentos de alto padrão, varanda e design sofisticado, as 17 unidades de apartamentos e coberturas duplex têm entre 43 e 92 m², com até 3 quartos. O condomínio possui infraestrutura com área de lazer no rooftop com piscina, circuito de segu",
+  "coords": [
+   -43.19375,
+   -22.984129
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Bulhões de Carvalho, 396, Arpoador, Arpoador, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "On The Sea Arpoador",
+  "url": "https://lancamento.invexo.com.br/rj/on-the-sea-arpoador/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Arpoador",
+  "price": "A partir de  R$ 5.806.000,00",
+  "specs": [
+   "2 qts",
+   "70 - 187 m²",
+   "1 vaga"
+  ],
+  "builder": "Cyrela",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/02/on-the-sea-arpoador-rio-de-janeiro-rj-1.jpg",
+  "slug": "on-the-sea-arpoador",
+  "address": "Rua Francisco Otaviano, 59, Arpoador",
+  "works_type": "Administração",
+  "total_units": 60,
+  "delivery": "Pronto para morar",
+  "from_price": 5806510,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 70,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": null,
+    "area": 115,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 5806510,
+    "area": 150,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 0,
+  "area_min": 70,
+  "area_max": 150,
+  "beds_min": 2,
+  "beds_max": 2,
+  "summary": "O On The Sea Arpoador é composto por apartamentos tipo com 70 m² a 95 m², um apartamento garden com 114 m² e coberturas duplex com 148 m² a 187 m². Todos os imóveis contam com 2 quartos, sendo ambos suítes, e o residencial oferece até 1 vaga de garagem por unidade. O condomínio dispõe de lazer completo, segurança e infraestrutura condominial de alta qualidade.",
+  "coords": [
+   -43.190572,
+   -22.987
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Francisco Otaviano, 59, Arpoador, Arpoador, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Vista Joá São Conrado",
+  "url": "https://lancamento.invexo.com.br/rj/vista-joa-sao-conrado/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "São Conrado",
+  "price": "A partir de  R$ 1.286.000,00",
+  "specs": [
+   "1 - 3 qts",
+   "46,70 - 243,80 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "Portus Engearq",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/08/vista-joa-rio-de-janeiro-rj1-768x512.jpeg",
+  "slug": "vista-joa-sao-conrado",
+  "address": "Estrada do Joá",
+  "works_type": "Incorporação",
+  "total_units": 25,
+  "delivery": "43 meses",
+  "from_price": 1286140,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1286140,
+    "area": 60.1,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1680000,
+    "area": 112,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Garden",
+    "status": "available",
+    "price": 1838850,
+    "area": 141.45,
+    "bedrooms": 3,
+    "suites": 2,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": 2298300,
+    "area": 141,
+    "bedrooms": 3,
+    "suites": 2,
+    "parking": 2
+   }
+  ],
+  "units_available": 4,
+  "units_sold": 0,
+  "area_min": 60.1,
+  "area_max": 141.45,
+  "beds_min": 2,
+  "beds_max": 3,
+  "summary": "O Vista Joá fica em São Conrado, no Rio de Janeiro, na Estrada do Joá. São apartamentos, gardens e coberturas duplex de 46,70 m² a 243,80 m², com 1 a 3 quartos, 1 a 2 suítes e 1 a 2 vagas. O terreno tem 964,79 m² e a área construída soma 3.246,50 m². O projeto é assinado por Denise Niemeyer, da Niemac Arquitetura, e as varandas são voltadas para o oceano e para a Floresta da Tijuca. A incorporação",
+  "coords": [
+   -43.282599,
+   -23.005495
+  ],
+  "geo_precision": "street",
+  "geo_query": "Estrada do Joá, São Conrado, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Costa Niemeyer Made in Rio",
+  "url": "https://lancamento.invexo.com.br/rj/costa-niemeyer-made-in-rio-sao-conrado-rj/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "São Conrado",
+  "price": "A partir de  R$ 690.000,00",
+  "specs": [
+   "1 qto",
+   "32 - 63 m²",
+   "1 vaga"
+  ],
+  "builder": "Calçada",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/01/made-in-rio-niemeyer-calcada-lancamento-e1770907639287-768x526.jpg",
+  "slug": "costa-niemeyer-made-in-rio-sao-conrado-rj",
+  "address": "Avenida Niemeyer, 170, São Conrado, Rio de Janeiro",
+  "works_type": "Incorporação",
+  "total_units": 40,
+  "delivery": "Lançamento",
+  "from_price": 690000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 690000,
+    "area": 32,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Garden",
+    "status": "available",
+    "price": null,
+    "area": 63,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": null,
+    "area": 32,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 0,
+  "area_min": 32,
+  "area_max": 63,
+  "beds_min": null,
+  "beds_max": null,
+  "summary": "O Costa Niemeyer é um projeto desenvolvido pela Calçada, localizado próximo ao Hotel Sheraton será composto por 3 edifícios e contará com um total de 40 vagas de garagem, o studios terão metragens de 32 m² a 63 m², todos com vista para o mar na Avenida Niemeyer, 170, no bairro de São Conrado, Rio de Janeiro. Implantado em uma das vias mais icônicas da cidade, o empreendimento conecta o Leblon a Sã",
+  "coords": [
+   -43.253657,
+   -22.992377
+  ],
+  "geo_precision": "address",
+  "geo_query": "Avenida Niemeyer, 170, São Conrado, São Conrado, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Vintage Way São Conrado",
+  "url": "https://lancamento.invexo.com.br/rj/vintage-way-sao-conrado/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "São Conrado",
+  "price": "A partir de  R$ 1.000.000,00",
+  "specs": [
+   "2 qts",
+   "78 - 103 m²",
+   "1 vaga"
+  ],
+  "builder": "João Fortes",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/06/vintage-way-rio-de-janeiro-rj-1-768x566.jpg",
+  "slug": "vintage-way-sao-conrado",
+  "address": "Av. Aquarela do Brasil, 601, São Conrado",
+  "works_type": "Incorporação",
+  "total_units": null,
+  "delivery": "Pronto para morar",
+  "from_price": 1000000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento linear",
+    "status": "sold",
+    "price": null,
+    "area": 78,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Duplex",
+    "status": "available",
+    "price": 1000000,
+    "area": 98,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Duplex",
+    "status": "sold",
+    "price": null,
+    "area": 103,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Double Suite",
+    "status": "sold",
+    "price": null,
+    "area": 82,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento Double Suite",
+    "status": "sold",
+    "price": null,
+    "area": 87,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 4,
+  "area_min": 78,
+  "area_max": 103,
+  "beds_min": 2,
+  "beds_max": 2,
+  "summary": "O Vintage Way Residence and Service foi planejado com diferenciais de sustentabilidade em seu projeto, como compartimento para coleta seletiva de lixo, iluminação com sensor de presença, iluminação otimizada nas garagens, medidores individuais de energia, reaproveitamento da água da chuva para rega de plantas e limpeza das áreas comuns, torneiras economizadoras de água nas copas e sanitários das á",
+  "coords": [
+   -43.254098,
+   -22.994056
+  ],
+  "geo_precision": "address",
+  "geo_query": "Av. Aquarela do Brasil, 601, São Conrado, São Conrado, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Ibita São Conrado",
+  "url": "https://lancamento.invexo.com.br/rj/ibita-sao-conrado/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "São Conrado",
+  "price": "A partir de  R$ 1.493.000,00",
+  "specs": [
+   "2 - 4 qts",
+   "85 - 235 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "Performance",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/01/ibita-sao-conrado-rio-de-janeiro-rj-12-768x768.jpg",
+  "slug": "ibita-sao-conrado",
+  "address": "Estrada da Gávea, 722, São Conrado",
+  "works_type": "Incorporação",
+  "total_units": 55,
+  "delivery": "junho 27",
+  "from_price": 1493000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1550000,
+    "area": 85,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 1998000,
+    "area": 116,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": 1442000,
+    "area": 97,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": 3100000,
+    "area": 154,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 2969000,
+    "area": 177,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura Duplex",
+    "status": "available",
+    "price": 3890000,
+    "area": 235,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura Linear",
+    "status": "available",
+    "price": 4316000,
+    "area": 173,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura Linear",
+    "status": "available",
+    "price": 5000000,
+    "area": 198,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   }
+  ],
+  "units_available": 8,
+  "units_sold": 0,
+  "area_min": 85,
+  "area_max": 235,
+  "beds_min": 2,
+  "beds_max": 4,
+  "summary": "O Ibita São Conrado é um condomínio residencial da Performance, com projeto assinado pela Cité Arquitetura e paisagismo da Sá e Almeida. O empreendimento reúne amplas metragens e arquitetura refinada, em uma localização estratégica na Estrada da Gávea, próxima ao Fashion Mall e ao Gávea Golf & Country Club.",
+  "coords": [
+   -43.26011,
+   -22.995606
+  ],
+  "geo_precision": "address",
+  "geo_query": "Estrada da Gávea, 722, São Conrado, São Conrado, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Edificio di Iulio Urca",
+  "url": "https://lancamento.invexo.com.br/rj/edificio-di-iulio-urca/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Urca",
+  "price": "A partir de  R$ 980.000,00",
+  "specs": [
+   "2 - 2 qts",
+   "73 - 140 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "INTI",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/06/edificio-di-lulio-rio-de-janeiro-rj-1-768x509.jpg",
+  "slug": "edificio-di-iulio-urca",
+  "address": "Rua Osório de Almedia, 19, Urca",
+  "works_type": "Incorporação",
+  "total_units": 8,
+  "delivery": "Pronto para morar",
+  "from_price": 980000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 980000,
+    "area": 73.15,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 0,
+  "area_min": 73.15,
+  "area_max": 73.15,
+  "beds_min": 2,
+  "beds_max": 2,
+  "summary": "",
+  "coords": [
+   -43.168051,
+   -22.953629
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Osório de Almedia, 19, Urca, Urca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Rocca Urca Inti",
+  "url": "https://lancamento.invexo.com.br/rj/rocca-urca-inti/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Urca",
+  "price": "A partir de  R$ 6.850.000,00",
+  "specs": [
+   "2 - 3 qts",
+   "97 - 339 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "INTI",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/05/rocca-urca-rio-de-janeiro-rj-4-768x566.jpg",
+  "slug": "rocca-urca-inti",
+  "address": "Avenida São Sebastião, 46, Urca",
+  "works_type": "Incorporação",
+  "total_units": 4,
+  "delivery": "2026",
+  "from_price": 6850000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "sold",
+    "price": null,
+    "area": 97,
+    "bedrooms": 2,
+    "suites": 2,
+    "parking": 1
+   },
+   {
+    "type": "Cobertura",
+    "status": "available",
+    "price": 6850000,
+    "area": 339,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 1,
+  "area_min": 97,
+  "area_max": 339,
+  "beds_min": 3,
+  "beds_max": 3,
+  "summary": ". O Rocca Urca traduz o equilíbrio entre sofisticação e o estilo de vida tranquilo e acolhedor da Urca, um dos bairros mais charmosos do Rio.",
+  "coords": [
+   -43.162203,
+   -22.948199
+  ],
+  "geo_precision": "address",
+  "geo_query": "Avenida São Sebastião, 46, Urca, Urca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Oba Urca",
+  "url": "https://lancamento.invexo.com.br/rj/oba-urca/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Urca",
+  "price": "A partir de  R$ 995.000,00",
+  "specs": [
+   "2 - 4 qts",
+   "46 - 269 m²",
+   "1 - 2 vagas"
+  ],
+  "builder": "SIG",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/05/oba-urca-rio-de-janeiro-rj-1-768x573.jpg",
+  "slug": "oba-urca",
+  "address": "Rua Odilio Bacelar, 16, Urca",
+  "works_type": "Incorporação",
+  "total_units": 32,
+  "delivery": "Lançamento",
+  "from_price": 995800,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 103.01,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 117.16,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": null,
+    "area": 134.9,
+    "bedrooms": 4,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Studio",
+    "status": "available",
+    "price": 995800,
+    "area": 30,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio Garden",
+    "status": "available",
+    "price": null,
+    "area": 46.78,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio Garden",
+    "status": "available",
+    "price": null,
+    "area": 53.91,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio Garden",
+    "status": "available",
+    "price": null,
+    "area": 71.47,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Studio Garden",
+    "status": "available",
+    "price": null,
+    "area": 81.6,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": null
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": null,
+    "area": 193.73,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": null,
+    "area": 234.25,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Cobertura duplex",
+    "status": "available",
+    "price": null,
+    "area": 269.97,
+    "bedrooms": 4,
+    "suites": 1,
+    "parking": null
+   },
+   {
+    "type": "Casa Garden",
+    "status": "available",
+    "price": null,
+    "area": 110.56,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": null
+   }
+  ],
+  "units_available": 12,
+  "units_sold": 0,
+  "area_min": 30,
+  "area_max": 269.97,
+  "beds_min": 1,
+  "beds_max": 4,
+  "summary": "O Oba Urca, idealizado pela Sig Engenharia, oferece 32 unidades que incluem studios, studios garden, casa garden, apartamentos e coberturas duplex, com metragens variando de 26 a 269 m², acomodando de 1 a 4 quartos com suítes e contando com vagas de garagem. As vistas deslumbrantes para o Pão de Açúcar e o Bondinho tornam este empreendimento excepcional. O condomínio apresenta uma gama de comodida",
+  "coords": [
+   -43.168549,
+   -22.953186
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Odilio Bacelar, 16, Urca, Urca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Urbano Urca Inti",
+  "url": "https://lancamento.invexo.com.br/rj/urbano-urca-inti/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Urca",
+  "price": "A partir de  R$ 2.835.000,00",
+  "specs": [
+   "3 - 4 qts",
+   "163 - 329 m²",
+   "2 - 3 vagas"
+  ],
+  "builder": "INTI",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2025/05/urbano-urca-rio-de-janeiro-rj-1-768x614.jpg",
+  "slug": "urbano-urca-inti",
+  "address": "Rua Urbano Santos, 71, Urca",
+  "works_type": "Administração",
+  "total_units": 9,
+  "delivery": "2026",
+  "from_price": 2835000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2835000,
+    "area": 165.2,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 2835000,
+    "area": 163.9,
+    "bedrooms": 3,
+    "suites": 3,
+    "parking": 2
+   },
+   {
+    "type": "Cobertura",
+    "status": "sold",
+    "price": null,
+    "area": 329,
+    "bedrooms": 4,
+    "suites": 4,
+    "parking": 3
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 1,
+  "area_min": 163.9,
+  "area_max": 329,
+  "beds_min": 3,
+  "beds_max": 3,
+  "summary": "O Urbano Urca está situado na Rua Urbano Santos, 71, em um dos bairros mais exclusivos e charmosos do Rio de Janeiro: a Urca.",
+  "coords": [
+   -43.168168,
+   -22.951992
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Urbano Santos, 71, Urca, Urca, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Novolar Olaria",
+  "url": "https://lancamento.invexo.com.br/rj/novolar-olaria/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Olaria",
+  "price": "A partir de  R$ 284.000,00",
+  "specs": [
+   "2 qts",
+   "33 - 38 m²"
+  ],
+  "builder": "Novolar",
+  "tag": "Lançamento",
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/12/novolar-olaria-rio-de-janeiro-rj1-768x432.jpeg",
+  "slug": "novolar-olaria",
+  "address": "Rua Noêmia Nunes, 807, Olaria",
+  "works_type": "Incorporação",
+  "total_units": 396,
+  "delivery": "Lançamento",
+  "from_price": 284490,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 284490,
+    "area": 33.92,
+    "bedrooms": 2,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 1,
+  "units_sold": 0,
+  "area_min": 33.92,
+  "area_max": 33.92,
+  "beds_min": 2,
+  "beds_max": 2,
+  "summary": "O Novolar Olaria tem apartamentos de 2 quartos com varanda em Olaria, na Zona Norte do Rio de Janeiro. As unidades têm de 33,92 m² a 38,00 m², com sala de estar e jantar integrada, cozinha, área de serviço, 1 banheiro e previsão de ponto de ar-condicionado nos quartos. A medição de água é individualizada, com medidor entregue.",
+  "coords": [
+   -43.261257,
+   -22.846777
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Noêmia Nunes, 807, Olaria, Olaria, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Nova Penha Clube Condomínio",
+  "url": "https://lancamento.invexo.com.br/rj/nova-penha-clube-condominio/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Penha",
+  "price": "A partir de  R$ 330.000,00",
+  "specs": [
+   "2 - 3 qts",
+   "51 - 101 m²",
+   "1 vaga"
+  ],
+  "builder": "Calçada",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/12/nova-penha-clube-rio-de-janeiro-rj1-768x523.jpeg",
+  "slug": "nova-penha-clube-condominio",
+  "address": "Rua Quito, 250, Penha",
+  "works_type": "Incorporação",
+  "total_units": 481,
+  "delivery": "Pronto para Morar",
+  "from_price": 330000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 330000,
+    "area": 61,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": null,
+    "area": 55.89,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": null,
+    "area": 83.01,
+    "bedrooms": 3,
+    "suites": 1,
+    "parking": 1
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 0,
+  "area_min": 55.89,
+  "area_max": 83.01,
+  "beds_min": 2,
+  "beds_max": 3,
+  "summary": "O Nova Penha Clube Condomínio é um condomínio pronto da Calçada na Rua Quito, na Penha, Zona Norte do Rio de Janeiro. São cinco edifícios com apartamentos de 2 e 3 quartos, de 51,42 m² a 65,78 m², e apartamentos garden no térreo, de 55,89 m² a 101,96 m² de área total. Todas as plantas têm suíte, e o condomínio é fechado, com segurança 24 horas.",
+  "coords": [
+   -43.275895,
+   -22.837305
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Quito, 250, Penha, Penha, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Vila 311 Hype Apartments",
+  "url": "https://lancamento.invexo.com.br/rj/vila-311-hype-apartments/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Vila Isabel",
+  "price": "A partir de  R$ 526.000,00",
+  "specs": [
+   "1 - 2 qts",
+   "46 - 82 m²",
+   "1 vaga"
+  ],
+  "builder": "Fmac",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/12/vila-311-vila-isabel-rio-de-janeiro-rj1-768x450.jpeg",
+  "slug": "vila-311-hype-apartments",
+  "address": "Rua Torres Homem, 311, Vila Isabel",
+  "works_type": "Incorporação",
+  "total_units": 24,
+  "delivery": "Pronto para Morar",
+  "from_price": 526000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Apartamento",
+    "status": "available",
+    "price": 526000,
+    "area": 72.8,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": null,
+    "area": 68.93,
+    "bedrooms": 1,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Apartamento garden",
+    "status": "available",
+    "price": null,
+    "area": 80.34,
+    "bedrooms": 2,
+    "suites": 1,
+    "parking": 1
+   }
+  ],
+  "units_available": 3,
+  "units_sold": 0,
+  "area_min": 68.93,
+  "area_max": 80.34,
+  "beds_min": 1,
+  "beds_max": 2,
+  "summary": "O Vila 311 Hype Apartments é um prédio da FMAC Engenharia na Rua Torres Homem, 311, em Vila Isabel, com 24 apartamentos de 1 e 2 quartos e unidades garden, de 46,04 m² a 81,67 m². São 6 unidades por andar em uma torre de térreo mais 4 pavimentos. O condomínio tem salão gourmet, sauna e hidromassagem, e as varandas dos apartamentos de 2 quartos têm churrasqueira elétrica.",
+  "coords": [
+   -43.245503,
+   -22.914016
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Torres Homem, 311, Vila Isabel, Vila Isabel, Rio de Janeiro, RJ"
+ },
+ {
+  "name": "Upside Araguaia",
+  "url": "https://lancamento.invexo.com.br/rj/upside-araguaia/",
+  "city": "Rio de Janeiro",
+  "neighborhood": "Freguesia",
+  "price": "A partir de  R$ 190.000,00",
+  "specs": [
+   "27 - 114 m²",
+   "1 vaga"
+  ],
+  "builder": "Fmac",
+  "tag": null,
+  "image": "https://lancamento.invexo.com.br/wp-content/uploads/2026/12/upside-araguaia-rio-de-janeiro-rj1-768x523.jpeg",
+  "slug": "upside-araguaia",
+  "address": "Rua Araguaia, 1763, Freguesia",
+  "works_type": "Incorporação",
+  "total_units": 286,
+  "delivery": "Pronto",
+  "from_price": 190000,
+  "status": "for_sale",
+  "units": [
+   {
+    "type": "Sala Comercial",
+    "status": "available",
+    "price": 190000,
+    "area": 27.83,
+    "bedrooms": null,
+    "suites": null,
+    "parking": 1
+   },
+   {
+    "type": "Loja",
+    "status": "available",
+    "price": null,
+    "area": 29.46,
+    "bedrooms": null,
+    "suites": null,
+    "parking": null
+   }
+  ],
+  "units_available": 2,
+  "units_sold": 0,
+  "area_min": 27.83,
+  "area_max": 29.46,
+  "beds_min": null,
+  "beds_max": null,
+  "summary": "O Upside Araguaia é um empreendimento comercial pronto na Rua Araguaia, 1763, esquina com a Estrada do Pau Ferro, na Freguesia, em Jacarepaguá. São salas de 27,83 m² a 53,02 m², que podem ser unidas, e lojas de 29,46 m² a 114,15 m². O prédio tem auditório, salas de reunião, fitness center e setor para consultórios.",
+  "coords": [
+   -43.331316,
+   -22.93303
+  ],
+  "geo_precision": "address",
+  "geo_query": "Rua Araguaia, 1763, Freguesia, Freguesia, Rio de Janeiro, RJ"
+ }
+]

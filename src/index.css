@@ -12,5 +12,13 @@
 #map{flex:1}
 .pop img{width:100%;border-radius:4px}.pop h4{margin:6px 0 2px}.pop p{margin:2px 0;font-size:12px}
 .pop a{display:inline-block;margin-top:6px;font-size:12px}
-.pin{width:14px;height:14px;border-radius:50%;background:#e8590c;border:2px solid #fff;box-shadow:0 0 3px #0008;cursor:pointer}
-.pin.on{background:#1971c2;width:20px;height:20px}
+.pin{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 3px #0008;cursor:pointer}
+.pin.on{width:22px;height:22px;outline:3px solid #111}
+.side{width:380px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px 8px}.filters select{padding:6px;border:1px solid #ccc;border-radius:6px;font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;padding:0 14px 8px;font-size:11px;color:#444}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.badge{color:#2b8a3e!important;font-weight:600}.warn{color:#c92a2a}
+.item{align-items:flex-start}.item small{line-height:1.35}
+.ut{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}.ut th,.ut td{border-bottom:1px solid #eee;padding:2px 3px;text-align:left}.ut tr.sold{color:#aaa;text-decoration:line-through}
+.mapboxgl-popup-content{max-height:70vh;overflow:auto}
+@media (max-width:760px){.app{flex-direction:column}.side{width:100%;height:46vh;border-right:0;border-bottom:1px solid #ddd}#map{height:54vh}}
