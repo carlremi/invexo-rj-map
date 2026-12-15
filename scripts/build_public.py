@@ -48,7 +48,7 @@ for p in props:
         name = files.get(p['slug'], {}).get(str(i))
         if not name: continue
         text = ocr.get(f"{p['slug']}/{name}", '')
-        plist.append({'src': f"/plans/{p['slug']}/{name}", 'areas': areas(text), 'kinds': sorted(kinds(text)), 'units': []})
+        plist.append({'src': f['full'], 'areas': areas(text), 'kinds': sorted(kinds(text)), 'units': []})
     for ui, u in enumerate(p['units']):
         if not u.get('area'): continue
         cands = [(abs(a - u['area']), pi) for pi, pl in enumerate(plist) for a in pl['areas'] if abs(a - u['area']) <= 0.6]

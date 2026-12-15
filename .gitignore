@@ -3,3 +3,4 @@ dist
 .env*
 raw
 public/plans
+local

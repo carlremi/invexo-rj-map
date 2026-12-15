@@ -174,13 +174,13 @@ function Detail({ p, F, selUnit, onClose, onZoom }) {
           <div key={ui} id={'u' + ui} className={'ucard ' + u.status + (ui === selUnit ? ' picked' : '') + (dim && !hit.has(u) ? ' nomatch' : '')}>
             <div className="uhead"><b>{unitType(u.type)}</b><span>{u.status === 'sold' ? 'SOLD' : u.price ? money(u.price) : 'Price on request'}</span></div>
             <div className="uspec">{fmt(u.area)} m² ({sqft(u.area)} sq ft){u.bedrooms != null ? ` · ${fmt(u.bedrooms)} bd` : ''}{u.suites ? ` · ${fmt(u.suites)} suite${u.suites > 1 ? 's' : ''}` : ''}{u.parking ? ` · ${fmt(u.parking)} parking` : ''}</div>
-            {mine.length ? <div className="uplans">{mine.map(i => <img key={i} src={p.plans[i].src} loading="lazy" alt="Floor plan" onClick={() => onZoom(plansAll, i)} />)}</div>
+            {mine.length ? <div className="uplans">{mine.map(i => <img key={i} src={p.plans[i].src} referrerPolicy="no-referrer" loading="lazy" alt="Floor plan" onClick={() => onZoom(plansAll, i)} />)}</div>
               : <div className="muted small">{p.plans.length ? 'No plan matched to this unit by size — see all project plans below.' : 'No floor plan published for this project.'}</div>}
           </div>);
       })}</div> : <p className="muted">No unit-by-unit table on the source page; see ranges above.</p>}
 
       <h3>All floor plans for this project ({p.plans.length})</h3>
-      {p.plans.length ? <div className="grid">{p.plans.map((f, i) => <img key={f.src} src={f.src} loading="lazy" alt={`Floor plan ${i + 1}`} onClick={() => onZoom(plansAll, i)} />)}</div>
+      {p.plans.length ? <div className="grid">{p.plans.map((f, i) => <img key={f.src} src={f.src} referrerPolicy="no-referrer" loading="lazy" alt={`Floor plan ${i + 1}`} onClick={() => onZoom(plansAll, i)} />)}</div>
         : <p className="muted">The source page has no floor plans published for this project.</p>}
 
       <h3>Photos & renders ({photos.length})</h3>
@@ -223,7 +223,7 @@ export default function App() {
   const [selUnit, setSelUnit] = useState(-1), [sel, setSel] = useState(null), [zoom, setZoom] = useState(null);
 
   useEffect(() => {
-    fetch('/properties.json').then(r => r.json()).then(setAll);
+    fetch(`${import.meta.env.BASE_URL}properties.json`).then(r => r.json()).then(setAll);
   }, []);
   const geo = useRef(null);
   useEffect(() => {
@@ -314,7 +314,7 @@ export default function App() {
                 <article key={p.url + ':' + ui} className="card" onClick={() => { setSel(p.url); setSelUnit(ui); }}>
                   <div className="cimg"><img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
                     <span className="stg" style={{ background: STAGE[stageOf(p.delivery)][1] }}>{STAGE[stageOf(p.delivery)][0].split(' (')[0]}</span>
-                    {plan && <img className="pthumb" src={plan.src} loading="lazy" alt="Floor plan" />}
+                    {plan && <img className="pthumb" src={plan.src} referrerPolicy="no-referrer" loading="lazy" alt="Floor plan" />}
                     {p.walk?.score != null && <span className="ws">🚶 {p.walk.score}</span>}</div>
                   <div className="cbody">
                     <div className="cprice">{(u ? u.price : p.from_price) ? money(u ? u.price : p.from_price) : 'Price on request'}</div>
